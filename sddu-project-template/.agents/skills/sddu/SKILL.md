@@ -6,7 +6,7 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 <!--
   版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
 -->
-<!-- version: v6.4.0 -->
+<!-- version: v6.4.1 -->
 
 # SDDU — 方法论内核
 
@@ -108,11 +108,12 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 1. 确认产物已落盘（非空）；
 2. 更新 Feature 的 `state.md` front-matter：`phase` 改为目标阶段；`phaseHistory` **追加**一条（`phase` / `timestamp` / `triggeredBy` / `comment`），不重写既有条目；
-3. 输出同步记录（单行）：
+3. 同步 `state.md` **正文摘要**（当前阶段 / 下一步 / 更新时间；推进到 `validated` 时补定稿标记）——正文面向人类阅读，但**由执行 Agent 按本协议维护，用户零人工更新**；
+4. 输出同步记录（单行）：
 ```
 [SDDU-STATE-SYNC] {"feature":"<feature>","from":"<current>","to":"<target>","artifact":"<产物文件名>","phaseHistoryAdded":true,"ts":"<ISO8601>"}
 ```
-4. **回填触发**（仅目标 phase = `validated`）：完成上述同步后触发 roadmap 投影刷新——按 `../sddu-roadmap/SKILL.md` §5.0 回填端口执行（重投影特性清单 / 版本状态列，幂等）；`<项目根>/workspace/ROADMAP.md` 不存在则跳过（软联动，不自动创建）。
+5. **回填触发**（仅目标 phase = `validated`）：完成上述同步后触发 roadmap 投影刷新——按 `../sddu-roadmap/SKILL.md` §5.0 回填端口执行（重投影特性清单 / 版本状态列，幂等）；`<项目根>/workspace/ROADMAP.md` 不存在则跳过（软联动，不自动创建）。
 
 **依赖校验**（推进时执行）：若本 Feature 声明了 `dependencies`，则每个依赖 Feature 的 phase 必须 ≥ 本 Feature 的目标 phase，否则阻断推进并列出未就绪依赖；依赖缺失仅警告不阻断；循环依赖检测发现环时报错。
 
@@ -130,6 +131,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 - `terminated` / `merged` 需**二次确认**（不可逆）；`merged` 缺 `--into` 报错。
 - `--until` 写入 `suspendedUntil`（可选字段）；`--note` 写入 state.md 正文。
 - 标记只写该 Feature 的 `state.md`（单一落点）。
+- 标记后同步正文「当前状态」行（挂起 / 终止 / 迁出说明与 `--note` 一并落正文）；正文由执行 Agent 维护，用户零人工更新。
 - **标记零即时写**：ROADMAP 特性行不随标记命令即时更新，依赖下次投影刷新收敛（见 `sddu-roadmap` §5.0 回填端口）。
 
 ## 8. 仪表盘读取规则
@@ -182,7 +184,7 @@ description: <一句话摘要>
 ---
 ```
 
-- 正文承载人类可读摘要（当前阶段 / 下一步 / 负责人 / 更新时间 / 定稿标记）。
+- 正文承载人类可读摘要（当前阶段 / 下一步 / 负责人 / 更新时间 / 定稿标记）——**面向人类阅读，由执行 Agent 按完成协议第 3 步与标记命令同步，用户零人工更新**；立项时由内核初始化正文骨架。
 - 挂起原因（--note）进正文，不进 front-matter。
 - **不维护**：产物注册字段（files）、文件反推 phase、隐式状态修复——均非状态本质，由「目录即真相」与「完成协议」取代。
 

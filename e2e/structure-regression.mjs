@@ -119,12 +119,16 @@ for (const f of ['feature', 'featureId', 'name', 'version', 'phase', 'status', '
 assert(fieldsOk === 13, `front-matter 字段契约 13 项齐（${fieldsOk}/13）`);
 assert(kernel.includes('[SDDU-GATE-DENY]') && kernel.includes('[SDDU-GATE-ALLOW]'), '门禁拒绝/放行块协议在');
 assert(kernel.includes('[SDDU-STATE-SYNC]'), '完成协议同步块在');
-assert(kernel.includes('v6.4.0'), '内核版本 = v6.4.0');
+assert(kernel.includes('v6.4.1'), '内核版本 = v6.4.1');
 // v6.4.0 软联动（FR-ROADMAP-002）
 assert(/^\| 0 立项 \| registered \| Feature 目录 \+ state\.md \+ ROADMAP 登记行/m.test(kernel), '阶段 0 产物契约含 ROADMAP 登记行（软）');
 assert(/^\| sddu-roadmap \| 版本规划与立项登记 \|/m.test(kernel), '路由表 roadmap 行 = 版本规划与立项登记');
-assert(/4\. \*\*回填触发\*\*（仅目标 phase = `validated`）/.test(kernel), '完成协议第 4 步 = validated 后回填触发');
+assert(/\*\*回填触发\*\*（仅目标 phase = `validated`）/.test(kernel), '完成协议含 validated 后回填触发');
 assert(kernel.includes('标记零即时写'), '标记命令零即时写（roadmap 行靠投影刷新）');
+// v6.4.1 正文同步（FR-STATE-001）
+assert(/3\. 同步 `state\.md` \*\*正文摘要\*\*/.test(kernel), '完成协议第 3 步 = 正文摘要同步');
+assert(kernel.includes('由执行 Agent 按完成协议第 3 步与标记命令同步，用户零人工更新'), '§10 作者契约：Agent 同步、用户零人工更新');
+assert(kernel.includes('标记后同步正文「当前状态」行'), '标记命令同步正文当前状态行');
 let routeRows = 0;
 for (const s of STAGE_SKILLS) if (new RegExp(`^\\| ${s} \\|`, 'm').test(kernel)) routeRows++;
 assert(routeRows === STAGE_SKILLS.length, `路由表覆盖全部 10 个阶段/独立 skill（${routeRows}/${STAGE_SKILLS.length}）`);
@@ -255,7 +259,7 @@ try {
   assert(!existsSync(join(old, '.sddu')), '迁移：旧 .sddu/ 已废弃');
   assert(readFileSync(join(old, 'workspace/ROADMAP.md'), 'utf8') === 'OLD-ROADMAP', '迁移：产物 ROADMAP 无损');
   assert(readFileSync(join(old, 'workspace/specs-tree-root/my-feature/state.md'), 'utf8') === 'OLD-STATE', '迁移：specs-tree 无损');
-  assert(existsSync(join(old, '.agents/skills/sddu/SKILL.md')) && readFileSync(join(old, '.agents/skills/sddu/SKILL.md'), 'utf8').includes('v6.4.0'), '迁移：能力层重建为 v6.4.0');
+  assert(existsSync(join(old, '.agents/skills/sddu/SKILL.md')) && readFileSync(join(old, '.agents/skills/sddu/SKILL.md'), 'utf8').includes('v6.4.1'), '迁移：能力层重建为 v6.4.1');
   const backups = readdirSync(old).filter((n) => n.startsWith('.sddu-migration-backup-'));
   assert(backups.length === 1, '迁移：旧本体留有备份目录');
 
