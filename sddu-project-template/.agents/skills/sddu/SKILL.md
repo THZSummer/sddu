@@ -6,7 +6,7 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 <!--
   版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
 -->
-<!-- version: v6.4.1 -->
+<!-- version: v6.5.0 -->
 
 # SDDU — 方法论内核
 
@@ -157,7 +157,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 1. **唯一入口**：`sddu/SKILL.md`（本 skill）是唯一入口与路由权威；兄弟 skill（`sddu-<stage>` / `sddu-fast` / `sddu-roadmap` / `sddu-docs` / `sddu-config`）由本 skill 路由或按需加载。
 2. **skill 读取**：路由到 `sddu-<stage>` 后，读取兄弟 skill `../sddu-<stage>/SKILL.md`（阶段指令）。
-3. **契约读取**：阶段产物格式遵循该 skill 目录内 `contracts/<contract>.md`（相对该 skill 目录）。
+3. **契约读取**：阶段产物格式遵循该 skill 目录内 `contracts/<contract>.md`（相对该 skill 目录）；`state.md` 的格式唯一权威 = 本 skill 目录内 `contracts/state.md`（立项时按该模板初始化）。
 4. **用户钩子**（执行阶段前/后按需读取，空则跳过）：`<项目根>/.sddu-config/sddu-<stage>/{before,after}.md`。
 5. **用户契约覆盖**（优先，缺省回退内核契约）：`<项目根>/.sddu-config/sddu-<stage>/contracts/<contract>.md`。
 6. **状态读取**：逐 Feature 读 `<项目根>/workspace/specs-tree-root/**/state.md`（分布式状态，无单一根状态文件）。
@@ -185,6 +185,7 @@ description: <一句话摘要>
 ```
 
 - 正文承载人类可读摘要（当前阶段 / 下一步 / 负责人 / 更新时间 / 定稿标记）——**面向人类阅读，由执行 Agent 按完成协议第 3 步与标记命令同步，用户零人工更新**；立项时由内核初始化正文骨架。
+- **格式唯一权威** = 本 skill 目录内 `contracts/state.md`（front-matter 13 字段 + 正文骨架）；**协议状态文件不开放用户覆盖**——对「通用模板化判定标准」的显式例外（门禁相邻性判定与 roadmap 投影解析均依赖本格式，开放覆盖即重新引入格式漂移）。
 - 挂起原因（--note）进正文，不进 front-matter。
 - **不维护**：产物注册字段（files）、文件反推 phase、隐式状态修复——均非状态本质，由「目录即真相」与「完成协议」取代。
 
