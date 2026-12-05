@@ -3,7 +3,7 @@ feature: v6.01.0-layout-flat-split
 featureId: FR-LAYOUT-001
 name: 安装范式平级三分 + 钩子注释性引导
 version: v6.1.0
-phase: builded
+phase: reviewed
 status: tracked
 depth: 0
 childrens: []
@@ -32,13 +32,17 @@ phaseHistory:
     timestamp: "2026-12-05T03:58:00.000Z"
     triggeredBy: sddu-build
     comment: "构建完成：模板三分换布局 + 137 行路径改写归零 + 钩子注释头×20 + install 三分纪律（含迁移/冲突防护）+ e2e 35 断言全绿 + dogfooding 迁移"
+  - phase: reviewed
+    timestamp: "2026-12-05T04:05:00.000Z"
+    triggeredBy: sddu-review
+    comment: "R1 审查通过：12 项清单（11 ✅ / 1 ⚠️ / 0 ❌ / 0 阻塞）；追加修复 40 处 v5 遗留失效路径（v6.0.0 漏检）；唯一警告为已知 modules .opencode/ 残留（范围外）"
 dependencies: []
 description: 安装范式平级三分（.sddu 本体 / .sddu-config 配置 / workspace 产物顶层三分）+ 钩子文件 Linux config 风格注释头引导；v6 大版本内特性版本。
 ---
 
 # 安装范式平级三分 + 钩子注释性引导
 
-当前阶段：**builded** · 状态：**tracked**
+当前阶段：**reviewed** · 状态：**tracked**
 
 安装范式平级三分（.sddu 本体 / .sddu-config 配置 / workspace 产物顶层三分）+ 钩子文件 Linux config 风格注释头引导；v6 大版本内特性版本。
 

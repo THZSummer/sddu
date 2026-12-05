@@ -3,7 +3,7 @@
 
 <!-- sddu:zone id="meta" mode="rewrite" -->
 > **文档定位**: SDDU 版本路线图 — 跨版本 / 项目级顶层规划，是本文件格式的唯一权威来源  
-> **输出文件名**: .sddu/ROADMAP.md  
+> **输出文件名**: workspace/ROADMAP.md  
 > **前置依赖**: 无硬性前置依赖（可基于现有 spec/plan 或从零规划）  
 > **创建人**: <<创建人，如 SDDU Roadmap Agent>>  
 > **创建时间**: <<日期，如 2026-09-24>>  
@@ -162,7 +162,7 @@ timeline
 <!-- /sddu:zone -->
 
 <!-- NOTE: 编写期说明（非 sddu: 前缀的 HTML 注释，仅供模板维护，不得写入产物）：
-  1. 本模板是 .sddu/ROADMAP.md 的唯一权威格式来源；8 个 H2 章节的集合与顺序固定（1 项目愿景与定位 / 2 版本清单 / 3 特性清单 / 4 问题清单 / 5 版本详情 / 6 特性详情 / 7 问题详情 / 8 修订记录，「修订记录」恒为末位），任何章节变更须记入「修订记录」。 2. zone / entry 标记必须随产物一并写出（双端保留）：`mode="rewrite"` 区（vision / version-list / feature-list）整块替换；`mode="preserve"` 区按合并语义分派——**entry 键控**（version-detail = 版本号 / feature-detail = Feature ID·PR-xxx / issue-detail = P-ID，块级 `###` 内容由 entry 注释包裹）与**行自然键合并**（issue-list = ID 列 / revision-log = 「版本」列，表格行间禁止任何 HTML 注释，否则会截断 GFM 表格），既有内容不静默丢弃。
+  1. 本模板是 workspace/ROADMAP.md 的唯一权威格式来源；8 个 H2 章节的集合与顺序固定（1 项目愿景与定位 / 2 版本清单 / 3 特性清单 / 4 问题清单 / 5 版本详情 / 6 特性详情 / 7 问题详情 / 8 修订记录，「修订记录」恒为末位），任何章节变更须记入「修订记录」。 2. zone / entry 标记必须随产物一并写出（双端保留）：`mode="rewrite"` 区（vision / version-list / feature-list）整块替换；`mode="preserve"` 区按合并语义分派——**entry 键控**（version-detail = 版本号 / feature-detail = Feature ID·PR-xxx / issue-detail = P-ID，块级 `###` 内容由 entry 注释包裹）与**行自然键合并**（issue-list = ID 列 / revision-log = 「版本」列，表格行间禁止任何 HTML 注释，否则会截断 GFM 表格），既有内容不静默丢弃。
   3. `<<变量名>>` 占位符须替换为实际内容；本模板不含渲染期逻辑（无条件语句、无脚本、无模板引擎语法）。 4. 元数据头字段命名与顺序固定为 12 个（文档定位 / 输出文件名 / 前置依赖 / 创建人 / 创建时间 / 版本 / 更新人 / 更新时间 / 更新说明 / 当前项目版本 / 全局状态 / 生成方式），不得重命名或省略；H1 `# 版本 Roadmap：<<项目名称>>` 保持不变。
   5. 每章章首恰 1 个 Mermaid 图，位于该章 zone 内顶部（rewrite 区图随区重建；preserve 区投影类图（issue-list pie / revision-log timeline）在首个 entry 之前，随区重建；结构类图（version-detail / feature-detail / issue-detail）随区保留）；每图 ≤10 行，节点名无空格陷阱，图损坏时退化为代码块、不阻塞文档与其他章节。 6. 各 H2 标题之下、zone-open 之前的「编写期说明」注释（非 `sddu:` 前缀）仅为维护提示；因位于 zone 之外，增量合并不会清除，故一律不写入产物，不得改写为 `> 引用块` 等会进入产物的形式。
   7. 信息归属判定：特性观点（优先级等）→ §6 特性详情；版本级行动 → §5 版本详情「里程碑」；已存在的缺陷 / 债务 / 决策 → §4 问题清单与 §7 问题详情；未发生的风险与依赖 → 按归属层级分流至 §4 / §5 / §6 / §7；实现明细（文件级 / 任务级）→ specs-tree，永不入本文件。 8. 全文禁用 Tab 缩进（一律用空格）；文档篇幅指导上限 ≤600 行，超出时提示收敛或外移，不静默截断。 -->
