@@ -3,7 +3,7 @@ feature: v6.02.0-fast-workflow-refactor
 featureId: FR-FAST-002
 name: fast 工作流重构——七阶段思维链全量内化
 version: v6.2.0
-phase: tasked
+phase: builded
 status: tracked
 depth: 0
 childrens: []
@@ -24,17 +24,21 @@ phaseHistory:
     timestamp: "2026-12-05T04:29:00.000Z"
     triggeredBy: sddu-plan
     comment: "技术规划完成：3 变更项 + ADR-031（七阶段内化+门禁外显）/ADR-032（护栏降附属+清残）"
-  - phase: tasked
+  - phase: builded
     timestamp: "2026-12-05T04:31:00.000Z"
     triggeredBy: sddu-tasks
     comment: "任务分解：5 任务 / 2 波次；review/validate 策略文档同步就绪"
+  - phase: builded
+    timestamp: "2026-12-05T04:40:00.000Z"
+    triggeredBy: sddu-build
+    comment: "构建完成：sddu-fast.md v2.0.0 重写（§4 七阶段思维链主干 + 四门禁 + 快进规则；§6~§11 护栏语义平移；清残归零；布局对齐）+ dogfooding 同步 + e2e 35 断言全绿"
 dependencies: []
 description: fast 工作流重构——七阶段思维链全量内化（同名锚定零转写）+ 四门禁外显（对话即过程、零文档落地）+ 边界护栏保留为附属节；v6 大版本内特性版本。
 ---
 
 # fast 工作流重构——七阶段思维链全量内化
 
-当前阶段：**tasked** · 状态：**tracked**
+当前阶段：**builded** · 状态：**tracked**
 
 fast 工作流重构——七阶段思维链全量内化（同名锚定零转写）+ 四门禁外显（对话即过程、零文档落地）+ 边界护栏保留为附属节。
 
