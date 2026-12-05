@@ -119,11 +119,11 @@ description: "当需要给 SDDU 插件自身（本仓库 opencode-sddu-plugin / 
 ## 8 · 发布与回流（SDDU 7 阶段之外的收尾）
 
 1. 确认改动归属：代码全部在 `src/`；`git status` 不出现 `dist/`、`.opencode/`（`.sddu/` 流程文档是正常产出，不在此列）
-2. 版本号：`package.json` `version` + `README.md` badge/版本历史 + `.sddu/ROADMAP.md`
+2. 版本号：`package.json` `version` + `README.md` badge/版本历史 + `workspace/ROADMAP.md`
 3. `npm run build && npm run package`
 4. 冒烟（**隔离**）：`bash install.sh /tmp/sddu-smoke` 后进该目录 `opencode`
 5. `git add -A && git commit && git push`（写清版本与变更范围）
-6. 回流：更新 `.sddu/ROADMAP.md`、`.sddu/TREE.md`（经 `sddu-tree`）、README「已完成 Feature / 版本历史」
+6. 回流：更新 `workspace/ROADMAP.md`、README「已完成 Feature / 版本历史」
 
 ---
 
