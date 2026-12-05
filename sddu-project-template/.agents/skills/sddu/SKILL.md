@@ -6,7 +6,7 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 <!--
   版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
 -->
-<!-- version: v6.3.0 -->
+<!-- version: v6.4.0 -->
 
 # SDDU — 方法论内核
 
@@ -49,7 +49,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 | 阶段 | phase | 产物 | 前置产物（目录约定直查） |
 |------|-------|------|--------------------------|
-| 0 立项 | registered | （仅建 Feature 目录 + state.md） | — |
+| 0 立项 | registered | Feature 目录 + state.md + ROADMAP 登记行（存在 `workspace/ROADMAP.md` 时；承载 skill = `sddu-roadmap` 登记端口，见其 §5.0） | — |
 | 1 问题挖掘 | discovered | discovery.md | — |
 | 2 需求定义 | specified | spec.md | discovery.md |
 | 3 技术设计 | planned | plan.md + ADR-XXX（可多个） | spec.md |
@@ -78,7 +78,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 | sddu-review | 产物审查 | **策略**（review.md）plan 后即可；**报告**（review-report.md）build 后 |
 | sddu-validate | 产物验证 | **策略**（validate.md）plan 后即可；**报告**（validate-report.md）build 后 |
 | sddu-fast | 快速模式 | 零产物、单会话、不推进 phase |
-| sddu-roadmap | 版本规划 | 独立 |
+| sddu-roadmap | 版本规划与立项登记 | 登记（register 时点）/ 回填（validated 触发）/ 规划（独立随时） |
 | sddu-docs | 项目全景 | 独立 |
 | sddu-config | 配置调度 | 独立（配置解析 / 引导 / 初始化） |
 
@@ -112,6 +112,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 ```
 [SDDU-STATE-SYNC] {"feature":"<feature>","from":"<current>","to":"<target>","artifact":"<产物文件名>","phaseHistoryAdded":true,"ts":"<ISO8601>"}
 ```
+4. **回填触发**（仅目标 phase = `validated`）：完成上述同步后触发 roadmap 投影刷新——按 `../sddu-roadmap/SKILL.md` §5.0 回填端口执行（重投影特性清单 / 版本状态列，幂等）；`<项目根>/workspace/ROADMAP.md` 不存在则跳过（软联动，不自动创建）。
 
 **依赖校验**（推进时执行）：若本 Feature 声明了 `dependencies`，则每个依赖 Feature 的 phase 必须 ≥ 本 Feature 的目标 phase，否则阻断推进并列出未就绪依赖；依赖缺失仅警告不阻断；循环依赖检测发现环时报错。
 
@@ -129,6 +130,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 - `terminated` / `merged` 需**二次确认**（不可逆）；`merged` 缺 `--into` 报错。
 - `--until` 写入 `suspendedUntil`（可选字段）；`--note` 写入 state.md 正文。
 - 标记只写该 Feature 的 `state.md`（单一落点）。
+- **标记零即时写**：ROADMAP 特性行不随标记命令即时更新，依赖下次投影刷新收敛（见 `sddu-roadmap` §5.0 回填端口）。
 
 ## 8. 仪表盘读取规则
 

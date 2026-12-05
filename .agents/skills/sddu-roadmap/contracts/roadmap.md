@@ -46,7 +46,7 @@ timeline
 <!-- /sddu:zone -->
 
 ## 3. 特性清单
-<!-- 编写期说明：specs-tree state.md 实时投影 + 未立项提案；仅事实列，优先级等观点一律在 §6；排序=状态（非 completed 在前）→ 版本归属升序 → 目录字典序 -->
+<!-- 编写期说明：specs-tree state.md 实时投影 + 未立项提案；仅事实列，优先级等观点一律在 §6；排序=状态（非 completed 在前）→ 版本归属升序 → 目录字典序；PR→FR 转化（立项登记端口，见 skill §5.0）：本表提案行替换为特性行（PR-xxx→FR-xxx），§6 旧 PR 卡片保留转化标注、新 FR 卡片承接规划字段 -->
 
 <!-- sddu:zone id="feature-list" mode="rewrite" -->
 ```mermaid

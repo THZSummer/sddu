@@ -67,7 +67,7 @@ function listSdduDirs(root) {
   return readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name.startsWith('sddu')).map((e) => e.name).sort();
 }
 
-console.log('== SDDU 结构回归（v6.3.0 能力层 skill 化）==');
+console.log('== SDDU 结构回归（v6.3.0 skill 化 + v6.4.0 roadmap 软联动）==');
 
 // ─────────────────────────────────────────────────────────────
 // ① 能力层结构：12 个平级 skill + front-matter 合规
@@ -119,12 +119,32 @@ for (const f of ['feature', 'featureId', 'name', 'version', 'phase', 'status', '
 assert(fieldsOk === 13, `front-matter 字段契约 13 项齐（${fieldsOk}/13）`);
 assert(kernel.includes('[SDDU-GATE-DENY]') && kernel.includes('[SDDU-GATE-ALLOW]'), '门禁拒绝/放行块协议在');
 assert(kernel.includes('[SDDU-STATE-SYNC]'), '完成协议同步块在');
-assert(kernel.includes('v6.3.0'), '内核版本 = v6.3.0');
+assert(kernel.includes('v6.4.0'), '内核版本 = v6.4.0');
+// v6.4.0 软联动（FR-ROADMAP-002）
+assert(/^\| 0 立项 \| registered \| Feature 目录 \+ state\.md \+ ROADMAP 登记行/m.test(kernel), '阶段 0 产物契约含 ROADMAP 登记行（软）');
+assert(/^\| sddu-roadmap \| 版本规划与立项登记 \|/m.test(kernel), '路由表 roadmap 行 = 版本规划与立项登记');
+assert(/4\. \*\*回填触发\*\*（仅目标 phase = `validated`）/.test(kernel), '完成协议第 4 步 = validated 后回填触发');
+assert(kernel.includes('标记零即时写'), '标记命令零即时写（roadmap 行靠投影刷新）');
 let routeRows = 0;
 for (const s of STAGE_SKILLS) if (new RegExp(`^\\| ${s} \\|`, 'm').test(kernel)) routeRows++;
 assert(routeRows === STAGE_SKILLS.length, `路由表覆盖全部 10 个阶段/独立 skill（${routeRows}/${STAGE_SKILLS.length}）`);
 assert(/^\| sddu-config \|/m.test(kernel), '路由表含 sddu-config');
 assert(!/\.opencode|\.dsh|npm install|npx |tsc |\.agents\//.test(kernel), '内核零平台事实（不含宿主根名/命令）');
+
+// ─────────────────────────────────────────────────────────────
+// ②b v6.4.0 roadmap 软联动（FR-ROADMAP-002）
+// ─────────────────────────────────────────────────────────────
+console.log('\n[2b] roadmap 软联动（登记端口 / 回填端口 / 双时态）');
+const roadmapSkill = readFileSync(join(skillsRoot, 'sddu-roadmap/SKILL.md'), 'utf8');
+assert(roadmapSkill.includes('### 5.0 🔗 立项登记端口（register 时点）与回填端口（validated 触发）'), 'roadmap §5.0 登记端口 + 回填端口规程在');
+assert(!roadmapSkill.includes('不适用（独立辅助 skill'), 'roadmap §2 不再是「不适用（独立辅助）」');
+assert(roadmapSkill.includes('PR→FR 转化'), 'PR→FR 转化协议在');
+assert(roadmapSkill.includes('唯一例外 = PR→FR 转化两卡结构'), 'entry 键稳定性 PR→FR 两卡例外在');
+assert(roadmapSkill.includes('零即时写'), '标记零即时写在 roadmap 规程');
+assert(roadmapSkill.includes('不自动创建'), '软联动：ROADMAP 缺失不自动创建');
+assert(!roadmapSkill.includes('[SDDU-GATE-DENY]'), '软联动：roadmap skill 无门禁拒绝块（全部提示级）');
+const h2Roadmap = (roadmapSkill.match(/^## /gm) || []).length;
+assert(h2Roadmap === 10, `roadmap skill H2 = 10（§1–§9 + 修订记录，实际 ${h2Roadmap}）`);
 
 // ─────────────────────────────────────────────────────────────
 // ③ 相对引用（可复制性）+ 无 .sddu/ 残留
@@ -235,7 +255,7 @@ try {
   assert(!existsSync(join(old, '.sddu')), '迁移：旧 .sddu/ 已废弃');
   assert(readFileSync(join(old, 'workspace/ROADMAP.md'), 'utf8') === 'OLD-ROADMAP', '迁移：产物 ROADMAP 无损');
   assert(readFileSync(join(old, 'workspace/specs-tree-root/my-feature/state.md'), 'utf8') === 'OLD-STATE', '迁移：specs-tree 无损');
-  assert(existsSync(join(old, '.agents/skills/sddu/SKILL.md')) && readFileSync(join(old, '.agents/skills/sddu/SKILL.md'), 'utf8').includes('v6.3.0'), '迁移：能力层重建为 v6.3.0');
+  assert(existsSync(join(old, '.agents/skills/sddu/SKILL.md')) && readFileSync(join(old, '.agents/skills/sddu/SKILL.md'), 'utf8').includes('v6.4.0'), '迁移：能力层重建为 v6.4.0');
   const backups = readdirSync(old).filter((n) => n.startsWith('.sddu-migration-backup-'));
   assert(backups.length === 1, '迁移：旧本体留有备份目录');
 

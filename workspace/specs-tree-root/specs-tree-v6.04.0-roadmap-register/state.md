@@ -3,7 +3,7 @@ feature: v6.04.0-roadmap-register
 featureId: FR-ROADMAP-002
 name: roadmap 软联动——立项登记端口接入主流程
 version: v6.4.0
-phase: tasked
+phase: builded
 status: tracked
 depth: 0
 childrens: []
@@ -28,6 +28,10 @@ phaseHistory:
     timestamp: "2026-12-05T18:00:00.000+08:00"
     triggeredBy: sddu-tasks
     comment: "8 任务（L×1 / M×5 / S×2），TASK-001→…→TASK-008 线性依赖"
+  - phase: builded
+    timestamp: "2026-12-05T18:10:00.000+08:00"
+    triggeredBy: sddu-build
+    comment: "TASK-001~005 完成：内核 5 处编辑 + roadmap skill 7 处编辑 + 契约 NOTE + 模板同步（diff IDENTICAL）+ e2e 74✅/0❌"
 dependencies: []
 description: 将 sddu-roadmap 的登记端口接入主流程与 register 对应（软联动），补齐阶段 0 承载 skill，闭环 PR→FR 转化与交付后回填两个手工断点。
 ---
