@@ -1,0 +1,48 @@
+---
+feature: v6.04.0-roadmap-register
+featureId: FR-ROADMAP-002
+name: roadmap 软联动——立项登记端口接入主流程
+version: v6.4.0
+phase: tasked
+status: tracked
+depth: 0
+childrens: []
+phaseHistory:
+  - phase: registered
+    timestamp: "2026-12-05T17:20:00.000+08:00"
+    triggeredBy: sddu
+    comment: "v6.4.0 立项（用户 2026-12-05 拍板方案 A 软联动：roadmap 升格为阶段 0 立项承载 skill、PR→FR 转化协议化、validated 后回填触发、无 ROADMAP 警告不阻断、phase 枚举不变）"
+  - phase: discovered
+    timestamp: "2026-12-05T17:30:00.000+08:00"
+    triggeredBy: sddu-discovery
+    comment: "P1~P5：阶段0无承载skill / PR→FR转化无协议 / 交付后回填手工 / 版本锚定缺位 / 标记后投影滞后；根因=触发时机与端口缺位"
+  - phase: specified
+    timestamp: "2026-12-05T17:40:00.000+08:00"
+    triggeredBy: sddu-spec
+    comment: "8 FR / 5 NFR / 4 EC（软联动语义：全部提示不阻断，phase 枚举 8 值不变）"
+  - phase: planned
+    timestamp: "2026-12-05T17:50:00.000+08:00"
+    triggeredBy: sddu-plan
+    comment: "5 变更项 + ADR-037（软联动而非阶段化：聚合层级 / 单向性 / 投影机制三论证）+ 三端口设计（登记 / 回填 / 零即时写）"
+  - phase: tasked
+    timestamp: "2026-12-05T18:00:00.000+08:00"
+    triggeredBy: sddu-tasks
+    comment: "8 任务（L×1 / M×5 / S×2），TASK-001→…→TASK-008 线性依赖"
+dependencies: []
+description: 将 sddu-roadmap 的登记端口接入主流程与 register 对应（软联动），补齐阶段 0 承载 skill，闭环 PR→FR 转化与交付后回填两个手工断点。
+---
+
+# v6.04.0-roadmap-register
+
+## 当前状态
+
+- 阶段：registered（立项完成，等待 discovery）
+- 下一步：discovery —— 从「手工断点 + 阶段 0 空位」出发挖问题清单
+
+## 决策记录
+
+- 用户三选一拍板：A 软联动（推荐项）；B 硬门禁与 C 新增 phase 被否。
+
+## 更新时间
+
+- 2026-12-05 17:20 +08:00 立项
