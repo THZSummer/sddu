@@ -16,6 +16,11 @@ $RepoRoot = Split-Path -Parent (Split-Path -Parent $ScriptDir)
 $Template = Join-Path $RepoRoot "sddu-project-template"
 $SkillsSrc = Join-Path $Template ".agents\skills"
 
+if (-not (Test-Path (Join-Path $SkillsSrc "sddu"))) {
+    Write-Error "[错误] 模板缺失：$SkillsSrc\sddu 不存在（请在 SDDU 仓库内运行本脚本）"
+    exit 1
+}
+
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
 
 $SkillsDir = Join-Path $Target ".agents\skills"
@@ -84,8 +89,10 @@ if (Test-Path $modulesDir) {
             }
         }
         $contractsSrc = Join-Path $_.FullName "contracts"
-        if (Test-Path $contractsSrc) {
-            Copy-Item -Recurse $contractsSrc (Join-Path $dest "contracts")
+        if ((Test-Path $contractsSrc) -and ((Get-ChildItem $contractsSrc -Force | Measure-Object).Count -gt 0)) {
+            $contractsDst = Join-Path $dest "contracts"
+            New-Item -ItemType Directory -Force -Path $contractsDst | Out-Null
+            Copy-Item -Recurse -Force (Join-Path $contractsSrc "*") $contractsDst
         }
     }
     Remove-Item -Recurse -Force $modulesDir

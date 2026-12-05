@@ -12,6 +12,11 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 TEMPLATE="$REPO_ROOT/sddu-project-template"
 SKILLS_SRC="$TEMPLATE/.agents/skills"
 
+if [ ! -d "$SKILLS_SRC/sddu" ]; then
+  echo "[错误] 模板缺失：$SKILLS_SRC/sddu 不存在（请在 SDDU 仓库内运行本脚本）" >&2
+  exit 1
+fi
+
 TARGET="${1:-}"
 if [ -z "$TARGET" ]; then
   echo "用法: install.sh <目标项目目录>" >&2
@@ -78,7 +83,8 @@ if [ -d "$CONFIG_DIR/modules" ]; then
       fi
     done
     if [ -d "$d/contracts" ] && [ -n "$(ls -A "$d/contracts" 2>/dev/null)" ]; then
-      cp -r "$d/contracts" "$CONFIG_DIR/$name/contracts"
+      mkdir -p "$CONFIG_DIR/$name/contracts"
+      cp -r "$d/contracts/." "$CONFIG_DIR/$name/contracts/"
     fi
   done
   rm -rf "$CONFIG_DIR/modules"
