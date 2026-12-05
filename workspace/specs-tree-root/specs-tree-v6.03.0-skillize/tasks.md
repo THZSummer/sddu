@@ -36,8 +36,11 @@ TASK-012（文档 + ROADMAP 回填）← 最后
 | TASK-011 | dogfooding 本仓同步：`.sddu/` → `.agents/skills/sddu*`、`.sddu-config` 迁移、`workspace` 不动；与模板逐字节比对 | M | FR-011 | 递归哈希一致 |
 | TASK-012 | 文档与回填：build.md / review(+report) / validate(+report) / state 推进 / ROADMAP v26.11.0 交付回填 / 提交推送 | M | FR-012 | 报告全绿；ROADMAP 统计同步 |
 
+| TASK-013 | 退役物残留清理（FR-013）：`@sddu-*` 调用名 → skill 名、删除 sddu-tree 死指令、state.json → state.md、docs 排除表平台化 → v6 目录、插件内置模板 → skill 内置契约 | M | FR-013 | `grep` 残留审计：sddu-tree/state.json 仅历史修订行 |
+
 ## 修订记录
 
 | 版本 | 变更说明 | 日期 | 修订人 |
 |------|---------|------|--------|
 | v1.0 | 初始创建：12 任务（L×6 / M×5 / S×1） | 2026-12-05 | SDDU Tasks Agent |
+| v1.1 | build 期补充 TASK-013（FR-013 退役物残留清理） | 2026-12-05 | SDDU Tasks Agent |

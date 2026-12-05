@@ -43,6 +43,9 @@
 **FR-012 文档同步**
 `sddu/README.md` 更新（安装 / 使用 / 用户级复制 / 术语）；仓库 ROADMAP 交付回填（v6.3.0 已交付、PR-023 转化、issue 关闭、统计同步）。
 
+**FR-013 退役物残留清理（build 期补充，2026-12-05）**
+skill 化过程中暴露的 v5 时代残留一并清理（不新增能力，只让 skill 内容自洽）：① skill 调用名 `@sddu-*` / `@sddu` → `sddu-*` / `sddu`（能力以 skill 形式存在，不再有 Agent 调用语法）；② 删除指向已退役 `sddu-tree` 的死指令块（7 处「完成后加载 sddu-tree Skill」）；③ `state.json` → `state.md`（docs / roadmap / spec / build / plan 的读取口径）；④ docs 扫描排除表 `.opencode/` / `opencode.json` → `.agents/` / `.sddu-config/` / `workspace/`；⑤ 输出模板优先级块「插件内置模板」→「skill 内置契约」。遗留的 v5 用语（如 `Agent` 名词、样例命令）不在本特性范围（另立问题跟踪）。
+
 ## 2. 非功能需求
 
 - **NFR-001 内核零平台事实**：`sddu/SKILL.md` 不出现具体宿主路径 / 命令（`.agents/skills`、`.opencode`、npm 等）；「skills 根」以宿主约定表述。
@@ -64,3 +67,4 @@
 | 版本 | 变更说明 | 日期 | 修订人 |
 |------|---------|------|--------|
 | v1.0 | 初始创建：12 FR / 5 NFR / 5 EC | 2026-12-05 | SDDU Spec Agent |
+| v1.1 | build 期补充 FR-013（退役物残留清理，skill 化过程中暴露） | 2026-12-05 | SDDU Spec Agent |
