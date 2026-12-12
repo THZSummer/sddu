@@ -10,7 +10,7 @@
 > **更新人**: SDDU Roadmap Agent  
 > **更新时间**: 2026-12-13  
 > **更新说明**: v26.18.0 —— FR-CLEANUP-001「仓库瘦身」交付回填（validate ✅ V1~V9 全过）：git rm 四片 55 文件 / 7191 行（docs / examples / e2e 整目录——structure-regression.mjs 随删，护栏能力让渡 PR-024 / scripts-install 整目录——安装回归纯手工复制一组两件）；README 安装节重写 + 旧布局三形态迁移说明；薄启动器提示文案改 README 指引；仓库根收敛六件套。变更面：§1 统计 + timeline · §2 v6.7.0 行 → 已交付 · §3 FR-CLEANUP-001 行 → completed + pie · §5 v6.7.0 entry 里程碑回填 · §6 卡片状态回填 · §8 +本行 · meta 同步
-> **当前项目版本**: v6.7.0  
+> **当前项目版本**: v6.7.1  
 > **全局状态**: 规划中 — 40 特性（38 completed / 1 suspended / 1 terminated）+ 15 项未立项提案（PR-001~PR-012、PR-015~PR-016、PR-024；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
 > **生成方式**: 增量更新  
 <!-- /sddu:zone -->
@@ -1283,3 +1283,4 @@ timeline
 | v26.16.0 | FR-SKILL-003 交付回填（validate ✅ / 122 断言全绿；按 §5.0 回填端口规程执行，重投影 rewrite 区幂等）：§1 统计（39 特性 37 completed）+ v6.6.0 交付表述 + timeline v6 行进度 · §2 v6.6.0 表行 → 已交付 · §3 FR-SKILL-003 特性行 → completed + feature pie 36→37（移除进行中）· §5 v6.6.0 entry 里程碑回填（4 commit / 122 断言 / R-02 事故修正）· §6 FR-SKILL-003 卡片状态回填 · §8 +本行；meta 同步（39 特性 37 completed / 14 提案 / 46 问题，版本 v26.16.0，当前项目版本 v6.6.0） | 2026-12-13 | SDDU Roadmap Agent |
 | v26.17.0 | FR-CLEANUP-001 立项登记（FR 直立，无 PR 来源，用户 2026-12-13 发起）+ 用户对齐终版清单（四项整删：docs / examples / e2e 整目录 / scripts-install 整目录）+ 真 e2e 愿景登记 PR-024（agent 驱动全流程验证，v7.1.0，与 PR-011 同域）：§1 统计 40 特性 + timeline v6 行 · §2 +v6.7.0 表行（规划中）· §3 +FR-CLEANUP-001 特性行 + +PR-024 提案行 + feature pie +进行中 · §5 +v6.7.0 entry · §6 +FR-CLEANUP-001 卡片 + PR-024 卡片 · §8 本行更新；meta 同步（40 特性 37 completed / 15 提案 / 46 问题，版本 v26.17.0，当前项目版本 v6.6.0 不变） | 2026-12-13 | SDDU Roadmap Agent |
 | v26.18.0 | FR-CLEANUP-001 交付回填（validate ✅ V1~V9 全过；按 §5.0 回填端口规程执行）：§1 统计（40 特性 38 completed）+ v6.7.0 交付表述 + timeline v6 行进度 · §2 v6.7.0 表行 → 已交付 · §3 FR-CLEANUP-001 特性行 → completed + feature pie 37→38（移除进行中）· §5 v6.7.0 entry 里程碑回填 · §6 FR-CLEANUP-001 卡片状态回填 · §8 +本行；meta 同步（40 特性 38 completed / 15 提案 / 46 问题，版本 v26.18.0，当前项目版本 v6.7.0） | 2026-12-13 | SDDU Roadmap Agent |
+| v26.18.1 | v6.7.1 缺陷修复（sddu-fast 通道）：补回仓库根 README.md——v6.0.0 本质化时「README 入本体」按新视角裁剪，面向仓库访客的落地页内容（badges / 看病比喻 / 七阶段表 / 三原则 / 安装）丢失；现以旧 README 为基底复活并适配 v6.7.0 单 skill 形态，指向 .sddu/README.md 作深入阅读；内核版本头 bump v6.7.1（缺陷修复显式例外，同 v6.2.1/v6.4.1 先例）；+dogfood 模板同步 | 2026-12-13 | SDDU Fast Agent |
