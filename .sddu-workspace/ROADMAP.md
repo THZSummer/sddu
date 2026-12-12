@@ -9,9 +9,9 @@
 > **版本**: v26.16.0  
 > **更新人**: SDDU Roadmap Agent  
 > **更新时间**: 2026-12-13  
-> **更新说明**: v26.16.0 —— FR-SKILL-003「单 skill 归一 + .sddu-workspace 前缀化」交付回填（validate ✅ / 122 断言全绿，**首次全程运行于 .sddu-workspace/ 新路径**）：能力本体 `.sddu/`（内核 + skills/ 11 单元平移零 diff）+ 薄启动器 22 行（harness 目录消失→重现 live 实证）+ `.sddu-workspace/` 前缀化 + ADR-039 三分支判别（R-02 误判实测发生并修正）。变更面：§1 统计 + timeline · §2 v6.6.0 行 → 已交付 · §3 FR-SKILL-003 行 → completed · §5 v6.6.0 entry 里程碑回填 · §6 FR-SKILL-003 卡片状态回填 · §8 +本行 · meta 同步
+> **更新说明**: v26.17.0 —— FR-CLEANUP-001「仓库瘦身」FR 直立立项登记（无 PR 来源，用户 2026-12-13 发起）：删除 v3~v5 时代遗留死文件三片——`docs/` 18 件（检查清单 / dsh 文档 / 竞品调研，末次改动 2026-09-27）、`examples/` 26 件（旧树形 demo，末次 2026-06-13）、`e2e/` 旧 jest 三件套（末次 2026-06-21，仓库无 package.json，jest 体系名存实亡）；活资产（.sddu/ / .sddu-workspace/ / sddu-project-template/ / install.sh / structure-regression.mjs）不动。变更面：§1 统计 + timeline · §2 +v6.7.0 行（规划中）· §3 +FR-CLEANUP-001 特性行 + pie +进行中 · §5 +v6.7.0 entry · §6 +FR-CLEANUP-001 卡片 · §8 +本行 · meta 同步
 > **当前项目版本**: v6.6.0  
-> **全局状态**: 规划中 — 39 特性（37 completed / 1 suspended / 1 terminated）+ 14 项未立项提案（PR-001~PR-012、PR-015~PR-016；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
+> **全局状态**: 规划中 — 40 特性（37 completed / 1 suspended / 1 terminated / 1 进行中 FR-CLEANUP-001）+ 14 项未立项提案（PR-001~PR-012、PR-015~PR-016；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
 > **生成方式**: 增量更新  
 <!-- /sddu:zone -->
 
@@ -25,7 +25,7 @@ graph LR
     R --> G[AI 辅助软件工程标准工作流]
 ```
 
-SDDU（Spec-Driven Development Ultimate）是一套面向 AI 辅助开发的规范驱动工作流框架，现由 12 个平级 skill 协同承载（sddu 方法论内核 + 7 阶段 skill + sddu-fast / sddu-roadmap / sddu-docs 独立流程 skill + sddu-config 配置调度；v6.0.0 剥离 Agent / 插件 / 模板载体后一律降位为纯文档，v6.3.0 已把能力单元升级为 12 个平级 skill（宿主可发现、可整包复制））。项目自 2026 年 3 月启动，已迭代至 v6.6.0，39 个 Feature 中 37 个完成 validated（另 1 项 suspended、1 项 terminated）；以「树形 Feature 嵌套」「增量保留区合并」「双层可扩展架构」形成差异化优势。
+SDDU（Spec-Driven Development Ultimate）是一套面向 AI 辅助开发的规范驱动工作流框架，v6.6.0 起对外为单 skill 形态：能力本体 `.sddu/`（方法论内核 + 7 阶段单元 + sddu-fast / sddu-roadmap / sddu-docs / sddu-config 共 11 个内部单元）+ `.agents/skills/sddu/` 薄启动器（宿主唯一可见入口；v6.0.0 剥离 Agent / 插件 / 模板载体后一律降位为纯文档，v6.3.0 曾拆 12 平级 skill，v6.6.0 归一收束）。项目自 2026 年 3 月启动，已迭代至 v6.6.0，40 个 Feature 中 37 个完成 validated（另 1 项 suspended、1 项 terminated、1 项进行中 FR-CLEANUP-001——v6.7.0 仓库瘦身已立项）；以「树形 Feature 嵌套」「增量保留区合并」「双层可扩展架构」形成差异化优势。
 
 长期愿景是成为 AI 辅助软件工程的标准工作流框架。演进路径：v3.0.0 系列聚焦质量闭环；v3.3.0 的 FR-FAST-001 / FR-SKILL-001 使 SDDU 进入「固定引擎 + 可扩展能力」双层架构；v4.0.0 完成三域分层与平台适配器隔离。2026-09-27 按树形三段式模型重排后，重心为「走出 OpenCode」——**v5「多平台适配」大版本**下 v5.0.0「DSH 适配」、v5.1.0「dsh 安装流程优化」、v5.2.0「dsh 模板引擎」已交付、v5.2.1「dsh 模板引擎缺陷修复」已交付，「平台适配层抽象」于 2026-11-22 移出 v5、单列为 v12「多平台适配（二期）」大版本（v12.0.0），v5 一期就此收束；**v11「生态开放与推广」**大版本（custom-sddu 用户自定义钩子 / sddu 推广）已规划；2026-11-22 用户拍板**「回归方法论本质」**——新增 **v6「简化与本质化」**大版本（v6.0.0：方法论内核蒸馏 + 载体瘦身；模板 / Skill / 插件 / 平台适配等载体一律降位为可替换的附属品），原五组后移主题顺延为 v7 ~ v11；全部未实施提案重组为 v6 ~ v12 八个大版本下的特性版本（v6.0.0 ~ v12.0.0），版本清单按版本号递增排列。**v6 系列进展（2026-11-25 ~ 2026-12-05）**：v6.0.0 方法论内核蒸馏（FR-ESSENCE-001）、v6.1.0 安装范式平级三分 + 钩子注释引导（FR-LAYOUT-001）、v6.2.0 ~ v6.2.2 fast 工作流重构与外显（FR-FAST-002 ~ FR-FAST-004）已交付；**v6.3.0「能力 Skill 化」（PR-023 → FR-SKILL-002）已交付**——内核 + 10 模块 → 12 个平级 skill、新增 sddu-config、保留整包复制可能；**v6.4.0「roadmap 软联动」（FR-ROADMAP-002，FR 直立无 PR 来源）已交付**——立项登记端口接入主流程（阶段 0 承载 skill、PR→FR 两卡转化协议、validated 回填触发、标记零即时写，phase 枚举不变）；**v6.4.1「正文摘要 Agent 同步」（FR-STATE-001，缺陷修复）已交付**——完成协议显式含正文同步，SDDU 全部文档零人工同步）；**v6.5.0「state.md 模板入内核 skill」（FR-STATE-002）已交付**——格式唯一权威 `contracts/state.md`，状态文件格式不再飘忽；**v6.6.0「单 skill 归一」（FR-SKILL-003）已交付**——能力本体归位 `.sddu/`（内部 11 个 skill 单元平移零改动）+ 薄启动器保 @sddu 触发，安装 = 复制一组两件，产物区前缀化 `.sddu-workspace/`。
 <!-- /sddu:zone -->
@@ -39,7 +39,7 @@ timeline
     v3.0.0 : 质量与工作流改进 : 已交付
     v4.0.0 : 源码架构重组 : 已发布
     v5 : 多平台适配（一期） : 已收束（v5.0.0~v5.2.1 已交付）
-    v6 : 简化与本质化 : 进行中（v6.0.0~v6.6.0 已交付）
+    v6 : 简化与本质化 : 进行中（v6.0.0~v6.6.0 已交付；v6.7.0 仓库瘦身进行中）
     v10 : Agent 行为与主动性增强 : 提议中
     v11 : 生态开放与推广 : 提议中
     v12 : 多平台适配（二期） : 提议中
@@ -72,6 +72,7 @@ timeline
 | v6 | 简化与本质化 | v6.4.1 | state.md 正文摘要 Agent 同步——完成协议显式步骤，用户零人工同步（缺陷修复，显式例外） | 2026-12-05 | 已交付 | 1 | 0 |
 | v6 | 简化与本质化 | v6.5.0 | state.md 模板入内核 skill——格式唯一权威 contracts/state.md，不开放用户覆盖（格式即协议） | 2026-12-05 | 已交付 | 1 | 0 |
 | v6 | 简化与本质化 | v6.6.0 | 单 skill 归一——能力本体 `.sddu/`（内部 skill 化单元平移）+ `.agents/skills/sddu/` 薄启动器 + workspace 前缀化 `.sddu-workspace/` | 2026-12-13 | 已交付 | 1 | 0 |
+| v6 | 简化与本质化 | v6.7.0 | 仓库瘦身——删除 v3~v5 遗留死文件（docs / examples / 旧 e2e jest 三件套） | 2026-12-13 | 规划中 | 1 | 0 |
 | v7 | 质量与工程闭环收尾 | v7.0.0 | Build Agent Wave 一体化（含 phase 推断修复） | TBD | 提议中 | 2 | 2 |
 | v7 | 质量与工程闭环收尾 | v7.1.0 | 框架级自验证流程 | TBD | 提议中 | 1 | 1 |
 | v8 | 项目知识基础设施（续） | v8.0.0 | 全局项目配置 | TBD | 提议中 | 1 | 2 |
@@ -103,6 +104,7 @@ timeline
 ```mermaid
 pie title 特性状态分布
     "已完成" : 37
+    "进行中" : 1
     "搁置 / 终止" : 2
 ```
 
@@ -147,6 +149,7 @@ pie title 特性状态分布
 | FR-STATE-001 | state.md 正文摘要 Agent 同步——完成协议显式步骤，用户零人工更新 | 特性 | completed / validated（2026-12-05，✅ 通过：77 断言全绿） | v6.4.1 |
 | FR-STATE-002 | state.md 模板入内核 skill——格式唯一权威，避免状态文件格式飘忽 | 特性 | completed / validated（2026-12-05，✅ 通过：84 断言全绿） | v6.5.0 |
 | FR-SKILL-003 | 单 skill 归一——能力本体 `.sddu/` + 薄启动器；workspace → .sddu-workspace 前缀化（FR 直立，无 PR 来源） | 特性 | completed / validated（2026-12-13，✅ 通过：122 断言全绿、三安装场景实测、harness 触发链 live 实证） | v6.6.0 |
+| FR-CLEANUP-001 | 仓库瘦身——删除 v3~v5 遗留死文件三片（docs / examples / 旧 e2e jest 三件套）（FR 直立，无 PR 来源） | 特性 | in-progress（registered 2026-12-13） | v6.7.0 |
 
 | PR-010 | Build Agent Wave 一体化（FR-QUALITY-001） | 保留 | build 阶段核心能力，与内核无冲突 | v7.0.0 |
 | PR-012 | auto-updater phase 推断修复（FR-QUALITY-005） | 关闭 | 对象消失：auto-updater 随 ADR-018 退役 | v7.0.0 |
@@ -447,6 +450,14 @@ graph LR
 - **关联问题**: 无（与 P-046 旧用语残留清理存在文本面交集，但归属不同特性）
 - **里程碑**: 已交付（2026-12-13）— 当日立项 → 交付：4 commit（Wave1 纯移动零 diff / Wave2 白名单改写 / Wave3 启动器与安装器 / Wave4 e2e 122 断言）；e2e 84→122 断言全绿；三安装场景实测；ADR-039 判别三分支经 R-02 实际事故验证修正
 - **风险与依赖**: 触发面收窄（原 11 个 skill 的细分触发并入薄启动器单入口）；`@sddu-<stage>` 直接命令语法失效；`.sddu/` 与旧布局同名（迁移判别重写）；e2e 12-skill 结构断言、install.sh 复制逻辑与内核「复制契约」相对引用基线（原 `../<skill>` → 现 `skills/<x>`）需同步改写
+<!-- /sddu:entry -->
+<!-- sddu:entry id="v6.7.0" -->
+### v6.7.0 — 仓库瘦身：删除历史遗留死文件
+- **目标**: 响应用户 2026-12-13 发起「删除项目中无用的文件」：清除 v3~v5 时代遗留、与 v6.6.0 形态无关的死文件三片——① `docs/` 18 件（v3 检查清单 / state-schema v2 / v5 dsh 定位与竞品调研，末次改动 2026-09-27）；② `examples/` 26 件（旧树形模型 demo，末次 2026-06-13）；③ `e2e/` 旧 jest 三件套（multi-feature.test.ts + jest.config.ts + e2e/scripts/，末次 2026-06-21，仓库已无 package.json）。判定标准与逐文件去留（含 sddu-workflow.test.ts 降级态）由 discovery 确立。
+- **关联特性**: FR-CLEANUP-001（FR 直立；进行中：specs-tree-v6.07.0-repo-slim，registered 2026-12-13）
+- **关联问题**: 无（与 P-046 v5 用语残留有文本面交集但归属不同特性）
+- **里程碑**: 进行中（2026-12-13 立项）— 待 discovery 判定标准 → 全流程推进
+- **风险与依赖**: 误删仍被引用的文件（e2e 断言 / install.sh / README 引用面需 grep 交叉）；删除属破坏性操作 → git 历史留底可回溯
 <!-- /sddu:entry -->
 <!-- sddu:entry id="v7.0.0" -->
 ### v7.0.0 — Build Agent Wave 一体化（含 phase 推断修复）
@@ -855,6 +866,12 @@ graph LR
 - **状态与去向**: 已交付（2026-12-12 立项 → 2026-12-13 交付：completed / validated，✅ 通过——122 断言全绿、dogfood 双 IDENTICAL、harness 目录消失/重现 live 实证、R-02 误判实测并修正）。ADR-038/039 落档。
 - **风险与依赖**: 触发面收窄与 `@sddu-<stage>` 命令失效为已知代价（用户知情）；`.sddu/` 与 v6.1/v6.2 旧布局同名（安装器迁移判别重写）；e2e / install.sh / 内核复制契约（相对引用基线变化）为改动集中面；docs 契约 20 个文件名是否顺带去前缀待 discovery 阶段定。
 <!-- /sddu:entry -->
+<!-- sddu:entry id="FR-CLEANUP-001" -->
+### FR-CLEANUP-001 — 仓库瘦身：删除历史遗留死文件
+- **定位**: 2026-12-13 用户发起「删除项目中无用的文件」。摸底：死重三片 = `docs/`（18 件，末次 2026-09-27）、`examples/`（26 件，末次 2026-06-13）、`e2e/` 旧 jest 三件套（末次 2026-06-21，jest 体系名存实亡）；活资产 = `.sddu/` + `.sddu-workspace/`（458 件特性档案）+ `sddu-project-template/` + `scripts/install/` + `e2e/structure-regression.mjs`。**优先级**: P1；**版本归属**: v6.7.0；**详档锚点**: `.sddu-workspace/specs-tree-root/specs-tree-v6.07.0-repo-slim/`；**关联问题**: 无
+- **状态与去向**: 进行中（registered 2026-12-13，FR 直立无 PR 来源；三片候选已摸底，判定标准待 discovery）。
+- **风险与依赖**: 引用面交叉（README / e2e / install 对 docs/examples 的引用需 grep 核查后删除）；删除可回溯（git 历史）。
+<!-- /sddu:entry -->
 <!-- /sddu:zone -->
 
 ## 7. 问题详情
@@ -1258,3 +1275,4 @@ timeline
 | v26.14.0 | FR-STATE-002 交付回填（validate ✅ / 84 断言全绿）：§1 统计（38 特性 36 completed）+ v6.5.0 交付表述 · §2 timeline v6 行进度 + v6.5.0 表行 · §3 +FR-STATE-002 特性行（FR 直立）+ feature pie 35→36 · §5 +v6.5.0 entry · §6 +FR-STATE-002 卡片 · §8 +本行；meta 同步（38 特性 36 completed / 14 提案 / 46 问题，版本 v26.14.0，当前项目版本 v6.5.0） | 2026-12-05 | SDDU Roadmap Agent |
 | v26.15.0 | FR-SKILL-003 立项登记（FR 直立，无 PR 来源，用户 2026-12-12 发起，目录形态两轮调整后当日定稿——能力本体 `.sddu/` + `.agents/skills/sddu/` 薄启动器 + `.sddu-workspace/` 前缀化；按 §5.0 登记端口规程执行）：§1 统计 39 特性 + timeline v6 行 · §2 +v6.6.0 表行（规划中）· §3 +FR-SKILL-003 特性行 + feature pie +进行中 · §5 +v6.6.0 entry（目标 / 里程碑 / 风险）· §6 +FR-SKILL-003 卡片 · §8 +本行；meta 同步（39 特性 36 completed / 14 提案 / 46 问题，版本 v26.15.0，当前项目版本 v6.5.0 不变） | 2026-12-12 | SDDU Roadmap Agent |
 | v26.16.0 | FR-SKILL-003 交付回填（validate ✅ / 122 断言全绿；按 §5.0 回填端口规程执行，重投影 rewrite 区幂等）：§1 统计（39 特性 37 completed）+ v6.6.0 交付表述 + timeline v6 行进度 · §2 v6.6.0 表行 → 已交付 · §3 FR-SKILL-003 特性行 → completed + feature pie 36→37（移除进行中）· §5 v6.6.0 entry 里程碑回填（4 commit / 122 断言 / R-02 事故修正）· §6 FR-SKILL-003 卡片状态回填 · §8 +本行；meta 同步（39 特性 37 completed / 14 提案 / 46 问题，版本 v26.16.0，当前项目版本 v6.6.0） | 2026-12-13 | SDDU Roadmap Agent |
+| v26.17.0 | FR-CLEANUP-001 立项登记（FR 直立，无 PR 来源，用户 2026-12-13 发起；按 §5.0 登记端口规程执行）：§1 统计 40 特性 + timeline v6 行 · §2 +v6.7.0 表行（规划中）· §3 +FR-CLEANUP-001 特性行 + feature pie +进行中 · §5 +v6.7.0 entry（目标 / 里程碑 / 风险）· §6 +FR-CLEANUP-001 卡片 · §8 +本行；meta 同步（40 特性 37 completed / 14 提案 / 46 问题，版本 v26.17.0，当前项目版本 v6.6.0 不变） | 2026-12-13 | SDDU Roadmap Agent |
