@@ -3,12 +3,12 @@ feature: v6.06.0-single-skill
 featureId: FR-SKILL-003
 name: 单 skill 归一——12 个平级 skill 合并为对外唯一的 sddu skill（内部保持 skill 化单元）
 version: v6.6.0
-phase: builded
-status: tracked
+phase: validated
+status: completed
 depth: 0
 childrens: []
 phaseHistory:
-  - phase: builded
+  - phase: validated
     timestamp: "2026-12-12T23:25:00+08:00"
     triggeredBy: sddu-roadmap
     comment: "FR 直立立项登记（无 PR 来源）：v6.6.0 单 skill 归一"
@@ -20,9 +20,11 @@ description: 能力本体归一至 .sddu/（内核+契约+11 内部 skill 单元
 
 ## 当前状态
 
-- 阶段：builded（实施构建完成：9/9 任务、4 commit、e2e 84→122 断言全绿、安装三场景全过、dogfood 双 IDENTICAL；含 4 项过程修正——模板同步滞后、R-002 实际发生并修正、STAMP 前移、旧 skill 清理）
-- 下一步：review（按 review.md 策略 C1~C12 执行审查并落 review-report.md）
+- 阶段：validated（产物验证完成：V1~V14 全过，FR/NFR 100% 覆盖，122 断言全绿；status=completed）
+- 下一步：无（终态）
 - 负责人：SDDU Agent
+
+**定稿标记：✅ 已定稿（2026-12-13）**
 
 ## 决策记录
 
@@ -33,7 +35,9 @@ description: 能力本体归一至 .sddu/（内核+契约+11 内部 skill 单元
 
 ## 更新时间
 
-- 2026-12-13T00:50:00+08:00 build 完成，build.md 落盘（4 commit：4ea0514 / a01eb79 / f2f1c9c / Wave4 待提交）
+- 2026-12-13T01:15:00+08:00 validate 完成，validate-report.md 落盘（V1~V14 全过）；status → completed；触发 roadmap 回填
+- 2026-12-13T01:05:00+08:00 review 完成，review-report.md 落盘（C1~C12：12 ✅ / 0 阻塞）
+- 2026-12-13T00:50:00+08:00 build 完成，build.md 落盘（4 commit：4ea0514 / a01eb79 / f2f1c9c / 90c7d16）
 - 2026-12-13T00:20:00+08:00 逆向检验准备链并行落盘：review.md（C1~C12 策略）+ validate.md（V1~V14 策略），phase 不变（二维时序，策略态）
 - 2026-12-13T00:10:00+08:00 tasks 完成，tasks.md 落盘（9 任务 / 4 波次）
 - 2026-12-13T00:00:00+08:00 plan 完成，plan.md + ADR-038/039 落盘（方案 A、文件影响 10 组、风险 5 项）
