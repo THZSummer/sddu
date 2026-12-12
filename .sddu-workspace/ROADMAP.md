@@ -10,8 +10,8 @@
 > **更新人**: SDDU Roadmap Agent  
 > **更新时间**: 2026-12-13  
 > **更新说明**: v26.18.0 —— FR-CLEANUP-001「仓库瘦身」交付回填（validate ✅ V1~V9 全过）：git rm 四片 55 文件 / 7191 行（docs / examples / e2e 整目录——structure-regression.mjs 随删，护栏能力让渡 PR-024 / scripts-install 整目录——安装回归纯手工复制一组两件）；README 安装节重写 + 旧布局三形态迁移说明；薄启动器提示文案改 README 指引；仓库根收敛六件套。变更面：§1 统计 + timeline · §2 v6.7.0 行 → 已交付 · §3 FR-CLEANUP-001 行 → completed + pie · §5 v6.7.0 entry 里程碑回填 · §6 卡片状态回填 · §8 +本行 · meta 同步
-> **当前项目版本**: v6.7.1  
-> **全局状态**: 规划中 — 40 特性（38 completed / 1 suspended / 1 terminated）+ 15 项未立项提案（PR-001~PR-012、PR-015~PR-016、PR-024；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
+> **当前项目版本**: v6.7.2  
+> **全局状态**: 规划中 — 40 特性（38 completed / 1 suspended / 1 terminated）+ 15 项未立项提案（PR-001~PR-012、PR-015~PR-016、PR-024；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 47 项（P-047 新增：种子 ROADMAP 决策墙；P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
 > **生成方式**: 增量更新  
 <!-- /sddu:zone -->
 
@@ -230,6 +230,7 @@ pie title 问题类型分布
 | P-044 | 问题 | fast 方法论缺位：sddu-fast 现行组织围绕任务类型边界表而非 SDDU 思维链——只知 SDDU 目录长什么样、不按 SDDU 思路做事；且模块内含 state.json / TREE.md / .opencode 等 v6.0.0 退役物残留引用 | 中 | v6.2.0 | 关闭（已由 FR-FAST-002 承载，2026-12-05 交付） |
 | P-045 | 问题 | 能力载体错位：SDDU 能力以 `.sddu/modules/*.md` 模块形式存在，宿主 skill 机制无法发现、用户也无法把整套能力复制到自己目录复用（内部引用绑定 `.sddu/` 项目路径，能力层与配置/产物层未解耦） | 中 | v6.3.0 | 关闭（已由 FR-SKILL-002 承载，2026-12-05 交付） |
 | P-046 | 文档债 | v5 用语与旧插件文档残留：阶段 skill 中 `Agent` 名词约 60 行 / 通用 npm 示例；仓库级 `dev-guide` skill 仍描述已退役 `src/`、`dist/`、`.opencode/` 旧插件形态；`e2e/scripts/*/README.md` 与 `docs/` 历史文档仍含 `.sddu/` 旧路径；ROADMAP §6 特性卡片自 FR-ESSENCE-001 起断档 | 低 | v6.3.1 | 开放 |
+| P-047 | 问题 | 种子 ROADMAP 无 sddu:zone 标记——install 复制的产物骨架在首次立项登记时被判「非模板结构」，触发三选项决策墙（正确但卡体验） | 中 | v6.8.0+ | 开放（README 三场景实测 agent B 第三次独立印证；修法 = 模板种子带合法 zone 标记，roadmap §5.4 Step A2 即可增量更新） |
 <!-- /sddu:zone -->
 
 ## 5. 版本详情
@@ -1218,6 +1219,15 @@ graph LR
 - **建议处置**: 一次性批量清理：`Agent` → `skill`（保留历史修订行原文）、删通用示例平台绑定、dev-guide 按 skill 化后布局重写、e2e README / docs 历史路径归档、ROADMAP §6 补 6 张特性卡片。
 - **状态与流转**: 开放（2026-12-05 登记）
 <!-- /sddu:entry -->
+<!-- sddu:entry id="P-047" -->
+### P-047 — 种子 ROADMAP 无 zone 标记（首启登记决策墙）
+- **描述**: `sddu-project-template/.sddu-workspace/ROADMAP.md` 种子仅 3 行文本、无任何 `sddu:zone` 标记；用户首次立项登记时 sddu-roadmap §5.4 Step A3 判定「非模板结构」，正确地拒绝写入并抛出「按新模板重构 / 保留现状 / 仅增量补充」三选项——协议行为自洽，但新用户首步即遇决策墙（与 EC-001 lazy 哲学相悖）。
+- **影响**: 新用户首次体验；roadmap 软联动首轮即中断（立项照常但「未入册」）。
+- **归属**: 待规划版本（候选 v6.8.0+，可与 §5.0 登记端口写入集矩阵一并处理）。
+- **建议处置**: 模板种子改为带合法 zone 标记的空骨架（8 H2 + 9 zone 全配对、内容占位），使首次登记即走 A2 增量更新路径。
+- **状态与流转**: 开放（2026-12-13 登记；实证链 = dogfood 体验报告 → README 三场景实测 agent B 独立复现）。
+<!-- /sddu:entry -->
+
 <!-- /sddu:zone -->
 
 ## 8. 修订记录
@@ -1282,5 +1292,6 @@ timeline
 | v26.15.0 | FR-SKILL-003 立项登记（FR 直立，无 PR 来源，用户 2026-12-12 发起，目录形态两轮调整后当日定稿——能力本体 `.sddu/` + `.agents/skills/sddu/` 薄启动器 + `.sddu-workspace/` 前缀化；按 §5.0 登记端口规程执行）：§1 统计 39 特性 + timeline v6 行 · §2 +v6.6.0 表行（规划中）· §3 +FR-SKILL-003 特性行 + feature pie +进行中 · §5 +v6.6.0 entry（目标 / 里程碑 / 风险）· §6 +FR-SKILL-003 卡片 · §8 +本行；meta 同步（39 特性 36 completed / 14 提案 / 46 问题，版本 v26.15.0，当前项目版本 v6.5.0 不变） | 2026-12-12 | SDDU Roadmap Agent |
 | v26.16.0 | FR-SKILL-003 交付回填（validate ✅ / 122 断言全绿；按 §5.0 回填端口规程执行，重投影 rewrite 区幂等）：§1 统计（39 特性 37 completed）+ v6.6.0 交付表述 + timeline v6 行进度 · §2 v6.6.0 表行 → 已交付 · §3 FR-SKILL-003 特性行 → completed + feature pie 36→37（移除进行中）· §5 v6.6.0 entry 里程碑回填（4 commit / 122 断言 / R-02 事故修正）· §6 FR-SKILL-003 卡片状态回填 · §8 +本行；meta 同步（39 特性 37 completed / 14 提案 / 46 问题，版本 v26.16.0，当前项目版本 v6.6.0） | 2026-12-13 | SDDU Roadmap Agent |
 | v26.17.0 | FR-CLEANUP-001 立项登记（FR 直立，无 PR 来源，用户 2026-12-13 发起）+ 用户对齐终版清单（四项整删：docs / examples / e2e 整目录 / scripts-install 整目录）+ 真 e2e 愿景登记 PR-024（agent 驱动全流程验证，v7.1.0，与 PR-011 同域）：§1 统计 40 特性 + timeline v6 行 · §2 +v6.7.0 表行（规划中）· §3 +FR-CLEANUP-001 特性行 + +PR-024 提案行 + feature pie +进行中 · §5 +v6.7.0 entry · §6 +FR-CLEANUP-001 卡片 + PR-024 卡片 · §8 本行更新；meta 同步（40 特性 37 completed / 15 提案 / 46 问题，版本 v26.17.0，当前项目版本 v6.6.0 不变） | 2026-12-13 | SDDU Roadmap Agent |
-| v26.18.0 | FR-CLEANUP-001 交付回填（validate ✅ V1~V9 全过；按 §5.0 回填端口规程执行）：§1 统计（40 特性 38 completed）+ v6.7.0 交付表述 + timeline v6 行进度 · §2 v6.7.0 表行 → 已交付 · §3 FR-CLEANUP-001 特性行 → completed + feature pie 37→38（移除进行中）· §5 v6.7.0 entry 里程碑回填 · §6 FR-CLEANUP-001 卡片状态回填 · §8 +本行；meta 同步（40 特性 38 completed / 15 提案 / 46 问题，版本 v26.18.0，当前项目版本 v6.7.0） | 2026-12-13 | SDDU Roadmap Agent |
+| v26.18.0 | FR-CLEANUP-001 交付回填（validate ✅ V1~V9 全过；按 §5.0 回填端口规程执行）：§1 统计（40 特性 38 completed）+ v6.7.0 交付表述 + timeline v6 行进度 · §2 v6.7.0 表行 → 已交付 · §3 FR-CLEANUP-001 特性行 → completed + feature pie 37→38（移除进行中）· §5 v6.7.0 entry 里程碑回填 · §6 FR-CLEANUP-001 卡片状态回填 · §8 +本行；meta 同步（40 特性 38 completed / 15 提案 / 47 问题，版本 v26.18.0，当前项目版本 v6.7.0） | 2026-12-13 | SDDU Roadmap Agent |
 | v26.18.1 | v6.7.1 缺陷修复（sddu-fast 通道）：补回仓库根 README.md——v6.0.0 本质化时「README 入本体」按新视角裁剪，面向仓库访客的落地页内容（badges / 看病比喻 / 七阶段表 / 三原则 / 安装）丢失；现以旧 README 为基底复活并适配 v6.7.0 单 skill 形态，指向 .sddu/README.md 作深入阅读；内核版本头 bump v6.7.1（缺陷修复显式例外，同 v6.2.1/v6.4.1 先例）；+dogfood 模板同步 | 2026-12-13 | SDDU Fast Agent |
+| v26.18.2 | v6.7.2 缺陷修复（sddu-fast，README 三场景实测驱动——A 全新项目 4/5 · B 已有项目 3.5/5 · C 断链排错 4.5/5）：根 README 安装节 + 自检命令 / 产物路径与命名示例（治实测命名分叉 0.01.0 vs v0.01.0）/ 宿主兼容 / 弱网提示；深入阅读 ROADMAP 链接加注；.sddu/README.md 同步；内核 §3 命名字面示例 + §9 规则 9 措辞改「10 带钩子单元对齐」；P-047 登记（种子 ROADMAP 无 zone 标记首启决策墙）；版本口径 v6.7.2 三处一致 | 2026-12-13 | SDDU Fast Agent |

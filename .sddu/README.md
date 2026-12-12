@@ -30,14 +30,18 @@ SDDU 是一个 **spec-driven 开发框架**：把「想法 → 需求 → 设计
 **项目级**（手工复制一组两件 + 按需两件）：
 
 ```bash
-git clone <repo-url> sddu-repo
+git clone <repo-url> sddu-repo          # 弱网可用镜像前缀或本地已有副本，纯文件复制源无所谓
 cp -r sddu-repo/sddu-project-template/.sddu                <你的项目>/.sddu                # ① 能力本体
 mkdir -p <你的项目>/.agents/skills
 cp -r sddu-repo/sddu-project-template/.agents/skills/sddu  <你的项目>/.agents/skills/sddu  # ② 薄启动器
+# 安装自检（两件齐备打印 OK；缺 ② 时 @sddu 将静默找不到）：
+test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK
 # 需要钩子扩展与产物骨架时（可选）：
 cp -r sddu-repo/sddu-project-template/.sddu-config         <你的项目>/.sddu-config         # ③ 钩子种子
 cp -r sddu-repo/sddu-project-template/.sddu-workspace      <你的项目>/.sddu-workspace      # ④ 产物种子
 ```
+
+**宿主兼容**：`@sddu` 触发依赖宿主 harness 扫描 `.agents/skills/`（DSH / opencode 等均支持）；其他宿主直接让 AI 读项目根 `.sddu/SKILL.md`。**产物落点**：`<你的项目>/.sddu-workspace/specs-tree-root/specs-tree-v0.01.0-<slug>/`（`v` 前缀 + 次段两位零填充）。
 
 **旧布局升级迁移**（v6.6 及以前安装过 SDDU 的项目）：
 
@@ -80,7 +84,7 @@ discovery   spec        plan        tasks       build       review      validate
 - **status（状态）**：特性的流转标记（追踪中 / 已完成 / 搁置 / 终止 / 迁出，5 个值）。
 - **契约（contract）**：每个阶段产物的格式模板（skill 内 `contracts/`），告诉你「这个阶段该产出什么、长什么样」。
 - **能力层（capability）**：`.sddu/` 本体 + 薄启动器，框架自身，可删可重建、可整组复制。
-- **钩子（hook）**：`.sddu-config/sddu-<skill>/` 下的前置 / 后置扩展点（目录名与 `.sddu/skills/sddu-<skill>/` 内部单元一一对齐），空文件即扩展点，填入内容即生效。
+- **钩子（hook）**：`.sddu-config/sddu-<skill>/` 下的前置 / 后置扩展点（目录名与 `.sddu/skills/sddu-<skill>/` 内部单元一一对应，10 个带钩子单元对齐；sddu-config 纯解析无钩子），空文件即扩展点，填入内容即生效。
 
 > 更精确的定义以 `SKILL.md`（方法论内核）为准；本 README 是内核的通俗导读。
 

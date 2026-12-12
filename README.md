@@ -65,11 +65,17 @@ git clone https://github.com/THZSummer/sddu.git sddu-repo
 cp -r sddu-repo/sddu-project-template/.sddu               <你的项目>/.sddu                # ① 能力本体
 mkdir -p <你的项目>/.agents/skills
 cp -r sddu-repo/sddu-project-template/.agents/skills/sddu <你的项目>/.agents/skills/sddu  # ② 薄启动器
+# 安装自检（两件齐备打印 OK；无输出 = 缺件，缺 ② 时 @sddu 将静默找不到）：
+test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK
 ```
 
 可选：`.sddu-config/`（钩子种子）与 `.sddu-workspace/`（产物骨架）同目录按需复制。旧版本升级迁移见 [`.sddu/README.md`](.sddu/README.md)。
 
-安装后对宿主 AI 说 `@sddu` 即进入工作流。
+> 💡 弱网提示：`git clone` 超时 / SSL 中断时，可用镜像加速（如 `gh-proxy` 类前缀）或直接从任意已存在的 sddu 仓库本地副本复制——安装只是纯文件复制，源无所谓。
+>
+> 🖥️ 宿主兼容：`@sddu` 触发依赖宿主 harness 扫描 `.agents/skills/`（DSH / opencode 等均支持）；其他宿主下直接让 AI 读项目根 `.sddu/SKILL.md`（内核）即可，无需薄启动器。
+
+安装后对宿主 AI 说 `@sddu` 即进入工作流；特性产物将落在 `<你的项目>/.sddu-workspace/specs-tree-root/` 下，目录名形如 `specs-tree-v0.01.0-my-feature/`（`v` 前缀 + 次段两位零填充，如 `v0.01.0` / `v6.04.0`）。
 
 ## 🗂 仓库结构（六件套）
 
@@ -89,7 +95,7 @@ sddu/
 
 - **方法论内核**（唯一权威）：[`.sddu/SKILL.md`](.sddu/SKILL.md)——7 阶段流程、门禁协议、状态模型、路由表
 - **能力导读**：[`.sddu/README.md`](.sddu/README.md)——安装细节、核心术语人话版
-- **版本路线图**：[`.sddu-workspace/ROADMAP.md`](.sddu-workspace/ROADMAP.md)——40 特性 / 版本规划 / 问题台账
+- **版本路线图**：[`.sddu-workspace/ROADMAP.md`](.sddu-workspace/ROADMAP.md)——40 特性 / 版本规划 / 问题台账（最小安装未含此件，见安装节可选件）
 - **最新交付**：v6.7.0 仓库瘦身（六件套收敛）、v6.6.0 单 skill 归一（`.sddu/` 本体 + 薄启动器）
 
 ## 许可证

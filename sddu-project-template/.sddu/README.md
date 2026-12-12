@@ -27,13 +27,27 @@ SDDU 是一个 **spec-driven 开发框架**：把「想法 → 需求 → 设计
 
 ## 如何安装
 
-**项目级**（推荐，含配置与产物骨架）：
+**项目级**（手工复制一组两件 + 按需两件）：
 
 ```bash
-git clone <repo-url> sddu-repo
-bash sddu-repo/scripts/install/install.sh <你的项目目录>
-# 或最小方式：把模板的 .sddu/ 与 .agents/skills/sddu/、.sddu-config/、.sddu-workspace/ 复制进项目
+git clone <repo-url> sddu-repo          # 弱网可用镜像前缀或本地已有副本，纯文件复制源无所谓
+cp -r sddu-repo/sddu-project-template/.sddu                <你的项目>/.sddu                # ① 能力本体
+mkdir -p <你的项目>/.agents/skills
+cp -r sddu-repo/sddu-project-template/.agents/skills/sddu  <你的项目>/.agents/skills/sddu  # ② 薄启动器
+# 安装自检（两件齐备打印 OK；缺 ② 时 @sddu 将静默找不到）：
+test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK
+# 需要钩子扩展与产物骨架时（可选）：
+cp -r sddu-repo/sddu-project-template/.sddu-config         <你的项目>/.sddu-config         # ③ 钩子种子
+cp -r sddu-repo/sddu-project-template/.sddu-workspace      <你的项目>/.sddu-workspace      # ④ 产物种子
 ```
+
+**宿主兼容**：`@sddu` 触发依赖宿主 harness 扫描 `.agents/skills/`（DSH / opencode 等均支持）；其他宿主直接让 AI 读项目根 `.sddu/SKILL.md`。**产物落点**：`<你的项目>/.sddu-workspace/specs-tree-root/specs-tree-v0.01.0-<slug>/`（`v` 前缀 + 次段两位零填充）。
+
+**旧布局升级迁移**（v6.6 及以前安装过 SDDU 的项目）：
+
+- 旧 `workspace/` 产物区 → `mv workspace .sddu-workspace`（内容原样保留，建议先备份）；
+- 旧平级 `sddu-*` skill 目录（v6.3~v6.5）→ 直接删除（可再生物），按上方命令重装本体 + 启动器；
+- v6.1/v6.2 旧 `.sddu/`（内含单文件 sddu.md）→ 备份后整目录删除再重装；`.sddu-config/modules/` 钩子手工并入 `.sddu-config/<单元名>/{before,after}.md`。
 
 **用户级（整组复制，跨项目复用）**：
 
@@ -70,7 +84,7 @@ discovery   spec        plan        tasks       build       review      validate
 - **status（状态）**：特性的流转标记（追踪中 / 已完成 / 搁置 / 终止 / 迁出，5 个值）。
 - **契约（contract）**：每个阶段产物的格式模板（skill 内 `contracts/`），告诉你「这个阶段该产出什么、长什么样」。
 - **能力层（capability）**：`.sddu/` 本体 + 薄启动器，框架自身，可删可重建、可整组复制。
-- **钩子（hook）**：`.sddu-config/sddu-<skill>/` 下的前置 / 后置扩展点（目录名与 `.sddu/skills/sddu-<skill>/` 内部单元一一对齐），空文件即扩展点，填入内容即生效。
+- **钩子（hook）**：`.sddu-config/sddu-<skill>/` 下的前置 / 后置扩展点（目录名与 `.sddu/skills/sddu-<skill>/` 内部单元一一对应，10 个带钩子单元对齐；sddu-config 纯解析无钩子），空文件即扩展点，填入内容即生效。
 
 > 更精确的定义以 `SKILL.md`（方法论内核）为准；本 README 是内核的通俗导读。
 

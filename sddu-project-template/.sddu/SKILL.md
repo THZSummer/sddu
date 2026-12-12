@@ -6,7 +6,7 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 <!--
   版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
 -->
-<!-- version: v6.7.1 -->
+<!-- version: v6.7.2 -->
 
 # SDDU — 方法论内核
 
@@ -60,7 +60,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 **产物存在性判定**：直接检查 Feature 目录内约定文件名是否存在（**目录即真相**，不维护产物注册副本）。
 
-**Feature 目录命名**：`specs-tree-<version>-<slug>`（version 三段式、次段两位零填充保字典序；slug 为特性短名）；state.md front-matter 的 `feature` = 去前缀的 `<version>-<slug>`。
+**Feature 目录命名**：`specs-tree-<version>-<slug>`（version 三段式、次段两位零填充保字典序；slug 为特性短名；字面示例：`specs-tree-v6.04.0-roadmap-register`、`specs-tree-v0.01.0-my-feature`——`v` 前缀必带，次段两位如 `04`/`01`）；state.md front-matter 的 `feature` = 去前缀的 `<version>-<slug>`。
 
 **ADR 存储**：ADR 随 Feature 存储于其目录内（无独立 architecture/ 目录）。
 
@@ -163,7 +163,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 6. **状态读取**：逐 Feature 读 `<项目根>/.sddu-workspace/specs-tree-root/**/state.md`（分布式状态，无单一根状态文件）。
 7. **配置解析**：项目根 = 当前工作目录；有效配置视图、缺省值与初始化由 `sddu-config` skill 给出，其他 skill 不自行解释配置。
 8. **复制契约**：能力层内部只用相对引用（`skills/<skill>/…`、本 skill 内 `contracts/…`），项目数据只用项目根相对路径（`.sddu-config/`、`.sddu-workspace/`）——因此 `.sddu/` 目录 + `.agents/skills/sddu/` 薄启动器可整组复制到任意宿主，无需改写。
-9. **钩子目录对齐**：`.sddu-config/sddu-<x>/` 钩子目录名与 `.sddu/skills/sddu-<x>/` 内部单元名一一对齐；任何单元改名须双侧同步（e2e 校验两套目录名集合一致）。
+9. **钩子目录对齐**：`.sddu-config/sddu-<x>/` 钩子目录名与 `.sddu/skills/sddu-<x>/` 内部单元名一一对应——**10 个带钩子单元**目录齐全对齐（sddu-config 为纯解析单元、无钩子，故不设目录）；任何单元改名须双侧同步。
 
 ## 10. state.md front-matter 字段契约
 
