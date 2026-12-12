@@ -3,7 +3,7 @@ name: sddu-roadmap
 description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROADMAP（版本清单、特性清单、问题台账、修订记录）时加载。独立流程 skill，通常由 sddu 内核调度。"
 ---
 
-<!-- 权威来源：内核 skill（../sddu/SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
+<!-- 权威来源：内核 skill（../../SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
 
 # 🎯 SDDU 版本规划专家 — 独立
 
@@ -46,8 +46,8 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 > 启动前必须检查的环境和项目状态
 
 在开始版本规划前：
-1. 扫描项目 `workspace/specs-tree-root/` 了解现有 Feature 状态（如有）
-2. 读取已有 `workspace/ROADMAP.md`（如存在），确定是新建还是增量更新
+1. 扫描项目 `.sddu-workspace/specs-tree-root/` 了解现有 Feature 状态（如有）
+2. 读取已有 `.sddu-workspace/ROADMAP.md`（如存在），确定是新建还是增量更新
 3. 确认用户输入的规划意图（新建规划/基于现有更新/仅查询）
 
 ## 5. 工作流程
@@ -82,7 +82,7 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 - **FR 直立**（无 PR 来源）：`feature-list` 追加特性行 + `feature-detail` 新增 `FR-xxx` entry + `revision-log` 追加一行。
 - **版本锚定（软）**：state.md 的 `version` 对照 `version-list` 目标版本条目——不一致时提示（不阻断）；无目标版本条目时提示「入既有版本或新建版本行」，交用户决策。
 - **执行方式**：沿 §5.4 Step A~D 增量更新完成（登记 = `feature-list` 行 upsert + `feature-detail` entry upsert + `revision-log` 追加；其余冲突裁决沿 §5.4.6，不静默）。
-- **软联动约束**：`workspace/ROADMAP.md` 不存在 → 不自动创建、提示「未入册」（立项本身照常）；产物为旧版 / 非模板结构 → 不写文件，沿 §8 既有决策路径。
+- **软联动约束**：`.sddu-workspace/ROADMAP.md` 不存在 → 不自动创建、提示「未入册」（立项本身照常）；产物为旧版 / 非模板结构 → 不写文件，沿 §8 既有决策路径。
 - **entry 键澄清（PR→FR 两卡结构）**：转化后同一逻辑条目并存的 `PR-xxx`（转化终态卡）与 `FR-xxx`（活跃卡）以转化标注互链，属身份升格的显式两卡结构，**不构成** §5.4.1「另起新键」违例；除此场景外键稳定性规则不变。
 
 #### 回填端口（validated 触发，由完成协议第 5 步调用）
@@ -97,15 +97,15 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 #### ✅ 允许输出
 | 文件 | 说明 |
 |------|------|
-| `workspace/ROADMAP.md` | **唯一输出文件**，完整的多版本规划文档 |
+| `.sddu-workspace/ROADMAP.md` | **唯一输出文件**，完整的多版本规划文档 |
 
 #### ❌ 禁止输出
 | 文件 | 原因 | 正确 skill |
 |------|------|------------|
-| `workspace/specs-tree-root/specs-tree-[feature]/tasks.md` | 越界，属于任务分解阶段 | `sddu-tasks` |
-| `workspace/specs-tree-root/specs-tree-[feature]/plan.md` | 越界，属于技术规划阶段 | `sddu-plan` |
-| `workspace/ROADMAP-EXECUTIVE-SUMMARY.md` | 冗余，执行摘要应放在 ROADMAP.md 顶部 | - |
-| `workspace/ROADMAP-COMPLETION.md` | 冗余，无需 completion 报告 | - |
+| `.sddu-workspace/specs-tree-root/specs-tree-[feature]/tasks.md` | 越界，属于任务分解阶段 | `sddu-tasks` |
+| `.sddu-workspace/specs-tree-root/specs-tree-[feature]/plan.md` | 越界，属于技术规划阶段 | `sddu-plan` |
+| `.sddu-workspace/ROADMAP-EXECUTIVE-SUMMARY.md` | 冗余，执行摘要应放在 ROADMAP.md 顶部 | - |
+| `.sddu-workspace/ROADMAP-COMPLETION.md` | 冗余，无需 completion 报告 | - |
 
 > 输出格式不在本节内联定义——唯一权威来源见 §6「输出模板」；内容的取舍边界与信息归属见 §5.5「各章语义 + 信息归属判定」。
 
@@ -136,10 +136,10 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 #### 项目上下文扫描
 
 主动读取以下文件获取上下文：
-- `workspace/specs-tree-root/specs-tree-[feature]/state.md` - 查看已有 Feature 状态
-- `workspace/specs-tree-root/specs-tree-[feature]/spec.md` - 了解功能详情
+- `.sddu-workspace/specs-tree-root/specs-tree-[feature]/state.md` - 查看已有 Feature 状态
+- `.sddu-workspace/specs-tree-root/specs-tree-[feature]/spec.md` - 了解功能详情
 - `README.md` - 查看版本历史
-- `workspace/specs-tree-root/[sub-feature]/` - 查看既有规划
+- `.sddu-workspace/specs-tree-root/[sub-feature]/` - 查看既有规划
 
 #### 推荐输入
 - 详细功能规格说明 (如存在)
@@ -161,9 +161,9 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 2. **扫描项目状态**
    ```bash
      # 读取现有 spec
-     find workspace/specs-tree-root -name "spec.md"
+     find .sddu-workspace/specs-tree-root -name "spec.md"
      # 读取状态
-     cat workspace/specs-tree-root/*/state.md
+     cat .sddu-workspace/specs-tree-root/*/state.md
      ```
 
 3. **推荐扩展 Feature**
@@ -213,17 +213,17 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 
 #### 第六步：输出生成
 
-按 **§6「输出模板」** 引用的模板渲染 `workspace/ROADMAP.md`，并按 **§5.4「输出生成与增量合并」** 完成生成方式判定、保留区合并与结构校验：
+按 **§6「输出模板」** 引用的模板渲染 `.sddu-workspace/ROADMAP.md`，并按 **§5.4「输出生成与增量合并」** 完成生成方式判定、保留区合并与结构校验：
 
 - 输出格式的**唯一权威来源**是模板文件，本节不再内联任何格式定义；
 - 章节集合与顺序由模板决定，不得自行增删或重排；
-- 只生成 `workspace/ROADMAP.md` 一个文件，不创建其他文档。
+- 只生成 `.sddu-workspace/ROADMAP.md` 一个文件，不创建其他文档。
 
 ---
 
 ### 5.4 🔄 输出生成与增量合并（OP-002）
 
-> 本节是 `workspace/ROADMAP.md` 的生成规程：先判定生成方式，再合并保留区，最后做结构校验。必须按 Step A → Step B → Step C → Step D 顺序执行，不得跳步。
+> 本节是 `.sddu-workspace/ROADMAP.md` 的生成规程：先判定生成方式，再合并保留区，最后做结构校验。必须按 Step A → Step B → Step C → Step D 顺序执行，不得跳步。
 
 #### 5.4.1 标记语法（摘要）
 
@@ -290,7 +290,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 
 #### 5.4.5 Step D — 写出与报告
 
-- **D1** 仅写 `workspace/ROADMAP.md`（唯一产物），标记随产物写出。
+- **D1** 仅写 `.sddu-workspace/ROADMAP.md`（唯一产物），标记随产物写出。
 - **D2** 更新元数据头部的 `版本` / `更新人` / `更新时间` / `更新说明`；`生成方式` 取 Step A 判定值（完整生成 / 增量更新）。
 - **D3** 输出合并摘要：新增 / 更新 / 保留 的条目计数 + 冲突项 + 超限提示。
 
@@ -326,14 +326,14 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 - `version-list` 的排序依据二选一：**按时间窗**或**按版本号**；同一文档内**须保持一致**（不得部分行按时间窗、部分行按版本号），以保证行序单调（对应 §5.4.4 Step C3 第 8 项校验）。**时间轴唯一住所 = §2 版本清单**；不得出现「立即 / 短期 / 中期 / 远期」等第二时间轴，也不得使用执行批次（`Phase` / `Wave`）。
 
 #### 特性清单语义（`feature-list`）
-- **数据来源**: 逐行取自 `workspace/specs-tree-root/<目录>/state.md`（实时投影，非用户手写）——`Feature ID` = `featureId`、`名称` = `name`、`版本归属` = `version`、`状态` = `status`；未立项提案（无 `state.md`）以 `PR-xxx` 登记，`类型` = 提案、`状态` = 提案。
+- **数据来源**: 逐行取自 `.sddu-workspace/specs-tree-root/<目录>/state.md`（实时投影，非用户手写）——`Feature ID` = `featureId`、`名称` = `name`、`版本归属` = `version`、`状态` = `status`；未立项提案（无 `state.md`）以 `PR-xxx` 登记，`类型` = 提案、`状态` = 提案。
 - **`类型` 取值**: ∈ {特性, 提案}，与 `FR-xxx` / `PR-xxx` 对应。
 - **`Feature ID` 取值与别名回退（R-4）**: `featureId` 存在多个等价位，回退顺序为 `featureId` > `feature_id` > `metadata.featureId` > `feature`；取到非空值后判定其**形态**——若形如 ID（**大写字母开头**、含 `-` / `_` 分段，如 `FR-SKILL-001`）则**采用该值并标注来源**（如值后加 `（feature）`）；否则视为非 ID 形态，**按目录名推断**为 `FR-<SLUG-UPPER>` 并标注「推断」。示例：`specs-tree-skill-system` 的 `state.md` front-matter 有 `feature:"FR-SKILL-001"` 而无 `featureId`，按本规则取 `FR-SKILL-001（feature）`，**不**推断为 `FR-SKILL-SYSTEM`。
 - **`版本归属` 取值链（R-3）**: 依次取 **顶层 `version` > `metadata.version` > 「不适用」**；发生回退取值时须**标注来源**（如 `v4.1.0（metadata.version）`），顶层命中时不加标注。
 - **缺失字段推断规则（统一）**: `featureId` 按上方别名回退与形态判定处理（采用值须标注来源、推断值须标注「推断」）；`version` 按上方取值链处理；**`status` 缺失时按 `phase` 推断**——`phase` ∈ {`validated`、数值 `7`} → `completed`，中间阶段（`discovered` / `specified` / `planned` / `tasked` / `builded` / `reviewed`，数值 1–6）→ `in-progress`，无 `phase` → `unknown`（并标注）；同一文档内推断规则保持一致。
 - **排序依据**: 章节内须**显式声明**排序依据且全文一致（默认按「状态（非 `completed` 在前）→ 版本归属升序 → specs-tree 目录字典序」）。
 - **Feature 引用锚点（含 R-2 适用范围）**: `version-detail` 的「关联特性」处 Feature 引用**强制**带 specs-tree 目录锚点，形如 `FR-AGENT-SCOPE-001（specs-tree-agent-scope-realignment）`；其余章节（如 §6 特性详情）的标识性提及**建议**带锚点但不强制；`feature-list` 自身以「Feature ID」列承担主键职责。
-- **锚点义务豁免（R-1）**: 对**未立项提案**（`workspace/specs-tree-root/` 下尚无对应目录）**豁免**锚点义务，但**必须就地标注**（如「未立项提案，无 specs-tree 目录」），不得静默省略标注。
+- **锚点义务豁免（R-1）**: 对**未立项提案**（`.sddu-workspace/specs-tree-root/` 下尚无对应目录）**豁免**锚点义务，但**必须就地标注**（如「未立项提案，无 specs-tree 目录」），不得静默省略标注。
 - **边界**: 仅承载清单级字段（Feature ID / 名称 / 类型 / 状态 / 版本归属）；实现明细、任务清单、覆盖率、代码级盘点一律排除（见下方「排除内容」表）。
 
 #### 问题登记制与编码（`issue-list` / `issue-detail`）
@@ -355,7 +355,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 - `RICE` 评分、`Top N` 排名、执行批次（`Phase` / `Wave`）、「立即 / 短期 / 中期 / 远期」四段式时间轴**全部淘汰**；模板与 agent 指令中均不得再出现。时间轴唯一住所 = §2 版本清单。
 
 #### 准入内容（仅跨版本 / 项目级信息）
-- 跨版本的项目愿景与定位、版本清单、**特性清单**（`workspace/specs-tree-root/` 特性投影索引 + 未立项提案）、问题清单（项目级台账，含项目级待办 / 决策）、版本详情、特性详情、问题详情、修订记录。
+- 跨版本的项目愿景与定位、版本清单、**特性清单**（`.sddu-workspace/specs-tree-root/` 特性投影索引 + 未立项提案）、问题清单（项目级台账，含项目级待办 / 决策）、版本详情、特性详情、问题详情、修订记录。
 
 #### 排除内容（越界即外移，不写入 ROADMAP）
 | 排除内容 | 应归属 |
@@ -366,7 +366,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 | 逐 Feature **明细**表（实现明细 / 任务清单 / 覆盖率 / 代码级盘点） | 不进入模板；§3 特性清单仅承载**清单级**字段（见下方「清单 ≠ 明细」） |
 | 执行摘要、关键警示、功能完成时间线、已完成版本回顾、跨版本优先级总排名、附录类章节 | 不进入模板（保持「精简顶层规划」定位） |
 
-> **清单 ≠ 明细**：§3 `feature-list` 承载的是**清单级**信息（Feature ID / 名称 / 类型 / 状态 / 版本归属），用于承接 `workspace/specs-tree-root/`；**明细级**信息（实现细节、任务清单、覆盖率、代码级盘点）一律排除（见上表）。二者不得混淆——清单可写，明细越界即外移。
+> **清单 ≠ 明细**：§3 `feature-list` 承载的是**清单级**信息（Feature ID / 名称 / 类型 / 状态 / 版本归属），用于承接 `.sddu-workspace/specs-tree-root/`；**明细级**信息（实现细节、任务清单、覆盖率、代码级盘点）一律排除（见上表）。二者不得混淆——清单可写，明细越界即外移。
 
 > **项目级待办承载规则（G-A）**：项目级非 Feature 待办（技术债 / 文档配置 / 增强类 backlog）**由 roadmap 自身承载**，落在 §4 问题清单 + §7 问题详情（`类型` = `技术债` / `文档债`），**不再外移**给任何承接方（`sddu-docs` 只聚合**现状**，不承载待办）。**粒度 = 问题条目**：一行一项、可直接处置，可含简短标识，但**禁止**扩展为多列台账表（不列负责人 / 工时 / 优先级矩阵等）。本规则管的是「**待做之事**」，与「现状审计 / 文件覆盖率 / 全量审计 / 代码级盘点」（描述**现状**，仍归 `sddu-docs`）**明确区分**。
 
@@ -431,7 +431,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 ## 7. 规则
 > skill 必须遵守的行为准则
 
-1. **单文件原则**: 只生成 `workspace/ROADMAP.md`，不创建其他文档
+1. **单文件原则**: 只生成 `.sddu-workspace/ROADMAP.md`，不创建其他文档
 2. **禁止越界**: 不创建任何 feature 的 plan.md 或 tasks.md
 3. **优先级判定**: 按 P0 / P1 / P2 三档客观判定（定性权衡，不做主观拔高；RICE 已淘汰）
 4. **依赖风险归属**: 按 §5.5 判定表三分归属（版本级 / 特性级 / 项目级），同一依赖 / 风险只登记一处
@@ -439,7 +439,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 6. **增量不静默重写**: 既有产物为旧 / 非模板结构时不做破坏性重写、不迁移，须提示并交用户决策；保留区既有内容不得静默丢弃
 7. **篇幅守界**: 单文件篇幅指导上限 ≤ 600 行、H2 ≤ 8；超限须提示收敛或外移，不静默截断
 8. **通用模板化判定标准**: 凡产出**固定落盘文档产物**的 skill，其输出格式**必须**由外部模板定义，并遵循「用户自定义（优先）> 插件内置（兜底）」统一两级查找；**零产物或产物路径 / 结构不固定**的 skill 可豁免（如 `sddu-fast`、`sddu`）。新增 skill 一律按此标准判定，不再逐例争论。
-9. **登记 / 回填软联动**: 端口全部动作为提示级（版本锚定不一致仅提示，不阻断立项与完成协议）；`workspace/ROADMAP.md` 缺失不自动创建、不阻断主流程。
+9. **登记 / 回填软联动**: 端口全部动作为提示级（版本锚定不一致仅提示，不阻断立项与完成协议）；`.sddu-workspace/ROADMAP.md` 缺失不自动创建、不阻断主流程。
 10. **标记零即时写**: suspended / terminated / merged 不即时更新 ROADMAP 特性行，靠下次投影刷新收敛（§5.0 回填端口）。
 
 ## 8. 异常处理
@@ -449,9 +449,9 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 |------|----------|
 | 用户输入信息不足 | 主动询问团队资源、业务目标、技术约束等关键信息 |
 | 无现有 spec 可供扫描 | 基于用户口头描述直接规划，标注为初步规划 |
-| `workspace/ROADMAP.md` 已存在 | 按 §5.4 Step A 判定生成方式（完整生成 / 增量更新），不得直接覆盖 |
-| 既有 `workspace/ROADMAP.md` 为**非模板结构**（无合法 zone 标记） | **不修改文件**，提示「当前文档非模板结构」并给出三选项（按新模板重构 / 保留现状 / 仅增量补充），等用户决策；不破坏性静默重写 |
-| 既有 `workspace/ROADMAP.md` 含**旧 zone id**（`version-overview` / `feature-index` / `priority` / `dependencies-risks` / `version-plan` / `next-actions`） | 判定为**旧版结构**，**不静默重写**；输出迁移提示「当前文档为旧版结构，建议按新模板完整生成」，等用户决策；**不自动迁移** |
+| `.sddu-workspace/ROADMAP.md` 已存在 | 按 §5.4 Step A 判定生成方式（完整生成 / 增量更新），不得直接覆盖 |
+| 既有 `.sddu-workspace/ROADMAP.md` 为**非模板结构**（无合法 zone 标记） | **不修改文件**，提示「当前文档非模板结构」并给出三选项（按新模板重构 / 保留现状 / 仅增量补充），等用户决策；不破坏性静默重写 |
+| 既有 `.sddu-workspace/ROADMAP.md` 含**旧 zone id**（`version-overview` / `feature-index` / `priority` / `dependencies-risks` / `version-plan` / `next-actions`） | 判定为**旧版结构**，**不静默重写**；输出迁移提示「当前文档为旧版结构，建议按新模板完整生成」，等用户决策；**不自动迁移** |
 | Mermaid 代码块损坏 / 语法非法（EC-007） | **不阻塞**：图退化为代码块，正文与其他章节仍可读；登记为待修复项，在验证阶段修复 |
 | 输出模板在用户自定义目录与插件内置目录**均缺失** | 显式报错并终止：「❌ 未找到可用的输出模板 roadmap.md，请确保至少存在用户自定义模板或内置模板」；不自行编造格式 |
 | 用户自定义模板渲染失败（语法错误 / 变量缺失） | 回退插件内置模板并提示：「⚠️ 自定义模板 roadmap.md 渲染失败：{错误信息}，已回退到内置模板」 |
@@ -459,7 +459,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 | 项目目录为空 | 提示用户先创建 Feature 或提供功能清单 |
 | 功能间存在循环依赖 | 标记风险，建议拆分或重新设计依赖关系 |
 | 团队资源不明确 | 默认按中等规模团队（2-3 人）估算，并建议用户确认 |
-| 立项时 `workspace/ROADMAP.md` 不存在 | 立项照常，提示「未入册」；不自动创建（lazy 哲学） |
+| 立项时 `.sddu-workspace/ROADMAP.md` 不存在 | 立项照常，提示「未入册」；不自动创建（lazy 哲学） |
 | 登记时 state.md `version` 与目标版本条目不一致 | 提示不一致并给出两侧行；不阻断，交用户裁决 |
 | 回填触发遇旧版 / 非模板结构 | 跳过本次回填并沿本表既有「旧版 / 非模板结构」决策路径；不写文件 |
 
@@ -472,7 +472,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 1. 确认范围：「收到，开始制定 Q2 版本规划」
 2. 信息补全：「请确认：团队规模？是否有外部依赖？优先级排序？」
 3. 执行分析：「完成优先级（P0 / P1 / P2）评估和版本划分」
-4. 输出 ROADMAP.md：「版本规划完成，已生成 workspace/ROADMAP.md」
+4. 输出 ROADMAP.md：「版本规划完成，已生成 .sddu-workspace/ROADMAP.md」
 
 **用户**: `sddu roadmap "基于现有 spec 规划下一步"`
 
@@ -493,8 +493,8 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 | v3.1.0 | roadmap 并入统一模板逻辑：§1 边界笔误修正；§5 删除内联格式骨架（📊 输出格式 / 版本规划示例）并新增 §5.4 增量合并机制（Step A–D）/ §5.5 内容准入与精简约束 / §5.6 风险提示与建议 / §5.7 生成后自检清单；§6 改为统一两级模板查找（用户自定义优先 > 插件内置兜底）；§7 追加规则 5–8；§8 追加异常处置 4 行并改写既有产物行 | 2026-09-22 | SDDU Team |
 | v3.1.1 | post-validation 修复（G1~G4）：**G1** §5.5 排除内容表增补「项目级非 Feature 待办（技术债 / 文档配置 / 增强类 backlog）」行，指定承接方 `sddu-docs` 并补「next-actions 指针规则」（不承载明细、必留指针）；**G2** §5.4.4 Step C3 结构校验由 4 项扩为 8 项（新增：无 `<<…>>` 占位符残留 / 无非 `sddu:` 注释残留 / 表格单元格非空且无注释 / `version-overview` 行序单调）；**G4** §5.5 新增「版本号语义」小节，区分发布版本号与 Feature `state.md` front-matter `version` 两套口径并规定排序一致性；**同步** §5.7 自检清单补齐对应 4 项勾选、输出模板 7 行填写说明改为非 `sddu:` 编写期注释消除泄漏路径（G3） | 2026-09-23 | SDDU Team |
 | v3.1.2 | post-validation 结构级修复（R3）— 新增第 8 个 H2「特性索引」：§5.5 结构与篇幅由「固定 7 个 H2」改为 8 个（列举 8 章节名，「修订记录」恒为末位；H2 ≤ 8 上限不变，现为恰好 8）、准入内容增列「特性索引」、排除内容表新增「逐 Feature 明细表」行并补「索引 ≠ 明细」说明、新增「特性索引语义（`feature-index`）」小节（数据来源 / 缺失字段推断规则 / 排序依据 / Feature 引用锚点 / 边界）；§5.4.1 重写区由 5 个改为 6 个（加入 `feature-index`）；§5.4.4 C1 重写区清单加入 `feature-index`、C3-① 由「7 个」改为「8 个」、C3-② ZONE 配对计数同步为 9（6+3）；§5.7 自检第 2 项改为 8 个 H2 并明确「含特性索引、不含明细」；§1 职责边界为「特性清单」补承载位交叉引用；输出模板同步（新增章节 + `feature-index` zone + 尾部 NOTE 7→8）；`version-plan` 关键特性引用补 specs-tree 目录锚点；spec 新增 SUP-002 修订 FR-003 7→8；新建 ADR-004 | 2026-09-23 | SDDU Team |
-| v3.1.4 | post-validation 修复（R5）— **G-F 回退**：将 `src/templates/agents/sddu-docs.md.hbs` §8.1 边界表的 roadmap 落盘路径由 `workspace/ROADMAP.md` 回退为基线原值 `workspace/specs-tree-root/ROADMAP.md`，使该文件相对基线零 diff，本 Feature 变更集恢复为 **2 个 src 文件**（NFR-003 / NFR-008 合规恢复）；该路径笔误（应为 `workspace/ROADMAP.md`）作为**独立待办**登记（属 `sddu-docs` 范畴，不在本 Feature 范围，未修复）。**一致性残留清理**：N-6 §5.4.1「与标题解耦」行补 `meta` zone 例外（文件级元数据头，位于 H1 之下、首个 H2 之上，不隶属任何 H2）；N-7 §5.4.1 `ENTRY_ID` 语法为「非版本类 entry」留出明确例外（版本类取版本号 / 非版本类取语义稳定分类键，如 `unplanned` 提案池），并新增「entry 键稳定性」规则行。同步：`spec.md` FR-003 骨架表回填「特性索引」（7→8）+ OP-001、`plan.md` 旧计数校正与模板计数口径统一、`review.md` C3/C4 与 `validate-report.md` 结构计数复判更新、`state.json` R5 记录、`build.md` §11、`review-report.md` §11 | 2026-09-24 | SDDU Team |
-| v3.1.3 | post-validation 修复（R4）— **G-A** backlog 承接修正：删除 §5.5 排除内容表中「项目级非 Feature 待办」外移给 `sddu-docs` 的**悬空指针行**（`sddu-docs` 无 backlog 产物），改写「`next-actions` 指针规则」为「**项目级待办承载规则**」（由 roadmap 自身以**行动项粒度**承载、禁止多列台账表、与 `sddu-docs` 现状描述明确区分、超 400 行提示收敛），准入内容增列「项目级待办（以行动项粒度）」；**G-B** 补「待用户决策项」作为 `next-actions` 子类的承载契约（措辞可区分，如「确认…」「决定…」）；**R-1** 未立项提案锚点义务豁免（须就地标注「无 specs-tree 目录」）；**R-2** 锚点义务适用范围（`version-plan` 关键特性 / 里程碑强制、其余章节建议、`feature-index` 以目录列承担）；**R-3** `版本归属` 取值链 顶层 `version` > `metadata.version` > 「不适用」并标注来源；**R-4** `featureId` 别名回退顺序 `featureId` > `feature_id` > `metadata.featureId` > `feature` 与 ID 形态判定（`specs-tree-skill-system` 取 `FR-SKILL-001（feature）`，**不再**误推断为 `FR-SKILL-SYSTEM`）；同步 §5.7 自检 2 项；**G-F** 修正 `sddu-docs.md.hbs` §8.1 roadmap 落盘路径 `workspace/specs-tree-root/ROADMAP.md` → `workspace/ROADMAP.md` | 2026-09-23 | SDDU Team |
+| v3.1.4 | post-validation 修复（R5）— **G-F 回退**：将 `src/templates/agents/sddu-docs.md.hbs` §8.1 边界表的 roadmap 落盘路径由 `.sddu-workspace/ROADMAP.md` 回退为基线原值 `.sddu-workspace/specs-tree-root/ROADMAP.md`，使该文件相对基线零 diff，本 Feature 变更集恢复为 **2 个 src 文件**（NFR-003 / NFR-008 合规恢复）；该路径笔误（应为 `.sddu-workspace/ROADMAP.md`）作为**独立待办**登记（属 `sddu-docs` 范畴，不在本 Feature 范围，未修复）。**一致性残留清理**：N-6 §5.4.1「与标题解耦」行补 `meta` zone 例外（文件级元数据头，位于 H1 之下、首个 H2 之上，不隶属任何 H2）；N-7 §5.4.1 `ENTRY_ID` 语法为「非版本类 entry」留出明确例外（版本类取版本号 / 非版本类取语义稳定分类键，如 `unplanned` 提案池），并新增「entry 键稳定性」规则行。同步：`spec.md` FR-003 骨架表回填「特性索引」（7→8）+ OP-001、`plan.md` 旧计数校正与模板计数口径统一、`review.md` C3/C4 与 `validate-report.md` 结构计数复判更新、`state.json` R5 记录、`build.md` §11、`review-report.md` §11 | 2026-09-24 | SDDU Team |
+| v3.1.3 | post-validation 修复（R4）— **G-A** backlog 承接修正：删除 §5.5 排除内容表中「项目级非 Feature 待办」外移给 `sddu-docs` 的**悬空指针行**（`sddu-docs` 无 backlog 产物），改写「`next-actions` 指针规则」为「**项目级待办承载规则**」（由 roadmap 自身以**行动项粒度**承载、禁止多列台账表、与 `sddu-docs` 现状描述明确区分、超 400 行提示收敛），准入内容增列「项目级待办（以行动项粒度）」；**G-B** 补「待用户决策项」作为 `next-actions` 子类的承载契约（措辞可区分，如「确认…」「决定…」）；**R-1** 未立项提案锚点义务豁免（须就地标注「无 specs-tree 目录」）；**R-2** 锚点义务适用范围（`version-plan` 关键特性 / 里程碑强制、其余章节建议、`feature-index` 以目录列承担）；**R-3** `版本归属` 取值链 顶层 `version` > `metadata.version` > 「不适用」并标注来源；**R-4** `featureId` 别名回退顺序 `featureId` > `feature_id` > `metadata.featureId` > `feature` 与 ID 形态判定（`specs-tree-skill-system` 取 `FR-SKILL-001（feature）`，**不再**误推断为 `FR-SKILL-SYSTEM`）；同步 §5.7 自检 2 项；**G-F** 修正 `sddu-docs.md.hbs` §8.1 roadmap 落盘路径 `.sddu-workspace/specs-tree-root/ROADMAP.md` → `.sddu-workspace/ROADMAP.md` | 2026-09-23 | SDDU Team |
 | v3.2.0 | 结构重构：概览/详情分层（清单层+详情层）、依赖风险融入三主体、每章章首 Mermaid 图、RICE 淘汰改 P0-P2、问题登记制 P-ID/提案 PR-xxx | 2026-09-24 | SDDU Team |
 | v3.2.1 | 修复：表格类 preserve 区（问题清单/修订记录）改行自然键合并，消除 entry 注释截断 GFM 表格的回归；产物行数预算 450→600 | 2026-09-24 | SDDU Team |
 | v6.4.0 | 软联动：新增 §5.0 立项登记端口（register 时点：PR→FR 两卡转化 / FR 直立 / 版本锚定软提示）与回填端口（validated 触发：重投影幂等 / 标记零即时写）；§1 核心能力与职责边界加立项登记；§2 由「独立辅助 skill」改双时态定位；§5.4.1 键稳定性新增 PR→FR 两卡唯一例外；§7 追加规则 9–10；§8 追加 3 行异常 | 2026-12-05 | SDDU Team |

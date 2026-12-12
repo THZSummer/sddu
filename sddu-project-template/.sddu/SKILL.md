@@ -1,17 +1,17 @@
 ---
 name: sddu
-description: "当用户要在本项目中使用 SDDU（Spec-Driven Development Ultimate）规格驱动开发工作流时加载——包括发起、继续或查询任一 Feature 的 discovery / spec / plan / tasks / build / review / validate 阶段，查询 Feature 状态、版本路线图（workspace/ROADMAP.md），或询问 SDDU 的用法、7 阶段流程、门禁与状态规则。本 skill 即方法论内核（唯一权威），按其路由表分发到兄弟 skill（sddu-<stage> / sddu-fast / sddu-roadmap / sddu-docs），配置解析交 sddu-config。"
+description: "当用户要在本项目中使用 SDDU（Spec-Driven Development Ultimate）规格驱动开发工作流时加载——包括发起、继续或查询任一 Feature 的 discovery / spec / plan / tasks / build / review / validate 阶段，查询 Feature 状态、版本路线图（.sddu-workspace/ROADMAP.md），或询问 SDDU 的用法、7 阶段流程、门禁与状态规则。本 skill 即方法论内核（唯一权威），按其路由表调度内部 skill 单元（skills/ 下 sddu-<stage> / sddu-fast / sddu-roadmap / sddu-docs），配置解析交 sddu-config。宿主侧由 `.agents/skills/sddu/` 薄启动器接入。"
 ---
 
 <!--
   版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
 -->
-<!-- version: v6.5.0 -->
+<!-- version: v6.6.0 -->
 
 # SDDU — 方法论内核
 
 > 本文档是 SDDU 的**唯一权威**：7 阶段流程、三原则、状态模型、文档契约、路由表、门禁/状态协议、读取规则，全部以本文档为准。
-> 其余所有载体（兄弟 skill、契约模板、README）仅**引用**本文档，不得转写方法论——改本文档一处，全体系生效。
+> 其余所有载体（内部 skill 单元、契约模板、README）仅**引用**本文档，不得转写方法论——改本文档一处，全体系生效。
 > 本文档**零平台特定事实**：不绑定任何宿主平台、安装命令或平台路径。
 
 ## 1. 三原则
@@ -49,7 +49,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 | 阶段 | phase | 产物 | 前置产物（目录约定直查） |
 |------|-------|------|--------------------------|
-| 0 立项 | registered | Feature 目录 + state.md + ROADMAP 登记行（存在 `workspace/ROADMAP.md` 时；承载 skill = `sddu-roadmap` 登记端口，见其 §5.0） | — |
+| 0 立项 | registered | Feature 目录 + state.md + ROADMAP 登记行（存在 `.sddu-workspace/ROADMAP.md` 时；承载单元 = `skills/sddu-roadmap/` 登记端口，见其 §5.0） | — |
 | 1 问题挖掘 | discovered | discovery.md | — |
 | 2 需求定义 | specified | spec.md | discovery.md |
 | 3 技术设计 | planned | plan.md + ADR-XXX（可多个） | spec.md |
@@ -66,7 +66,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 ## 4. 路由表
 
-收到 `<stage> <feature>` 请求时，按下表路由到对应兄弟 skill（读取 `../<skill>/SKILL.md`）；不满足前置则拒绝。
+收到 `<stage> <feature>` 请求时，按下表路由到对应内部单元（读取 `skills/<skill>/SKILL.md`，相对本 skill 目录）；不满足前置则拒绝。
 
 | skill | 阶段 | 二维时序 |
 |------|------|----------|
@@ -113,7 +113,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 ```
 [SDDU-STATE-SYNC] {"feature":"<feature>","from":"<current>","to":"<target>","artifact":"<产物文件名>","phaseHistoryAdded":true,"ts":"<ISO8601>"}
 ```
-5. **回填触发**（仅目标 phase = `validated`）：完成上述同步后触发 roadmap 投影刷新——按 `../sddu-roadmap/SKILL.md` §5.0 回填端口执行（重投影特性清单 / 版本状态列，幂等）；`<项目根>/workspace/ROADMAP.md` 不存在则跳过（软联动，不自动创建）。
+5. **回填触发**（仅目标 phase = `validated`）：完成上述同步后触发 roadmap 投影刷新——按 `skills/sddu-roadmap/SKILL.md` §5.0 回填端口执行（重投影特性清单 / 版本状态列，幂等）；`<项目根>/.sddu-workspace/ROADMAP.md` 不存在则跳过（软联动，不自动创建）。
 
 **依赖校验**（推进时执行）：若本 Feature 声明了 `dependencies`，则每个依赖 Feature 的 phase 必须 ≥ 本 Feature 的目标 phase，否则阻断推进并列出未就绪依赖；依赖缺失仅警告不阻断；循环依赖检测发现环时报错。
 
@@ -155,14 +155,15 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 入口调度与资源读取的通用规则（能力层内部一律相对引用；项目数据一律相对项目根）：
 
-1. **唯一入口**：`sddu/SKILL.md`（本 skill）是唯一入口与路由权威；兄弟 skill（`sddu-<stage>` / `sddu-fast` / `sddu-roadmap` / `sddu-docs` / `sddu-config`）由本 skill 路由或按需加载。
-2. **skill 读取**：路由到 `sddu-<stage>` 后，读取兄弟 skill `../sddu-<stage>/SKILL.md`（阶段指令）。
-3. **契约读取**：阶段产物格式遵循该 skill 目录内 `contracts/<contract>.md`（相对该 skill 目录）；`state.md` 的格式唯一权威 = 本 skill 目录内 `contracts/state.md`（立项时按该模板初始化）。
+1. **唯一入口**：`.sddu/SKILL.md`（本 skill）是唯一入口与路由权威；内部 skill 单元（`skills/sddu-<stage>` / `skills/sddu-fast` / `skills/sddu-roadmap` / `skills/sddu-docs` / `skills/sddu-config`）由本 skill 路由或按需加载；宿主入口 = `.agents/skills/sddu/` 薄启动器（指针指向本文件）。
+2. **单元读取**：路由到 `sddu-<stage>` 后，读取内部单元 `skills/sddu-<stage>/SKILL.md`（阶段指令）。
+3. **契约读取**：阶段产物格式遵循内部单元目录内 `contracts/<contract>.md`（相对该单元目录）；`state.md` 的格式唯一权威 = 本 skill 目录内 `contracts/state.md`（立项时按该模板初始化）。
 4. **用户钩子**（执行阶段前/后按需读取，空则跳过）：`<项目根>/.sddu-config/sddu-<stage>/{before,after}.md`。
 5. **用户契约覆盖**（优先，缺省回退内核契约）：`<项目根>/.sddu-config/sddu-<stage>/contracts/<contract>.md`。
-6. **状态读取**：逐 Feature 读 `<项目根>/workspace/specs-tree-root/**/state.md`（分布式状态，无单一根状态文件）。
+6. **状态读取**：逐 Feature 读 `<项目根>/.sddu-workspace/specs-tree-root/**/state.md`（分布式状态，无单一根状态文件）。
 7. **配置解析**：项目根 = 当前工作目录；有效配置视图、缺省值与初始化由 `sddu-config` skill 给出，其他 skill 不自行解释配置。
-8. **复制契约**：能力层内部只用相对引用（`../<skill>/…`、本 skill 内 `contracts/…`），项目数据只用项目根相对路径（`.sddu-config/`、`workspace/`）——因此 `sddu*` 目录组可整包复制到任意宿主 skills 根，无需改写。
+8. **复制契约**：能力层内部只用相对引用（`skills/<skill>/…`、本 skill 内 `contracts/…`），项目数据只用项目根相对路径（`.sddu-config/`、`.sddu-workspace/`）——因此 `.sddu/` 目录 + `.agents/skills/sddu/` 薄启动器可整组复制到任意宿主，无需改写。
+9. **钩子目录对齐**：`.sddu-config/sddu-<x>/` 钩子目录名与 `.sddu/skills/sddu-<x>/` 内部单元名一一对齐；任何单元改名须双侧同步（e2e 校验两套目录名集合一致）。
 
 ## 10. state.md front-matter 字段契约
 
@@ -191,7 +192,7 @@ description: <一句话摘要>
 
 ## 11. 安装范式速览
 
-- **三层**：能力层 = 宿主 skills 根下 12 个平级 `sddu*` skill 目录（可重建，升级删建即恢复版本一致）；`.sddu-config/` = 用户配置（绝不触碰，缺失才初始化）；`workspace/` = 用户产物（安装 / 升级绝不触碰）。
-- **安装** = 纯复制 skill 组（源路径 = 安装后路径，零构建、零打包、零路径改写；具体命令见 `sddu/README.md`）；用户区仅在缺失时初始化。
-- **用户级复用** = 把 12 个 `sddu*` 目录组整体复制到任意宿主 skills 根；项目数据仍落各项目根（缺失 = 缺省配置，需要时由 `sddu-config` 按需初始化）。
-- **索引唯一**：内核 skill `sddu/SKILL.md`（一份，全平台统一）。
+- **三层**：能力层 = `.sddu/`（内核 + `skills/` 11 个内部单元，可重建，升级删建即恢复版本一致）+ `.agents/skills/sddu/` 薄启动器（harness 入口，随本体同步重建）；`.sddu-config/` = 用户配置（绝不触碰，缺失才初始化）；`.sddu-workspace/` = 用户产物（安装 / 升级绝不触碰）。
+- **安装** = 纯复制一组两件（`.sddu/` 本体 + 薄启动器；源路径 = 安装后路径，零构建、零打包、零路径改写；具体命令见 `.sddu/README.md`）；用户区仅在缺失时初始化。
+- **用户级复用** = 把 `.sddu/` + 薄启动器整组复制到任意宿主；项目数据仍落各项目根（缺失 = 缺省配置，需要时由 `skills/sddu-config/` 按需初始化）。
+- **索引唯一**：内核 `.sddu/SKILL.md`（一份，全平台统一）；宿主唯一可见入口 = 薄启动器 `sddu` skill。

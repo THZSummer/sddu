@@ -42,10 +42,10 @@ fi
 
 # ── 旧布局 .sddu/ 判别（ADR-039 结构特征法）──
 if [ -d "$CAPABILITY_DIR" ]; then
-  if [ -f "$CAPABILITY_DIR/sddu.md" ] && [ ! -d "$CAPABILITY_DIR/skills" ]; then
-    echo "[迁移] 检测到 v6.1/v6.2 旧布局（.sddu/ 单文件 sddu.md），交由下方旧布局迁移分支处理"
-  elif [ -d "$CAPABILITY_DIR/skills" ]; then
+  if [ -d "$CAPABILITY_DIR/skills" ]; then
     echo "[升级] 检测到 v6.6+ 能力本体（.sddu/skills/），将删建重建（可再生）"
+  elif [ -f "$CAPABILITY_DIR/sddu.md" ] || [ -d "$CAPABILITY_DIR/workspace" ]; then
+    echo "[迁移] 检测到 v6.1/v6.2 旧布局（.sddu/ 无 skills/ 结构），交由下方旧布局迁移分支处理"
   else
     echo "[冲突] $CAPABILITY_DIR 已存在且非 SDDU 能力层（既无单文件 sddu.md 也无 skills/ 结构）。" >&2
     echo "       疑似宿主自有目录，拒绝覆盖。请先改名后重试。" >&2
@@ -64,8 +64,8 @@ if [ -d "$OLD_WS" ] && [ ! -d "$WORKSPACE_DIR" ]; then
   fi
 fi
 
-# ── 旧布局迁移（v6.1/v6.2：.sddu/ 本体 + .sddu-config/modules/ 配置）──
-if [ -d "$TARGET/.sddu" ]; then
+# ── 旧布局迁移（v6.1/v6.2 及更早：.sddu/ 本体 + .sddu-config/modules/ 配置；v6.6+ 本体含 skills/ 不入此分支）──
+if [ -d "$TARGET/.sddu" ] && [ ! -d "$TARGET/.sddu/skills" ]; then
   BACKUP="$TARGET/.sddu-migration-backup-$STAMP"
   if [ -f "$TARGET/.sddu/sddu.md" ]; then
     # v6.1/v6.2 布局：能力层在 .sddu/，配置在 .sddu-config/modules/

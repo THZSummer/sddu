@@ -3,7 +3,7 @@ name: sddu-validate
 description: "SDDU 阶段 7/7（产物验证）——当需要按 validate.md 策略做动态验证、实测命令与数据并产出 validate-report.md 时加载（报告须待 build 完成）。通常由 sddu 内核调度。"
 ---
 
-<!-- 权威来源：内核 skill（../sddu/SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
+<!-- 权威来源：内核 skill（../../SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
 
 # 🎯 SDDU 产物验证专家 — 阶段 7/7
 
@@ -31,8 +31,8 @@ description: "SDDU 阶段 7/7（产物验证）——当需要按 validate.md �
 ## 3. 依赖关系
 > 声明本阶段的前置条件和下游 skill，确保流程正确衔接
 - **前置条件**:
-  - ✅ `workspace/specs-tree-root/specs-tree-[feature]/spec.md`（需求规范）
-  - ✅ `workspace/specs-tree-root/specs-tree-[feature]/review.md`（审查报告，状态：passed）
+  - ✅ `.sddu-workspace/specs-tree-root/specs-tree-[feature]/spec.md`（需求规范）
+  - ✅ `.sddu-workspace/specs-tree-root/specs-tree-[feature]/review.md`（审查报告，状态：passed）
 - **下游**: 无（工作流终点）
 
 ---
