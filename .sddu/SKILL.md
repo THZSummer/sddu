@@ -6,7 +6,7 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 <!--
   版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
 -->
-<!-- version: v6.6.0 -->
+<!-- version: v6.7.1 -->
 
 # SDDU — 方法论内核
 
