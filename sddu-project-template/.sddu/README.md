@@ -27,21 +27,31 @@ SDDU 是一个 **spec-driven 开发框架**：把「想法 → 需求 → 设计
 
 ## 如何安装
 
-**项目级**（手工复制一组两件 + 按需两件）：
+**项目级**（把提示词发给你的 AI Agent）：
 
-```bash
-git clone <repo-url> sddu-repo          # 弱网可用镜像前缀或本地已有副本，纯文件复制源无所谓
-cp -r sddu-repo/sddu-project-template/.sddu                <你的项目>/.sddu                # ① 能力本体
-mkdir -p <你的项目>/.agents/skills
-cp -r sddu-repo/sddu-project-template/.agents/skills/sddu  <你的项目>/.agents/skills/sddu  # ② 薄启动器
-# 安装自检（两件齐备打印 OK；缺 ② 时 @sddu 将静默找不到）：
-test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK
-# 需要钩子扩展与产物骨架时（可选）：
-cp -r sddu-repo/sddu-project-template/.sddu-config         <你的项目>/.sddu-config         # ③ 钩子种子
-cp -r sddu-repo/sddu-project-template/.sddu-workspace      <你的项目>/.sddu-workspace      # ④ 产物种子
+```text
+请为当前项目安装 SDDU 框架：
+1. 获取安装源：git clone https://github.com/THZSummer/sddu.git sddu-repo（弱网可用镜像前缀或本地已有副本，纯文件复制源无所谓）
+2. 复制能力本体：sddu-repo/sddu-project-template/.sddu → 项目根 .sddu/
+3. 复制薄启动器：sddu-repo/sddu-project-template/.agents/skills/sddu → 项目根 .agents/skills/sddu/
+4. 自检：两处 SKILL.md 均须存在，缺哪件补哪件（缺薄启动器时 @sddu 会静默找不到）
+5. 完成后确认，并说明 @sddu 触发方式与产物落点（.sddu-workspace/specs-tree-root/specs-tree-v0.01.0-<slug>/，v 前缀 + 次段两位零填充）
+6.（可选）一并复制钩子种子 .sddu-config/ 与产物骨架 .sddu-workspace/
 ```
 
 **宿主兼容**：`@sddu` 触发依赖宿主 harness 扫描 `.agents/skills/`（DSH / opencode 等均支持）；其他宿主直接让 AI 读项目根 `.sddu/SKILL.md`。**产物落点**：`<你的项目>/.sddu-workspace/specs-tree-root/specs-tree-v0.01.0-<slug>/`（`v` 前缀 + 次段两位零填充）。
+
+🔧 无 Agent / 手动兜底的等价命令：
+
+```bash
+git clone https://github.com/THZSummer/sddu.git sddu-repo
+cp -r sddu-repo/sddu-project-template/.sddu                <你的项目>/.sddu                # ① 能力本体
+mkdir -p <你的项目>/.agents/skills
+cp -r sddu-repo/sddu-project-template/.agents/skills/sddu  <你的项目>/.agents/skills/sddu  # ② 薄启动器
+test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK   # 自检
+cp -r sddu-repo/sddu-project-template/.sddu-config         <你的项目>/.sddu-config         # ③ 钩子种子（可选）
+cp -r sddu-repo/sddu-project-template/.sddu-workspace      <你的项目>/.sddu-workspace      # ④ 产物种子（可选）
+```
 
 **旧布局升级迁移**（v6.6 及以前安装过 SDDU 的项目）：
 

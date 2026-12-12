@@ -10,7 +10,7 @@
 > **更新人**: SDDU Roadmap Agent  
 > **更新时间**: 2026-12-13  
 > **更新说明**: v26.18.0 —— FR-CLEANUP-001「仓库瘦身」交付回填（validate ✅ V1~V9 全过）：git rm 四片 55 文件 / 7191 行（docs / examples / e2e 整目录——structure-regression.mjs 随删，护栏能力让渡 PR-024 / scripts-install 整目录——安装回归纯手工复制一组两件）；README 安装节重写 + 旧布局三形态迁移说明；薄启动器提示文案改 README 指引；仓库根收敛六件套。变更面：§1 统计 + timeline · §2 v6.7.0 行 → 已交付 · §3 FR-CLEANUP-001 行 → completed + pie · §5 v6.7.0 entry 里程碑回填 · §6 卡片状态回填 · §8 +本行 · meta 同步
-> **当前项目版本**: v6.7.2  
+> **当前项目版本**: v6.7.3  
 > **全局状态**: 规划中 — 40 特性（38 completed / 1 suspended / 1 terminated）+ 15 项未立项提案（PR-001~PR-012、PR-015~PR-016、PR-024；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 47 项（P-047 新增：种子 ROADMAP 决策墙；P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
 > **生成方式**: 增量更新  
 <!-- /sddu:zone -->
@@ -1295,3 +1295,4 @@ timeline
 | v26.18.0 | FR-CLEANUP-001 交付回填（validate ✅ V1~V9 全过；按 §5.0 回填端口规程执行）：§1 统计（40 特性 38 completed）+ v6.7.0 交付表述 + timeline v6 行进度 · §2 v6.7.0 表行 → 已交付 · §3 FR-CLEANUP-001 特性行 → completed + feature pie 37→38（移除进行中）· §5 v6.7.0 entry 里程碑回填 · §6 FR-CLEANUP-001 卡片状态回填 · §8 +本行；meta 同步（40 特性 38 completed / 15 提案 / 47 问题，版本 v26.18.0，当前项目版本 v6.7.0） | 2026-12-13 | SDDU Roadmap Agent |
 | v26.18.1 | v6.7.1 缺陷修复（sddu-fast 通道）：补回仓库根 README.md——v6.0.0 本质化时「README 入本体」按新视角裁剪，面向仓库访客的落地页内容（badges / 看病比喻 / 七阶段表 / 三原则 / 安装）丢失；现以旧 README 为基底复活并适配 v6.7.0 单 skill 形态，指向 .sddu/README.md 作深入阅读；内核版本头 bump v6.7.1（缺陷修复显式例外，同 v6.2.1/v6.4.1 先例）；+dogfood 模板同步 | 2026-12-13 | SDDU Fast Agent |
 | v26.18.2 | v6.7.2 缺陷修复（sddu-fast，README 三场景实测驱动——A 全新项目 4/5 · B 已有项目 3.5/5 · C 断链排错 4.5/5）：根 README 安装节 + 自检命令 / 产物路径与命名示例（治实测命名分叉 0.01.0 vs v0.01.0）/ 宿主兼容 / 弱网提示；深入阅读 ROADMAP 链接加注；.sddu/README.md 同步；内核 §3 命名字面示例 + §9 规则 9 措辞改「10 带钩子单元对齐」；P-047 登记（种子 ROADMAP 无 zone 标记首启决策墙）；版本口径 v6.7.2 三处一致 | 2026-12-13 | SDDU Fast Agent |
+| v26.18.3 | v6.7.3 措辞调整（sddu-fast）：两份 README 安装节主路径改为「复制提示词发给你的 AI Agent」（含获取源 / 两件复制 / 自检 / 确认与说明步骤），手工 cp 命令降级为无 Agent 兜底；版本口径 v6.7.3 三处一致 | 2026-12-13 | SDDU Fast Agent |

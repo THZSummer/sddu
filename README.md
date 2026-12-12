@@ -58,24 +58,34 @@ flowchart LR
 - 🤝 **不越界**：医生不替药师配药——plan 不写代码
 - 📄 **文档即状态**：病历、药方、服药记录就是整个诊疗——每份文档是下一环节的输入
 
-## 📦 安装（手工复制一组两件）
+## 📦 安装（把提示词发给你的 AI Agent）
+
+在**你的项目**里，把下面这段话直接发给你的 AI Agent，它会完成安装：
+
+```text
+请为当前项目安装 SDDU 框架：
+1. 获取安装源：git clone https://github.com/THZSummer/sddu.git sddu-repo
+   （弱网可用镜像加速前缀，或改用任意已有的 sddu 仓库本地副本——安装是纯文件复制，源无所谓）
+2. 复制能力本体：sddu-repo/sddu-project-template/.sddu → 项目根 .sddu/
+3. 复制薄启动器：sddu-repo/sddu-project-template/.agents/skills/sddu → 项目根 .agents/skills/sddu/
+4. 自检：两处 SKILL.md 均须存在，缺哪件补哪件（缺薄启动器时 @sddu 会静默找不到）
+5. 完成后向我确认，并说明：之后对你说 @sddu 即进入 SDDU 工作流；
+   特性产物将落在项目根 .sddu-workspace/specs-tree-root/ 下，目录名形如 specs-tree-v0.01.0-<slug>/
+```
+
+> 💡 依赖宿主 harness 扫描 `.agents/skills/` 的环境（DSH / opencode 等均支持）可直接 `@sddu`；其他宿主下让 Agent 读项目根 `.sddu/SKILL.md`（内核）即可。
+>
+> 🔧 无 Agent / 想自己动手时，等价命令：
 
 ```bash
 git clone https://github.com/THZSummer/sddu.git sddu-repo
 cp -r sddu-repo/sddu-project-template/.sddu               <你的项目>/.sddu                # ① 能力本体
 mkdir -p <你的项目>/.agents/skills
 cp -r sddu-repo/sddu-project-template/.agents/skills/sddu <你的项目>/.agents/skills/sddu  # ② 薄启动器
-# 安装自检（两件齐备打印 OK；无输出 = 缺件，缺 ② 时 @sddu 将静默找不到）：
-test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK
+test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK   # 自检
 ```
 
-可选：`.sddu-config/`（钩子种子）与 `.sddu-workspace/`（产物骨架）同目录按需复制。旧版本升级迁移见 [`.sddu/README.md`](.sddu/README.md)。
-
-> 💡 弱网提示：`git clone` 超时 / SSL 中断时，可用镜像加速（如 `gh-proxy` 类前缀）或直接从任意已存在的 sddu 仓库本地副本复制——安装只是纯文件复制，源无所谓。
->
-> 🖥️ 宿主兼容：`@sddu` 触发依赖宿主 harness 扫描 `.agents/skills/`（DSH / opencode 等均支持）；其他宿主下直接让 AI 读项目根 `.sddu/SKILL.md`（内核）即可，无需薄启动器。
-
-安装后对宿主 AI 说 `@sddu` 即进入工作流；特性产物将落在 `<你的项目>/.sddu-workspace/specs-tree-root/` 下，目录名形如 `specs-tree-v0.01.0-my-feature/`（`v` 前缀 + 次段两位零填充，如 `v0.01.0` / `v6.04.0`）。
+可选：`.sddu-config/`（钩子种子）与 `.sddu-workspace/`（产物骨架）同目录按需复制（Agent 提示词里可加一句「并复制 .sddu-config/ 与 .sddu-workspace/ 种子」）。旧版本升级迁移见 [`.sddu/README.md`](.sddu/README.md)。
 
 ## 🗂 仓库结构（六件套）
 
