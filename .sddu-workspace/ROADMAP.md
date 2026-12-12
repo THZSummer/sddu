@@ -11,7 +11,7 @@
 > **更新时间**: 2026-12-13  
 > **更新说明**: v26.17.0 —— FR-CLEANUP-001「仓库瘦身」FR 直立立项登记（无 PR 来源，用户 2026-12-13 发起）：删除 v3~v5 时代遗留死文件三片——`docs/` 18 件（检查清单 / dsh 文档 / 竞品调研，末次改动 2026-09-27）、`examples/` 26 件（旧树形 demo，末次 2026-06-13）、`e2e/` 旧 jest 三件套（末次 2026-06-21，仓库无 package.json，jest 体系名存实亡）；活资产（.sddu/ / .sddu-workspace/ / sddu-project-template/ / install.sh / structure-regression.mjs）不动。变更面：§1 统计 + timeline · §2 +v6.7.0 行（规划中）· §3 +FR-CLEANUP-001 特性行 + pie +进行中 · §5 +v6.7.0 entry · §6 +FR-CLEANUP-001 卡片 · §8 +本行 · meta 同步
 > **当前项目版本**: v6.6.0  
-> **全局状态**: 规划中 — 40 特性（37 completed / 1 suspended / 1 terminated / 1 进行中 FR-CLEANUP-001）+ 14 项未立项提案（PR-001~PR-012、PR-015~PR-016；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
+> **全局状态**: 规划中 — 40 特性（37 completed / 1 suspended / 1 terminated / 1 进行中 FR-CLEANUP-001）+ 15 项未立项提案（PR-001~PR-012、PR-015~PR-016、PR-024；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
 > **生成方式**: 增量更新  
 <!-- /sddu:zone -->
 
@@ -164,6 +164,7 @@ pie title 特性状态分布
 | PR-003 | 自主模式重启评估（FR-AUTONOMY-001） | 搁置 | 非流程核心 | v10.3.0 |
 | PR-015 | custom-sddu（agent/skill-hook 用户自定义钩子，FR-CUSTOM-001） | 合并 | 钩子扩展已由 .sddu-config 实现（ADR-011/012） | v11.0.0 |
 | PR-016 | sddu 推广（发布到 skill 市场，FR-PUBLISH-001） | 搁置 | ADR-022 生态开放非核心 | v11.1.0 |
+| PR-024 | 真 e2e——agent 驱动全流程版本验证（新建项目 → 安装 → Agent 自主完成需求 → 验证功能；subagent dogfood 实证雏形） | 提案 | 提案 | v7.1.0 |
 | PR-007 | 平台适配层抽象（FR-CROSSPLAT-001） | 保留（重估） | v12 多平台二期，按 ADR-018 收窄范围 | v12.0.0 |
 | FR-KB-002 | 项目级知识自动沉淀 | 提案 | 已交付 | v3.2.0 |
 
@@ -872,6 +873,12 @@ graph LR
 - **状态与去向**: 进行中（registered 2026-12-13，FR 直立无 PR 来源；三片候选已摸底，判定标准待 discovery）。
 - **风险与依赖**: 引用面交叉（README / e2e / install 对 docs/examples 的引用需 grep 核查后删除）；删除可回溯（git 历史）。
 <!-- /sddu:entry -->
+<!-- sddu:entry id="PR-024" -->
+### PR-024 — 真 e2e：agent 驱动全流程版本验证
+- **定位**: 2026-12-13 用户重申项目初期 e2e 愿景：端到端 = 新建项目 → 安装 SDDU 最新能力 → 用 Agent 打开 → Agent 自主使用 SDDU 完成一个需求 → 验证该版本功能；现状 structure-regression.mjs 实为结构 lint（已随 v6.7.0 仓库瘦身删除，护栏能力并入本提案）。雏形实证 = 2026-12-05 /tmp/sddu-test-lab 三 subagent dogfood（完整流程 / fast / roadmap 端口 + 体验报告）。与 PR-011（FR-QUALITY-004 框架级自验证）同域，规划期裁决合并或分工。**优先级**: TBD；**版本归属**: v7.1.0；**关联问题**: 无
+- **风险与依赖**: agent 驱动验证的可重复性（subagent 编排 / 断言方式待设计）；结构护栏（122 断言形态）是否并入待裁决。
+<!-- /sddu:entry -->
+
 <!-- /sddu:zone -->
 
 ## 7. 问题详情
@@ -1275,4 +1282,4 @@ timeline
 | v26.14.0 | FR-STATE-002 交付回填（validate ✅ / 84 断言全绿）：§1 统计（38 特性 36 completed）+ v6.5.0 交付表述 · §2 timeline v6 行进度 + v6.5.0 表行 · §3 +FR-STATE-002 特性行（FR 直立）+ feature pie 35→36 · §5 +v6.5.0 entry · §6 +FR-STATE-002 卡片 · §8 +本行；meta 同步（38 特性 36 completed / 14 提案 / 46 问题，版本 v26.14.0，当前项目版本 v6.5.0） | 2026-12-05 | SDDU Roadmap Agent |
 | v26.15.0 | FR-SKILL-003 立项登记（FR 直立，无 PR 来源，用户 2026-12-12 发起，目录形态两轮调整后当日定稿——能力本体 `.sddu/` + `.agents/skills/sddu/` 薄启动器 + `.sddu-workspace/` 前缀化；按 §5.0 登记端口规程执行）：§1 统计 39 特性 + timeline v6 行 · §2 +v6.6.0 表行（规划中）· §3 +FR-SKILL-003 特性行 + feature pie +进行中 · §5 +v6.6.0 entry（目标 / 里程碑 / 风险）· §6 +FR-SKILL-003 卡片 · §8 +本行；meta 同步（39 特性 36 completed / 14 提案 / 46 问题，版本 v26.15.0，当前项目版本 v6.5.0 不变） | 2026-12-12 | SDDU Roadmap Agent |
 | v26.16.0 | FR-SKILL-003 交付回填（validate ✅ / 122 断言全绿；按 §5.0 回填端口规程执行，重投影 rewrite 区幂等）：§1 统计（39 特性 37 completed）+ v6.6.0 交付表述 + timeline v6 行进度 · §2 v6.6.0 表行 → 已交付 · §3 FR-SKILL-003 特性行 → completed + feature pie 36→37（移除进行中）· §5 v6.6.0 entry 里程碑回填（4 commit / 122 断言 / R-02 事故修正）· §6 FR-SKILL-003 卡片状态回填 · §8 +本行；meta 同步（39 特性 37 completed / 14 提案 / 46 问题，版本 v26.16.0，当前项目版本 v6.6.0） | 2026-12-13 | SDDU Roadmap Agent |
-| v26.17.0 | FR-CLEANUP-001 立项登记（FR 直立，无 PR 来源，用户 2026-12-13 发起；按 §5.0 登记端口规程执行）：§1 统计 40 特性 + timeline v6 行 · §2 +v6.7.0 表行（规划中）· §3 +FR-CLEANUP-001 特性行 + feature pie +进行中 · §5 +v6.7.0 entry（目标 / 里程碑 / 风险）· §6 +FR-CLEANUP-001 卡片 · §8 +本行；meta 同步（40 特性 37 completed / 14 提案 / 46 问题，版本 v26.17.0，当前项目版本 v6.6.0 不变） | 2026-12-13 | SDDU Roadmap Agent |
+| v26.17.0 | FR-CLEANUP-001 立项登记（FR 直立，无 PR 来源，用户 2026-12-13 发起）+ 用户对齐终版清单（四项整删：docs / examples / e2e 整目录 / scripts-install 整目录）+ 真 e2e 愿景登记 PR-024（agent 驱动全流程验证，v7.1.0，与 PR-011 同域）：§1 统计 40 特性 + timeline v6 行 · §2 +v6.7.0 表行（规划中）· §3 +FR-CLEANUP-001 特性行 + +PR-024 提案行 + feature pie +进行中 · §5 +v6.7.0 entry · §6 +FR-CLEANUP-001 卡片 + PR-024 卡片 · §8 本行更新；meta 同步（40 特性 37 completed / 15 提案 / 46 问题，版本 v26.17.0，当前项目版本 v6.6.0 不变） | 2026-12-13 | SDDU Roadmap Agent |

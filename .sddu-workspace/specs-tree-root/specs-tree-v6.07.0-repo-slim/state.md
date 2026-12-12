@@ -21,13 +21,20 @@ description: 删除 v3~v5 时代遗留的死文件三片（docs 18 件 / example
 ## 当前状态
 
 - 阶段：registered（立项登记完成，FR 直立无 PR 来源）
-- 下一步：discovery（逐文件清点三片候选 + 判定标准确立：何为「无用」——无引用 / 被取代 / 纯历史记录）
+- 下一步：discovery（问题清单已通过对齐基本成形：四项删除 + 三处连带改写 + 结构护栏能力缺口 → 可快速过，重心在 spec 验收标准）
 - 负责人：SDDU Agent
 
 ## 决策记录
 
-- 2026-12-13 用户发起：「删除项目中无用的文件」。摸底结果：`docs/`（v3 检查清单 + v5 dsh 文档 + 4 份竞品调研，末次改动 2026-09-27）、`examples/`（旧树形模型 demo，末次 2026-06-13）、`e2e/` 旧三件套（multi-feature.test.ts + jest.config.ts + e2e/scripts/*.sh，末次 2026-06-21，仓库已无 package.json，jest 体系名存实亡）。
-- 边界初判：`.sddu-workspace/`（458 件特性档案）与 `.sddu/`、`sddu-project-template/` 为活资产不动；`e2e/structure-regression.mjs`（122 断言）与 `sddu-workflow.test.ts` 的去留（后者 EC-004 已知降级态）交 discovery 判定。
+- 2026-12-13 用户发起：「删除项目中无用的文件」。摸底：`docs/`（v3 清单 + v5 dsh 文档 + 竞品调研）、`examples/`（旧树形 demo）、`e2e/` 旧 jest 三件套。
+- 2026-12-13 与用户逐项对齐，终版删除清单**四项**：
+  1. `docs/` 整目录（18 件）；
+  2. `examples/` 整目录（26 件）；
+  3. `e2e/` **整目录**（5 件：structure-regression.mjs 亦删——用户定调「名为 e2e 实为结构 lint，与项目初期 e2e 愿景已偏离」）；
+  4. `scripts/install/` **整目录**（install.sh + install.ps1——安装回归纯手工复制一组两件）。
+- 2026-12-13 真 e2e 愿景登记为未立项提案 **PR-024**（agent 驱动全流程验证：新建项目 → 安装 → Agent 自主完成需求 → 验证版本功能；雏形 = /tmp/sddu-test-lab 三 subagent dogfood 实证），与 PR-011（框架级自验证 v7.1.0）同域、待规划期裁决归属。
+- 保留面（用户确认）：`.sddu/` 本体、`.sddu-workspace/`、`.sddu-config/`、`sddu-project-template/`、`.agents/skills/`（含 dev-guide / opencode-operator）、`.gitignore`（失效条目顺带清理由 spec 定）。
+- 连带改写面：e2e/structure-regression 的结构护栏能力并入 PR-024 提案范围；README 安装节改纯手工复制 + 旧布局迁移说明；薄启动器 install.sh 提示文案改复制指引；ROADMAP / 历史档案中的 e2e 修订记录不回溯（EC-002 先例）。
 
 ## 更新时间
 
