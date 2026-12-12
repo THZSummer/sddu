@@ -15,6 +15,3 @@ Thumbs.db
 # 临时文件
 *.tmp
 *.temp
-
-# 覆盖报告（生成产物）
-coverage/

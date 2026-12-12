@@ -27,13 +27,23 @@ SDDU 是一个 **spec-driven 开发框架**：把「想法 → 需求 → 设计
 
 ## 如何安装
 
-**项目级**（推荐，含配置与产物骨架）：
+**项目级**（手工复制一组两件 + 按需两件）：
 
 ```bash
 git clone <repo-url> sddu-repo
-bash sddu-repo/scripts/install/install.sh <你的项目目录>
-# 或最小方式：把模板的 .sddu/ 与 .agents/skills/sddu/、.sddu-config/、.sddu-workspace/ 复制进项目
+cp -r sddu-repo/sddu-project-template/.sddu                <你的项目>/.sddu                # ① 能力本体
+mkdir -p <你的项目>/.agents/skills
+cp -r sddu-repo/sddu-project-template/.agents/skills/sddu  <你的项目>/.agents/skills/sddu  # ② 薄启动器
+# 需要钩子扩展与产物骨架时（可选）：
+cp -r sddu-repo/sddu-project-template/.sddu-config         <你的项目>/.sddu-config         # ③ 钩子种子
+cp -r sddu-repo/sddu-project-template/.sddu-workspace      <你的项目>/.sddu-workspace      # ④ 产物种子
 ```
+
+**旧布局升级迁移**（v6.6 及以前安装过 SDDU 的项目）：
+
+- 旧 `workspace/` 产物区 → `mv workspace .sddu-workspace`（内容原样保留，建议先备份）；
+- 旧平级 `sddu-*` skill 目录（v6.3~v6.5）→ 直接删除（可再生物），按上方命令重装本体 + 启动器；
+- v6.1/v6.2 旧 `.sddu/`（内含单文件 sddu.md）→ 备份后整目录删除再重装；`.sddu-config/modules/` 钩子手工并入 `.sddu-config/<单元名>/{before,after}.md`。
 
 **用户级（整组复制，跨项目复用）**：
 

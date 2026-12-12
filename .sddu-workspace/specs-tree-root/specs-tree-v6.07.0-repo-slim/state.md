@@ -3,12 +3,12 @@ feature: v6.07.0-repo-slim
 featureId: FR-CLEANUP-001
 name: 仓库瘦身——删除历史遗留死文件（docs / examples / 旧 e2e 三片）
 version: v6.7.0
-phase: tasked
+phase: builded
 status: tracked
 depth: 0
 childrens: []
 phaseHistory:
-  - phase: tasked
+  - phase: builded
     timestamp: "2026-12-13T01:40:00+08:00"
     triggeredBy: sddu-roadmap
     comment: "FR 直立立项登记（无 PR 来源）：v6.7.0 仓库瘦身"
@@ -20,8 +20,8 @@ description: 删除 v3~v5 时代遗留的死文件三片（docs 18 件 / example
 
 ## 当前状态
 
-- 阶段：tasked（任务排布完成：5 任务 / 2 波次；逆向检验策略 C1~C7 / V1~V9 已并行落盘）
-- 下一步：build（Wave1 grep 终核 + git rm 四片 + gitignore；Wave2 README / 启动器改写 + 终检）
+- 阶段：builded（实施构建完成：四片删除 + 三处改写 + 终检全绿；仓库收敛六件套）
+- 下一步：review（按 C1~C7 策略执行审查并落 review-report.md）
 - 负责人：SDDU Agent
 
 ## 决策记录
@@ -38,6 +38,7 @@ description: 删除 v3~v5 时代遗留的死文件三片（docs 18 件 / example
 
 ## 更新时间
 
+- 2026-12-13T02:50:00+08:00 build 完成，build.md 落盘（git rm 55 文件 / 7191 行；终检全绿）
 - 2026-12-13T02:30:00+08:00 plan+tasks 完成（免 ADR；5 任务）+ review/validate 策略落盘
 - 2026-12-13T02:10:00+08:00 spec 完成，spec.md 落盘（7 FR / 3 NFR / 3 EC）
 - 2026-12-13T02:00:00+08:00 discovery 完成，discovery.md 落盘（6 问题 / 2 假设 / 2 风险）
