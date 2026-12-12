@@ -6,12 +6,12 @@
 > **前置依赖**: 无硬性前置依赖（可基于现有 spec/plan 或从零规划）  
 > **创建人**: SDDU Roadmap Agent  
 > **创建时间**: 2026-04-06  
-> **版本**: v26.14.0  
+> **版本**: v26.15.0  
 > **更新人**: SDDU Roadmap Agent  
-> **更新时间**: 2026-12-05  
-> **更新说明**: v26.14.0 —— FR-STATE-002「state.md 模板入内核 skill」交付回填（validate ✅ / 84 断言全绿）：新增 `sddu/contracts/state.md` 作为状态文件格式唯一权威（front-matter 13 字段逐字段注释 + 正文骨架 + 禁止别名警示），内核 §9/§10 挂接；协议状态文件对通用模板化规则显式例外（不开放用户覆盖——格式即协议）。变更面：§1 统计 · §2 +v6.5.0 行 · §3 +FR-STATE-002 行 + pie 35→36 · §5 +v6.5.0 entry · §6 +FR-STATE-002 卡片 · §8 +本行 · meta 同步
+> **更新时间**: 2026-12-12  
+> **更新说明**: v26.15.0 —— FR-SKILL-003「单 skill 归一 + .sddu-workspace 前缀化」FR 直立立项登记（无 PR 来源，用户 2026-12-12 拍板，目录形态经两轮调整定稿）：能力本体归一至 `.sddu/`（内核 SKILL.md + contracts + 11 个内部 skill 单元 `sddu/skills/sddu-*` 原样平移零改动），`.agents/skills/sddu/` 留薄启动器（保 harness @sddu 自动触发）；用户区 `workspace/` 前缀化为 `.sddu-workspace/`（与 .sddu-config 形态对称）；注意 `.sddu/` 与 v6.1/v6.2 旧布局同名，安装器旧布局迁移判别需重写。变更面：§1 统计 + timeline · §2 +v6.6.0 行（规划中）· §3 +FR-SKILL-003 特性行 + pie +进行中 · §5 +v6.6.0 entry · §6 +FR-SKILL-003 卡片 · §8 +本行 · meta 同步
 > **当前项目版本**: v6.5.0  
-> **全局状态**: 规划中 — 38 特性（36 completed / 1 suspended / 1 terminated）+ 14 项未立项提案（PR-001~PR-012、PR-015~PR-016；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
+> **全局状态**: 规划中 — 39 特性（36 completed / 1 suspended / 1 terminated / 1 进行中 FR-SKILL-003）+ 14 项未立项提案（PR-001~PR-012、PR-015~PR-016；PR-013/PR-014/PR-017~PR-023 已转化）；问题台账 46 项（P-037~P-040 已转化 → FR-DSH-TEMPLATE-FIX-001；P-041 平台适配层未抽象；P-042~P-045 已分别由 FR-ESSENCE-001 / FR-LAYOUT-001 / FR-FAST-002 / FR-SKILL-002 承载交付；P-045 能力载体错位已关闭；P-046 v5 用语与旧插件文档残留待清理（v6.3.1 候选））  
 > **生成方式**: 增量更新  
 <!-- /sddu:zone -->
 
@@ -25,7 +25,7 @@ graph LR
     R --> G[AI 辅助软件工程标准工作流]
 ```
 
-SDDU（Spec-Driven Development Ultimate）是一套面向 AI 辅助开发的规范驱动工作流框架，现由 12 个平级 skill 协同承载（sddu 方法论内核 + 7 阶段 skill + sddu-fast / sddu-roadmap / sddu-docs 独立流程 skill + sddu-config 配置调度；v6.0.0 剥离 Agent / 插件 / 模板载体后一律降位为纯文档，v6.3.0 已把能力单元升级为 12 个平级 skill（宿主可发现、可整包复制））。项目自 2026 年 3 月启动，已迭代至 v6.5.0，38 个 Feature 中 36 个完成 validated（另 1 项 suspended、1 项 terminated）；以「树形 Feature 嵌套」「增量保留区合并」「双层可扩展架构」形成差异化优势。
+SDDU（Spec-Driven Development Ultimate）是一套面向 AI 辅助开发的规范驱动工作流框架，现由 12 个平级 skill 协同承载（sddu 方法论内核 + 7 阶段 skill + sddu-fast / sddu-roadmap / sddu-docs 独立流程 skill + sddu-config 配置调度；v6.0.0 剥离 Agent / 插件 / 模板载体后一律降位为纯文档，v6.3.0 已把能力单元升级为 12 个平级 skill（宿主可发现、可整包复制））。项目自 2026 年 3 月启动，已迭代至 v6.5.0，39 个 Feature 中 36 个完成 validated（另 1 项 suspended、1 项 terminated、1 项进行中 FR-SKILL-003——v6.6.0 单 skill 归一已立项，将对 12 平级 skill 形态做归一收束）；以「树形 Feature 嵌套」「增量保留区合并」「双层可扩展架构」形成差异化优势。
 
 长期愿景是成为 AI 辅助软件工程的标准工作流框架。演进路径：v3.0.0 系列聚焦质量闭环；v3.3.0 的 FR-FAST-001 / FR-SKILL-001 使 SDDU 进入「固定引擎 + 可扩展能力」双层架构；v4.0.0 完成三域分层与平台适配器隔离。2026-09-27 按树形三段式模型重排后，重心为「走出 OpenCode」——**v5「多平台适配」大版本**下 v5.0.0「DSH 适配」、v5.1.0「dsh 安装流程优化」、v5.2.0「dsh 模板引擎」已交付、v5.2.1「dsh 模板引擎缺陷修复」已交付，「平台适配层抽象」于 2026-11-22 移出 v5、单列为 v12「多平台适配（二期）」大版本（v12.0.0），v5 一期就此收束；**v11「生态开放与推广」**大版本（custom-sddu 用户自定义钩子 / sddu 推广）已规划；2026-11-22 用户拍板**「回归方法论本质」**——新增 **v6「简化与本质化」**大版本（v6.0.0：方法论内核蒸馏 + 载体瘦身；模板 / Skill / 插件 / 平台适配等载体一律降位为可替换的附属品），原五组后移主题顺延为 v7 ~ v11；全部未实施提案重组为 v6 ~ v12 八个大版本下的特性版本（v6.0.0 ~ v12.0.0），版本清单按版本号递增排列。**v6 系列进展（2026-11-25 ~ 2026-12-05）**：v6.0.0 方法论内核蒸馏（FR-ESSENCE-001）、v6.1.0 安装范式平级三分 + 钩子注释引导（FR-LAYOUT-001）、v6.2.0 ~ v6.2.2 fast 工作流重构与外显（FR-FAST-002 ~ FR-FAST-004）已交付；**v6.3.0「能力 Skill 化」（PR-023 → FR-SKILL-002）已交付**——内核 + 10 模块 → 12 个平级 skill、新增 sddu-config、保留整包复制可能；**v6.4.0「roadmap 软联动」（FR-ROADMAP-002，FR 直立无 PR 来源）已交付**——立项登记端口接入主流程（阶段 0 承载 skill、PR→FR 两卡转化协议、validated 回填触发、标记零即时写，phase 枚举不变）；**v6.4.1「正文摘要 Agent 同步」（FR-STATE-001，缺陷修复）已交付**——完成协议显式含正文同步，SDDU 全部文档零人工同步）；**v6.5.0「state.md 模板入内核 skill」（FR-STATE-002）已交付**——格式唯一权威 `sddu/contracts/state.md`，状态文件格式不再飘忽。
 <!-- /sddu:zone -->
@@ -39,7 +39,7 @@ timeline
     v3.0.0 : 质量与工作流改进 : 已交付
     v4.0.0 : 源码架构重组 : 已发布
     v5 : 多平台适配（一期） : 已收束（v5.0.0~v5.2.1 已交付）
-    v6 : 简化与本质化 : 进行中（v6.0.0~v6.5.0 已交付）
+    v6 : 简化与本质化 : 进行中（v6.0.0~v6.5.0 已交付；v6.6.0 单 skill 归一进行中）
     v10 : Agent 行为与主动性增强 : 提议中
     v11 : 生态开放与推广 : 提议中
     v12 : 多平台适配（二期） : 提议中
@@ -71,6 +71,7 @@ timeline
 | v6 | 简化与本质化 | v6.4.0 | roadmap 软联动——立项登记端口接入主流程（阶段 0 承载 skill、PR→FR 转化协议、validated 回填触发、标记零即时写） | 2026-12-05 | 已交付 | 1 | 0 |
 | v6 | 简化与本质化 | v6.4.1 | state.md 正文摘要 Agent 同步——完成协议显式步骤，用户零人工同步（缺陷修复，显式例外） | 2026-12-05 | 已交付 | 1 | 0 |
 | v6 | 简化与本质化 | v6.5.0 | state.md 模板入内核 skill——格式唯一权威 contracts/state.md，不开放用户覆盖（格式即协议） | 2026-12-05 | 已交付 | 1 | 0 |
+| v6 | 简化与本质化 | v6.6.0 | 单 skill 归一——能力本体 `.sddu/`（内部 skill 化单元平移）+ `.agents/skills/sddu/` 薄启动器 + workspace 前缀化 `.sddu-workspace/` | 2026-12-12 | 规划中 | 1 | 0 |
 | v7 | 质量与工程闭环收尾 | v7.0.0 | Build Agent Wave 一体化（含 phase 推断修复） | TBD | 提议中 | 2 | 2 |
 | v7 | 质量与工程闭环收尾 | v7.1.0 | 框架级自验证流程 | TBD | 提议中 | 1 | 1 |
 | v8 | 项目知识基础设施（续） | v8.0.0 | 全局项目配置 | TBD | 提议中 | 1 | 2 |
@@ -102,6 +103,7 @@ timeline
 ```mermaid
 pie title 特性状态分布
     "已完成" : 36
+    "进行中" : 1
     "搁置 / 终止" : 2
 ```
 
@@ -145,6 +147,7 @@ pie title 特性状态分布
 | FR-ROADMAP-002 | roadmap 软联动——立项登记端口接入主流程（FR 直立，无 PR 来源） | 特性 | completed / validated（2026-12-05，✅ 通过：74 断言全绿、回填端口首次执行即本行来源） | v6.4.0 |
 | FR-STATE-001 | state.md 正文摘要 Agent 同步——完成协议显式步骤，用户零人工更新 | 特性 | completed / validated（2026-12-05，✅ 通过：77 断言全绿） | v6.4.1 |
 | FR-STATE-002 | state.md 模板入内核 skill——格式唯一权威，避免状态文件格式飘忽 | 特性 | completed / validated（2026-12-05，✅ 通过：84 断言全绿） | v6.5.0 |
+| FR-SKILL-003 | 单 skill 归一——能力本体 `.sddu/` + 薄启动器；workspace → .sddu-workspace 前缀化（FR 直立，无 PR 来源） | 特性 | in-progress（registered 2026-12-12，目录形态两轮调整后定稿） | v6.6.0 |
 
 | PR-010 | Build Agent Wave 一体化（FR-QUALITY-001） | 保留 | build 阶段核心能力，与内核无冲突 | v7.0.0 |
 | PR-012 | auto-updater phase 推断修复（FR-QUALITY-005） | 关闭 | 对象消失：auto-updater 随 ADR-018 退役 | v7.0.0 |
@@ -437,6 +440,14 @@ graph LR
 - **关联问题**: 无（用户直接发起；R-4 别名漂移为其历史实证）
 - **里程碑**: 已交付（2026-12-05）— 契约 32 个（+1）、e2e 77→84 断言全绿、dogfooding IDENTICAL、安装链路含契约落位断言
 - **风险与依赖**: 契约与 §10 文字契约未来失同步 → 双向引用（字段语义归 §10 / 格式归契约）+ e2e 双侧断言；存量别名残留不回溯（R-4 继续消化历史，新 Feature 一律按模板）
+<!-- /sddu:entry -->
+<!-- sddu:entry id="v6.6.0" -->
+### v6.6.0 — 单 skill 归一 + .sddu-workspace 前缀化
+- **目标**: 响应用户 2026-12-12 对 v6.3.0 拆分形态的复盘（「skill 化同时带来了复杂性，预期是浓缩到一个 skill 里」），目录形态经两轮调整定稿：① **能力本体归一至 `.sddu/`**（内核 SKILL.md + contracts + `skills/` 11 个内部单元原样平移、正文零改动，仅改路径引用），安装主体 = 复制 `.sddu/` 目录；② `.agents/skills/sddu/` 留**薄启动器** SKILL.md（触发描述 + 指向 `../../../.sddu/SKILL.md`），harness `@sddu` 自动触发不丢；③ 用户区 `workspace/` 前缀化为 `.sddu-workspace/`（与 `.sddu-config` 形态对称，项目根 SDDU 产物统一带 sddu 标识、全部隐藏系）。注意：`.sddu/` 与 v6.1/v6.2 旧布局同名，install.sh 旧布局迁移判别需重写（旧 = 单文件 sddu.md；新 = skills/ 结构）。
+- **关联特性**: FR-SKILL-003（FR 直立；进行中：specs-tree-v6.06.0-single-skill，registered 2026-12-12）
+- **关联问题**: 无（与 P-046 旧用语残留清理存在文本面交集，但归属不同特性）
+- **里程碑**: 进行中（2026-12-12 立项）— 结构方案已与用户对齐（目录树确认）；后续 discovery→validate 全流程推进
+- **风险与依赖**: 触发面收窄（原 11 个 skill 的细分触发并入薄启动器单入口）；`@sddu-<stage>` 直接命令语法失效；`.sddu/` 与旧布局同名（迁移判别重写）；e2e 12-skill 结构断言、install.sh 复制逻辑与内核「复制契约」相对引用基线（原 `../<skill>` → 现 `skills/<x>`）需同步改写
 <!-- /sddu:entry -->
 <!-- sddu:entry id="v7.0.0" -->
 ### v7.0.0 — Build Agent Wave 一体化（含 phase 推断修复）
@@ -839,6 +850,12 @@ graph LR
 - **状态与去向**: 已交付（2026-12-05 当日立项 → 交付：completed / validated，✅ 通过——84 断言全绿、dogfooding IDENTICAL、迁移含契约落位断言；本 Feature 自身 state.md 即按模板形状书写的首个实证）。
 - **风险与依赖**: 契约 ↔ §10 失同步风险（双向引用 + e2e 双侧断言压制）；存量别名不回溯（R-4 兼容历史）。
 <!-- /sddu:entry -->
+<!-- sddu:entry id="FR-SKILL-003" -->
+### FR-SKILL-003 — 单 skill 归一 + .sddu-workspace 前缀化
+- **定位**: 2026-12-12 用户对 v6.3.0 形态复盘拍板（「内部保持 skill 化，对外表现为一个 sddu skill；用户安装只需复制这一个目录」），再经两轮目录调整定稿：能力本体 `.sddu/`（11 个内部单元 `skills/sddu-*` 原样平移零改动），`.agents/skills/sddu/` 薄启动器保 harness 触发；用户区 `workspace/` → `.sddu-workspace/`（隐藏点前缀，与 .sddu-config 对称）。**优先级**: P0；**版本归属**: v6.6.0；**详档锚点**: `workspace/specs-tree-root/specs-tree-v6.06.0-single-skill/`；**关联问题**: 无
+- **状态与去向**: 进行中（registered 2026-12-12，FR 直立无 PR 来源；结构树已与用户逐文件对齐，含内部单元保留 sddu- 前缀、.sddu-config 钩子目录名对齐不变两项确认）。
+- **风险与依赖**: 触发面收窄与 `@sddu-<stage>` 命令失效为已知代价（用户知情）；`.sddu/` 与 v6.1/v6.2 旧布局同名（安装器迁移判别重写）；e2e / install.sh / 内核复制契约（相对引用基线变化）为改动集中面；docs 契约 20 个文件名是否顺带去前缀待 discovery 阶段定。
+<!-- /sddu:entry -->
 <!-- /sddu:zone -->
 
 ## 7. 问题详情
@@ -1240,3 +1257,4 @@ timeline
 | v26.12.0 | FR-ROADMAP-002 交付回填（validate ✅ 通过 / 74 断言全绿；**首次按 §5.0 回填端口规程执行，替代手工回填**）：§1 愿景统计（36 特性 34 completed）+ v6.4.0 交付表述 · §2 timeline v6 行进度 + v6.4.0 表行（已交付，1 特性 0 问题）· §3 +FR-ROADMAP-002 特性行（FR 直立无 PR 来源）+ feature pie 33→34 · §5 +v6.4.0 entry（目标含 A 软联动四要点 / ADR-037）· §6 +FR-ROADMAP-002 卡片 · §8 +本行；meta 同步（36 特性 34 completed / 14 提案 / 46 问题，版本 v26.12.0，当前项目版本 v6.4.0） | 2026-12-05 | SDDU Roadmap Agent |
 | v26.13.0 | FR-STATE-001 交付回填（缺陷修复版本 v6.4.1，validate ✅ / 77 断言全绿）：§1 统计（37 特性 35 completed）+ v6.4.1 交付表述 · §2 timeline v6 行进度 + v6.4.1 表行 · §3 +FR-STATE-001 特性行（FR 直立）+ feature pie 34→35 · §5 +v6.4.1 entry · §6 +FR-STATE-001 卡片 · §8 +本行；meta 同步（37 特性 35 completed / 14 提案 / 46 问题，版本 v26.13.0，当前项目版本 v6.4.1） | 2026-12-05 | SDDU Roadmap Agent |
 | v26.14.0 | FR-STATE-002 交付回填（validate ✅ / 84 断言全绿）：§1 统计（38 特性 36 completed）+ v6.5.0 交付表述 · §2 timeline v6 行进度 + v6.5.0 表行 · §3 +FR-STATE-002 特性行（FR 直立）+ feature pie 35→36 · §5 +v6.5.0 entry · §6 +FR-STATE-002 卡片 · §8 +本行；meta 同步（38 特性 36 completed / 14 提案 / 46 问题，版本 v26.14.0，当前项目版本 v6.5.0） | 2026-12-05 | SDDU Roadmap Agent |
+| v26.15.0 | FR-SKILL-003 立项登记（FR 直立，无 PR 来源，用户 2026-12-12 发起，目录形态两轮调整后当日定稿——能力本体 `.sddu/` + `.agents/skills/sddu/` 薄启动器 + `.sddu-workspace/` 前缀化；按 §5.0 登记端口规程执行）：§1 统计 39 特性 + timeline v6 行 · §2 +v6.6.0 表行（规划中）· §3 +FR-SKILL-003 特性行 + feature pie +进行中 · §5 +v6.6.0 entry（目标 / 里程碑 / 风险）· §6 +FR-SKILL-003 卡片 · §8 +本行；meta 同步（39 特性 36 completed / 14 提案 / 46 问题，版本 v26.15.0，当前项目版本 v6.5.0 不变） | 2026-12-12 | SDDU Roadmap Agent |
