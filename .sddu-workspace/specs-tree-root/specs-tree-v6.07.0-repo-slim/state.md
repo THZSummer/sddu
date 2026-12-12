@@ -3,12 +3,12 @@ feature: v6.07.0-repo-slim
 featureId: FR-CLEANUP-001
 name: 仓库瘦身——删除历史遗留死文件（docs / examples / 旧 e2e 三片）
 version: v6.7.0
-phase: builded
-status: tracked
+phase: validated
+status: completed
 depth: 0
 childrens: []
 phaseHistory:
-  - phase: builded
+  - phase: validated
     timestamp: "2026-12-13T01:40:00+08:00"
     triggeredBy: sddu-roadmap
     comment: "FR 直立立项登记（无 PR 来源）：v6.7.0 仓库瘦身"
@@ -20,9 +20,11 @@ description: 删除 v3~v5 时代遗留的死文件三片（docs 18 件 / example
 
 ## 当前状态
 
-- 阶段：builded（实施构建完成：四片删除 + 三处改写 + 终检全绿；仓库收敛六件套）
-- 下一步：review（按 C1~C7 策略执行审查并落 review-report.md）
+- 阶段：validated（产物验证完成：V1~V9 全过；仓库六件套收敛；status=completed）
+- 下一步：无（终态）
 - 负责人：SDDU Agent
+
+**定稿标记：✅ 已定稿（2026-12-13）**
 
 ## 决策记录
 
@@ -38,6 +40,8 @@ description: 删除 v3~v5 时代遗留的死文件三片（docs 18 件 / example
 
 ## 更新时间
 
+- 2026-12-13T03:10:00+08:00 validate 完成，validate-report.md 落盘；status → completed；触发 roadmap 回填
+- 2026-12-13T03:00:00+08:00 review 完成，review-report.md 落盘（C1~C7：7 ✅ / 0 阻塞）
 - 2026-12-13T02:50:00+08:00 build 完成，build.md 落盘（git rm 55 文件 / 7191 行；终检全绿）
 - 2026-12-13T02:30:00+08:00 plan+tasks 完成（免 ADR；5 任务）+ review/validate 策略落盘
 - 2026-12-13T02:10:00+08:00 spec 完成，spec.md 落盘（7 FR / 3 NFR / 3 EC）
