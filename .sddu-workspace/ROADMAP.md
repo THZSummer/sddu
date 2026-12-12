@@ -2,7 +2,7 @@
 
 <!-- sddu:zone id="meta" mode="rewrite" -->
 > **文档定位**: SDDU 版本路线图 — 跨版本 / 项目级顶层规划，是本文件格式的唯一权威来源  
-> **输出文件名**: workspace/ROADMAP.md  
+> **输出文件名**: .sddu-workspace/ROADMAP.md  
 > **前置依赖**: 无硬性前置依赖（可基于现有 spec/plan 或从零规划）  
 > **创建人**: SDDU Roadmap Agent  
 > **创建时间**: 2026-04-06  
@@ -852,7 +852,7 @@ graph LR
 <!-- /sddu:entry -->
 <!-- sddu:entry id="FR-SKILL-003" -->
 ### FR-SKILL-003 — 单 skill 归一 + .sddu-workspace 前缀化
-- **定位**: 2026-12-12 用户对 v6.3.0 形态复盘拍板（「内部保持 skill 化，对外表现为一个 sddu skill；用户安装只需复制这一个目录」），再经两轮目录调整定稿：能力本体 `.sddu/`（11 个内部单元 `skills/sddu-*` 原样平移零改动），`.agents/skills/sddu/` 薄启动器保 harness 触发；用户区 `workspace/` → `.sddu-workspace/`（隐藏点前缀，与 .sddu-config 对称）。**优先级**: P0；**版本归属**: v6.6.0；**详档锚点**: `workspace/specs-tree-root/specs-tree-v6.06.0-single-skill/`；**关联问题**: 无
+- **定位**: 2026-12-12 用户对 v6.3.0 形态复盘拍板（「内部保持 skill 化，对外表现为一个 sddu skill；用户安装只需复制这一个目录」），再经两轮目录调整定稿：能力本体 `.sddu/`（11 个内部单元 `skills/sddu-*` 原样平移零改动），`.agents/skills/sddu/` 薄启动器保 harness 触发；用户区 `workspace/` → `.sddu-workspace/`（隐藏点前缀，与 .sddu-config 对称）。**优先级**: P0；**版本归属**: v6.6.0；**详档锚点**: `.sddu-workspace/specs-tree-root/specs-tree-v6.06.0-single-skill/`；**关联问题**: 无
 - **状态与去向**: 进行中（registered 2026-12-12，FR 直立无 PR 来源；结构树已与用户逐文件对齐，含内部单元保留 sddu- 前缀、.sddu-config 钩子目录名对齐不变两项确认）。
 - **风险与依赖**: 触发面收窄与 `@sddu-<stage>` 命令失效为已知代价（用户知情）；`.sddu/` 与 v6.1/v6.2 旧布局同名（安装器迁移判别重写）；e2e / install.sh / 内核复制契约（相对引用基线变化）为改动集中面；docs 契约 20 个文件名是否顺带去前缀待 discovery 阶段定。
 <!-- /sddu:entry -->

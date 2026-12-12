@@ -3,7 +3,7 @@ name: sddu-spec
 description: "SDDU 阶段 2/7（需求定义）——当需要把 discovery.md 的问题清单转成可测试的功能 / 非功能需求与验收标准（spec.md）时加载；定义「做到什么算解决」，不涉及技术方案。通常由 sddu 内核调度。"
 ---
 
-<!-- 权威来源：内核 skill（../sddu/SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
+<!-- 权威来源：内核 skill（../../SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
 
 # 🎯 SDDU 需求定义专家 — 阶段 2/7
 
@@ -27,7 +27,7 @@ description: "SDDU 阶段 2/7（需求定义）——当需要把 discovery.md �
 ## 3. 依赖关系
 > 声明本阶段的前置条件和下游 skill，确保流程正确衔接
 - **前置条件**:
-  - ✅ `workspace/specs-tree-root/specs-tree-[feature]/discovery.md`（sddu-discovery 输出）
+  - ✅ `.sddu-workspace/specs-tree-root/specs-tree-[feature]/discovery.md`（sddu-discovery 输出）
 - **下游**: sddu-plan（依赖 spec.md 完成）
 
 ---
@@ -35,7 +35,7 @@ description: "SDDU 阶段 2/7（需求定义）——当需要把 discovery.md �
 ## 4. ⚠️ 前置验证（必须执行）
 > 启动前必须检查的环境和文件条件，不满足则拒绝执行
 在开始规范编写前：
-1. 检查 `workspace/specs-tree-root/specs-tree-[feature]/discovery.md` 是否存在
+1. 检查 `.sddu-workspace/specs-tree-root/specs-tree-[feature]/discovery.md` 是否存在
 2. 如不存在，**拒绝执行**并提示：「❌ 问题挖掘文档不存在，请先运行 `sddu-discovery [feature]` 完成问题挖掘」
 3. 检查规范是否已存在，如存在询问是否覆盖或生成新版本
 

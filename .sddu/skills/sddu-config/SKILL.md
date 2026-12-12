@@ -3,7 +3,7 @@ name: sddu-config
 description: "当用户要配置 SDDU（填写 / 理解 before-after 钩子、契约覆盖、项目根与配置根、缺失时初始化骨架），或 SDDU 内核与阶段 skill 需要解析当前项目的有效配置视图时加载。提供配置三层与优先级、项目根 / 配置根解析协议、有效配置视图读取顺序、引导式配置访谈、按需初始化与常见误写校验。通常由 sddu 内核调度。"
 ---
 
-<!-- 权威来源：内核 skill（../sddu/SKILL.md）；本 skill 只负责「配置解析 + 配置引导 + 按需初始化」，方法论口径一律引用内核，不得转写 -->
+<!-- 权威来源：内核 skill（../../SKILL.md）；本 skill 只负责「配置解析 + 配置引导 + 按需初始化」，方法论口径一律引用内核，不得转写 -->
 
 # ⚙️ SDDU 配置调度 — 解析 / 引导 / 初始化
 
@@ -13,7 +13,7 @@ description: "当用户要配置 SDDU（填写 / 理解 before-after 钩子、�
 |---|---|---|---|
 | **能力层** | 宿主 skills 根下的 12 个平级 `sddu*` skill 目录 | 可重建（升级删建即恢复） | 安装 / 升级时整体重建 |
 | **配置层** | `.sddu-config/` | 用户所有 | 绝不触碰，仅缺失时初始化 |
-| **产物层** | `workspace/` | 用户所有 | 绝不触碰，仅缺失时初始化 |
+| **产物层** | `.sddu-workspace/` | 用户所有 | 绝不触碰，仅缺失时初始化 |
 
 > 能力层在哪个 skills 根由宿主约定（本 skill 不假设具体根名）；能力层内部只用相对引用，因此可整包复制。
 
@@ -21,7 +21,7 @@ description: "当用户要配置 SDDU（填写 / 理解 before-after 钩子、�
 
 - **项目根** := 当前工作目录（cwd）。**不向上查找**（零魔法，避免多项目 / 嵌套项目歧义）。
 - **配置根** := `<项目根>/.sddu-config/`。
-- **未初始化项目**（无 `.sddu-config/` 且无 `workspace/`）：按缺省配置运行（等价于全部钩子为空）；用户需要配置时由本 skill 按需初始化（§6）。
+- **未初始化项目**（无 `.sddu-config/` 且无 `.sddu-workspace/`）：按缺省配置运行（等价于全部钩子为空）；用户需要配置时由本 skill 按需初始化（§6）。
 - 若用户报告「配置不生效」：先确认 cwd 是否为项目根（monorepo 子目录运行 → 提示 `cd` 到项目根）。
 
 ## 3. 有效配置视图（读取顺序 / 优先级）
@@ -29,7 +29,7 @@ description: "当用户要配置 SDDU（填写 / 理解 before-after 钩子、�
 逐阶段解析，优先级由高到低：
 
 1. **用户契约覆盖**：`<项目根>/.sddu-config/sddu-<skill>/contracts/<contract>.md` —— 存在则优先于内核契约。
-2. **内核契约**：`../sddu-<skill>/contracts/<contract>.md`（能力层内，相对当前 skill）。
+2. **内核契约**：`../sddu-<skill>/contracts/<contract>.md`（内部单元间，相对当前单元）。
 3. **用户钩子**：`<项目根>/.sddu-config/sddu-<skill>/before.md`（阶段执行**前**注入）/ `after.md`（阶段执行**后**注入）；空文件或仅注释 = 无钩子。
 4. **缺省**：无钩子、无覆盖 = 纯内核行为（零副作用）。
 
@@ -60,15 +60,15 @@ description: "当用户要配置 SDDU（填写 / 理解 before-after 钩子、�
 
 ## 6. 按需初始化（用户级安装 / 新项目首用）
 
-触发：`.sddu-config/` 或 `workspace/` 缺失，且用户开始正式使用 SDDU（需要配置或登记 Feature）。
+触发：`.sddu-config/` 或 `.sddu-workspace/` 缺失，且用户开始正式使用 SDDU（需要配置或登记 Feature）。
 
 最小骨架（只建缺失项，绝不覆盖既有）：
 
 ```
 .sddu-config/sddu-<skill>/before.md   # 仅建用户要用的阶段；四行注释头（作用 / 时机 / 用法 / 留空）
 .sddu-config/sddu-<skill>/after.md
-workspace/specs-tree-root/            # 空目录（首个 Feature 在此立项）
-workspace/ROADMAP.md                  # 占位或由 sddu-roadmap skill 生成
+.sddu-workspace/specs-tree-root/            # 空目录（首个 Feature 在此立项）
+.sddu-workspace/ROADMAP.md            # 占位或由 sddu-roadmap 单元生成
 ```
 
 > 项目级安装器已铺好 20 个钩子骨架；用户级安装（仅复制 skill 组）不铺骨架，由本 skill 按需创建。
@@ -78,7 +78,7 @@ workspace/ROADMAP.md                  # 占位或由 sddu-roadmap skill 生成
 | 误写 | 校验 / 纠正 |
 |---|---|
 | 把「方法论规则」写进钩子 | 钩子只做附加约束与偏好；方法论写进内核或阶段 skill |
-| 把钩子写到 `workspace/`（产物区） | 正确位置 `.sddu-config/sddu-<skill>/` |
+| 把钩子写到 `.sddu-workspace/`（产物区） | 正确位置 `.sddu-config/sddu-<skill>/` |
 | 一个钩子塞多阶段规则 | 拆分到各自阶段的钩子 |
 | 钩子写成 `key = value` 声明式配置 | v6.3.0 无声明式配置项，改写成自然语言规则 |
 | 在子目录（非项目根）运行导致配置读不到 | 提示 `cd` 到项目根（项目根 = cwd） |
@@ -88,6 +88,6 @@ workspace/ROADMAP.md                  # 占位或由 sddu-roadmap skill 生成
 
 - ❌ 不改写方法论——内核 / 阶段 skill 是唯一权威；
 - ❌ 不新增配置项 / 开关——v6.3.0 的配置 = 钩子 + 契约覆盖，零声明式配置；
-- ❌ 不碰产物区——`workspace/` 只读；
+- ❌ 不碰产物区——`.sddu-workspace/` 只读；
 - ❌ 不假设宿主 skills 根名——能力层位置由宿主决定；
 - ❌ 不自动执行阶段——只解析配置、引导配置、按需初始化。

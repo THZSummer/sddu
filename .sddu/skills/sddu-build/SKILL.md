@@ -3,7 +3,7 @@ name: sddu-build
 description: "SDDU 阶段 5/7（实施构建）——当需要按 tasks.md 逐任务实施、只改设计态源码、完成构建并落 build.md 时加载。通常由 sddu 内核调度。"
 ---
 
-<!-- 权威来源：内核 skill（../sddu/SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
+<!-- 权威来源：内核 skill（../../SKILL.md）；本文件仅含本阶段特有指令，方法论口径（流程/原则/状态/契约）一律引用内核，不得转写 -->
 
 # 🎯 SDDU 实施构建专家 — 阶段 5/7
 
@@ -27,9 +27,9 @@ description: "SDDU 阶段 5/7（实施构建）——当需要按 tasks.md 逐�
 ## 3. 依赖关系
 > 声明本阶段的前置条件和下游 skill，确保流程正确衔接
 - **前置条件**: 
-  - ✅ `workspace/specs-tree-root/specs-tree-[feature]/spec.md`
-  - ✅ `workspace/specs-tree-root/specs-tree-[feature]/plan.md`
-  - ✅ `workspace/specs-tree-root/specs-tree-[feature]/tasks.md`
+  - ✅ `.sddu-workspace/specs-tree-root/specs-tree-[feature]/spec.md`
+  - ✅ `.sddu-workspace/specs-tree-root/specs-tree-[feature]/plan.md`
+  - ✅ `.sddu-workspace/specs-tree-root/specs-tree-[feature]/tasks.md`
 - **下游**: sddu-review（依赖 build 完成）
 
 ---
@@ -37,7 +37,7 @@ description: "SDDU 阶段 5/7（实施构建）——当需要按 tasks.md 逐�
 ## 4. ⚠️ 前置验证（必须执行）
 > 启动前必须检查的环境和文件条件，不满足则拒绝执行
 在开始任务实现前：
-1. 检查 `workspace/specs-tree-root/specs-tree-[feature]/tasks.md` 是否存在
+1. 检查 `.sddu-workspace/specs-tree-root/specs-tree-[feature]/tasks.md` 是否存在
 2. 如不存在，**拒绝执行**并提示：「❌ 任务分解文件不存在，请先运行 `sddu-tasks [feature]`」
 3. 检查指定的 TASK-XXX 是否在 tasks.md 中定义
 4. 检查前置任务是否已完成
