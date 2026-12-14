@@ -1,29 +1,29 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.7.1-blue)](.sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-40-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.8.0-blue)](.sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-44-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](.sddu/LICENSE)
 
-**规范驱动开发**（Specification-Driven Development Ultimate）——为任意 AI 编程助手提供结构化的 7 阶段工作流。从模糊想法到可交付代码，每一步都有专属阶段指令引导，产出标准化文档。
+SDDU 是一套面向 AI Agent 的七阶段问题解决方法。无论是修复程序、核算数据还是安排日程，都从用户的实际目标出发，最后用可核实的结果判断任务是否完成。
 
 ---
 
 ## 🎯 什么是 SDDU
 
-SDDU 把「用 AI 做开发」从一个万能对话框，变成一条**结构化的七阶段流水线**。你不是在和无所不能的 AI 聊天——而是在调度 7 个各司其职的阶段专家 + 4 个独立流程单元。
+v6.8.0 让 Agent 根据任务的复杂度、未知条件、影响范围和可逆性决定需要做多少调查与验证。发现新证据时，只修正受影响的判断和行动。
 
 | 阶段 | 单元 | 做什么 |
 |:--:|-------|--------|
-| 1/7 | `sddu-discovery` | 把模糊想法挖成清晰问题 |
-| 2/7 | `sddu-spec` | 把问题定义成可测试的需求规范 |
-| 3/7 | `sddu-plan` | 把需求设计成技术方案（含 ADR） |
-| 4/7 | `sddu-tasks` | 把方案拆成可并行、可独立验证的原子任务 |
-| 5/7 | `sddu-build` | 逐任务实现代码 |
-| 6/7 | `sddu-review` | 静态审查——「看」：查代码质量、规范符合、架构一致、测试质量 |
-| 7/7 | `sddu-validate` | 动态验证——「做」：跑测试、实测数据、查漂移 |
+| 1/7 | `sddu-discovery` | 查清用户目标、现状和可能原因 |
+| 2/7 | `sddu-spec` | 明确交付范围、约束和可检验的成功条件 |
+| 3/7 | `sddu-plan` | 比较可行方案，必要时先验证关键假设 |
+| 4/7 | `sddu-tasks` | 按依赖和风险安排任务，新证据出现后调整顺序 |
+| 5/7 | `sddu-build` | 在授权范围内执行并自检 |
+| 6/7 | `sddu-review` | 对照原始需求独立审查成果，查找反例 |
+| 7/7 | `sddu-validate` | 从实际使用入口验证最终结果和副作用 |
 
-另有 4 个独立流程单元：`sddu-fast`（快速模式：小任务七步思维链内化，零文档）、`sddu-roadmap`（版本路线图与立项登记）、`sddu-docs`（项目全景文档）、`sddu-config`（配置钩子与契约覆盖）。
+小任务可以用 Fast，在一次回复中分七步简述行动和验证依据，不创建流程文档。需要持续跟踪的任务保留阶段记录。另有路线图、项目文档和配置三个单元，详见[能力导读](.sddu/README.md)。
 
 > 💡 术语速览：**静态审查** = 只读代码、不执行；**原子任务** = 拆到最小、可独立验证；**ADR** = 架构决策记录（解释「为什么这么设计」）
 
@@ -94,7 +94,7 @@ sddu/
 ├── .agents/skills/sddu/    # 薄启动器（宿主唯一可见入口，22 行）
 ├── .sddu/                  # 能力本体（内核 SKILL.md + skills/ 11 单元 + 32 契约）
 ├── sddu-project-template/  # 安装源（复制来源，与仓库本体逐字节一致）
-├── .sddu-workspace/        # dogfood 产物（39 个特性的完整过程档案 + ROADMAP）
+├── .sddu-workspace/        # dogfood 产物（44 个特性的阶段记录 + ROADMAP）
 ├── .sddu-config/           # dogfood 钩子配置
 └── .gitignore
 ```
@@ -105,8 +105,8 @@ sddu/
 
 - **方法论内核**（唯一权威）：[`.sddu/SKILL.md`](.sddu/SKILL.md)——7 阶段流程、门禁协议、状态模型、路由表
 - **能力导读**：[`.sddu/README.md`](.sddu/README.md)——安装细节、核心术语人话版
-- **版本路线图**：[`.sddu-workspace/ROADMAP.md`](.sddu-workspace/ROADMAP.md)——40 特性 / 版本规划 / 问题台账（最小安装未含此件，见安装节可选件）
-- **最新交付**：v6.7.0 仓库瘦身（六件套收敛）、v6.6.0 单 skill 归一（`.sddu/` 本体 + 薄启动器）
+- [版本路线图](.sddu-workspace/ROADMAP.md) 记录了 44 个特性、版本计划和问题处理进度。
+- **最新交付 v6.8.0** 支持按证据纠错、调整任务和验证实际效果。查看[本版验证汇总](.sddu-workspace/specs-tree-root/specs-tree-v6.08.0-workflow-depth/validate-report.md)。
 
 ## 许可证
 

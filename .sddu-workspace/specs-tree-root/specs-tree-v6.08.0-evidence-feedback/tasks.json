@@ -1,0 +1,155 @@
+{
+  "feature": "v6.08.0-evidence-feedback",
+  "featureId": "FR-FEEDBACK-001",
+  "version": "v6.8.0",
+  "taskCount": 8,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 8,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "统一内核中的纠错与推进条件",
+      "complexity": "M",
+      "dependencies": [],
+      "wave": 1,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "NFR-003"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "name": "区分原因推测与交付承诺",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-006",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "name": "按实际依赖修订方案和任务",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-002",
+        "FR-003",
+        "FR-006",
+        "FR-007"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "name": "让执行错误就地修复，歧义交回原职责单元",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-006",
+        "FR-007"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "name": "分离审查策略、当轮结论和复审",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "NFR-003"
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "name": "让最终实测决定能否交付",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "NFR-002",
+        "NFR-003"
+      ]
+    },
+    {
+      "id": "TASK-007",
+      "name": "让 Fast 在会话内处理更正并复查",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ]
+    },
+    {
+      "id": "TASK-008",
+      "name": "说明如何接手并核对安装副本",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002",
+        "TASK-003",
+        "TASK-004",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ]
+    }
+  ]
+}

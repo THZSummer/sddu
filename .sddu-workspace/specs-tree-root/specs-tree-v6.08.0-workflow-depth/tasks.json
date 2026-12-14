@@ -1,0 +1,96 @@
+{
+  "feature": "v6.08.0-workflow-depth",
+  "featureId": "FR-DEPTH-001",
+  "version": "v6.8.0",
+  "taskCount": 5,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 5,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "统一入口与投入判断",
+      "complexity": "M",
+      "dependencies": [],
+      "wave": 1,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "name": "按已知事实界定委托",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "NFR-001"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "name": "按实际对象安排工作",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-003",
+        "FR-004",
+        "NFR-001"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "name": "按委托交付并核验",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "name": "落实 Fast 边界与使用指引",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    }
+  ]
+}

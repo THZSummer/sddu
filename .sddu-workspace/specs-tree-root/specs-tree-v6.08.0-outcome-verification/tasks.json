@@ -1,0 +1,108 @@
+{
+  "feature": "v6.08.0-outcome-verification",
+  "featureId": "FR-OUTCOME-001",
+  "version": "v6.8.0",
+  "taskCount": 6,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 6,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "界定本次委托及交付判断",
+      "complexity": "M",
+      "dependencies": [],
+      "wave": 1,
+      "fr": [
+        "FR-002",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "name": "主动检验关键归因",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "NFR-001"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "name": "把目标写成可观察的判据",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-002",
+        "FR-003",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "name": "审查判据能否覆盖原始诉求",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-002",
+        "FR-004",
+        "FR-005"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "name": "从实际使用路径验证交付",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-006",
+      "name": "在 Fast 中复用目标和实测依据",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-002",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    }
+  ]
+}

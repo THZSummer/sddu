@@ -1,0 +1,90 @@
+{
+  "feature": "v6.08.0-adaptive-execution",
+  "featureId": "FR-ADAPT-001",
+  "version": "v6.8.0",
+  "taskCount": 5,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 5,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "按约束选择和核实路径",
+      "complexity": "M",
+      "dependencies": [],
+      "wave": 1,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "NFR-001",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "name": "按就绪条件与价值安排任务",
+      "complexity": "M",
+      "dependencies": [],
+      "wave": 1,
+      "fr": [
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "NFR-001",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "name": "按实际结果调整下一步",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001",
+        "TASK-002"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "name": "独立推导预期并核对反例",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "name": "在 Fast 复用轻量判断",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-003",
+        "TASK-004"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ]
+    }
+  ]
+}
