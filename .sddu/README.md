@@ -1,119 +1,158 @@
-<!-- 权威来源：内核 skill（SKILL.md）；本文件是内核的对外释义层，不转写方法论 -->
+<!-- 权威来源：内核 skill（SKILL.md）。本文件是随安装包分发的使用指南。 -->
 
-# SDDU — Spec-Driven Development Ultimate
+# SDDU 使用指南
 
-SDDU 用七项职责帮助 Agent 从问题走到可核实的结果。软件开发、资料分析和日程规划可以共用这套方法。
+从你想解决的问题开始。告诉 Agent 想得到什么、可以使用哪些材料、哪些操作需要先停下来。它会根据任务选择处理方式，最后给出能核对的结果。
 
-## 一句话本质
+[开始使用](#开始使用) · [继续与纠错](#继续与纠错) · [核对交付](#核对交付) · [安装与升级](#安装与升级) · [常见问题](#常见问题) · [目录与配置](#目录与配置)
 
-> 先弄清这次要交付什么，再用能证明结果的实际观察判断是否完成。需要跟踪时沿用阶段档案，明确的小任务可以直接处理。
+## 开始使用
 
-## 能力形态：一个 `.sddu/` 本体 + 一个薄启动器
+在支持技能的工具中选择 `sddu`。以下用 `/sddu` 表示调用，实际入口可能是 `@sddu` 或技能菜单。也可以直接让 Agent 读取项目根目录的 `.sddu/SKILL.md`。
 
-对外只暴露一个 `sddu` skill（薄启动器，harness 可发现）；能力本体全部在 `.sddu/`——内核 + 11 个内部 skill 单元（正文承载各阶段指令）：
+### 一次性任务
 
-| 内部单元（`.sddu/skills/`） | 定位 |
-|---|---|
-| `sddu-discovery` | 阶段 1 问题挖掘 |
-| `sddu-spec` | 阶段 2 需求定义 |
-| `sddu-plan` | 阶段 3 技术设计（+ ADR） |
-| `sddu-tasks` | 阶段 4 任务排布 |
-| `sddu-build` | 阶段 5 实施构建 |
-| `sddu-review` | 阶段 6 产物审查 |
-| `sddu-validate` | 阶段 7 产物验证 |
-| `sddu-fast` | 快速模式，七步分行简写，不创建流程文档 |
-| `sddu-roadmap` | 版本规划（ROADMAP） |
-| `sddu-docs` | 项目全景文档 |
-| `sddu-config` | 配置调度（解析 / 引导 / 初始化） |
-
-## 如何安装
-
-**项目级**（把提示词发给你的 AI Agent）：
+直接给出材料和限制。
 
 ```text
-请为当前项目安装 SDDU 框架：
-1. 获取安装源：git clone https://github.com/THZSummer/sddu.git sddu-repo（弱网可用镜像前缀或本地已有副本，纯文件复制源无所谓）
-2. 复制能力本体：sddu-repo/sddu-project-template/.sddu → 项目根 .sddu/
-3. 复制薄启动器：sddu-repo/sddu-project-template/.agents/skills/sddu → 项目根 .agents/skills/sddu/
-4. 自检：两处 SKILL.md 均须存在，缺哪件补哪件（缺薄启动器时 @sddu 会静默找不到）
-5. 完成后确认，并说明 @sddu 触发方式与产物落点（.sddu-workspace/specs-tree-root/specs-tree-v0.01.0-<slug>/，v 前缀 + 次段两位零填充）
-6.（可选）一并复制钩子种子 .sddu-config/ 与产物骨架 .sddu-workspace/
+/sddu 本期成交 12 笔，独立访客 240 人。按成交笔数除以独立访客数核算，
+判断是否达到 8%，只在对话中回答。
 ```
 
-**宿主兼容**：`@sddu` 触发依赖宿主 harness 扫描 `.agents/skills/`（DSH / opencode 等均支持）；其他宿主直接让 AI 读项目根 `.sddu/SKILL.md`。**产物落点**：`<你的项目>/.sddu-workspace/specs-tree-root/specs-tree-v0.01.0-<slug>/`（`v` 前缀 + 次段两位零填充）。
+这里可以用 Fast。Agent 在一条回复里分七步简述行动和依据，核算出 5%，低于目标 3 个百分点。Fast 不创建流程文档，仍可按授权修改实际成果。
 
-🔧 无 Agent / 手动兜底的等价命令：
+### 持续跟踪的任务
 
-```bash
-git clone https://github.com/THZSummer/sddu.git sddu-repo
-cp -r sddu-repo/sddu-project-template/.sddu                <你的项目>/.sddu                # ① 能力本体
-mkdir -p <你的项目>/.agents/skills
-cp -r sddu-repo/sddu-project-template/.agents/skills/sddu  <你的项目>/.agents/skills/sddu  # ② 薄启动器
-test -f <你的项目>/.agents/skills/sddu/SKILL.md && test -f <你的项目>/.sddu/SKILL.md && echo OK   # 自检
-cp -r sddu-repo/sddu-project-template/.sddu-config         <你的项目>/.sddu-config         # ③ 钩子种子（可选）
-cp -r sddu-repo/sddu-project-template/.sddu-workspace      <你的项目>/.sddu-workspace      # ④ 产物种子（可选）
+说明要保留记录和当前允许做的事。
+
+```text
+/sddu 请用完整流程跟踪“降低页面等待时间”，保留各阶段记录。
+先只读检查请求日志和现有配置，给我定位依据，暂时不要改配置。
 ```
 
-**旧布局升级迁移**（v6.6 及以前安装过 SDDU 的项目）：
+完整流程会在项目根的 `.sddu-workspace/specs-tree-root/` 下为任务建立独立目录，例如 `specs-tree-v0.01.0-page-latency/`。需要指定阶段时，用 `<stage> <feature>`，例如 `spec v0.01.0-page-latency`。Agent 会先核对前置材料和当前状态。
 
-- 旧 `workspace/` 产物区 → `mv workspace .sddu-workspace`（内容原样保留，建议先备份）；
-- 旧平级 `sddu-*` skill 目录（v6.3~v6.5）→ 直接删除（可再生物），按上方命令重装本体 + 启动器；
-- v6.1/v6.2 旧 `.sddu/`（内含单文件 sddu.md）→ 备份后整目录删除再重装；`.sddu-config/modules/` 钩子手工并入 `.sddu-config/<单元名>/{before,after}.md`。
+## 继续与纠错
 
-**用户级（整组复制，跨项目复用）**：
-
-```bash
-cp -r <sddu 仓库>/sddu-project-template/.sddu ~/.sddu            # 本体
-mkdir -p ~/.agents/skills && cp -r <sddu 仓库>/sddu-project-template/.agents/skills/sddu ~/.agents/skills/  # 薄启动器
-```
-
-复制后无需改写任何路径：能力层内部只用相对引用，项目数据仍落各项目的项目根（缺失 = 缺省配置，需要时由 `skills/sddu-config/` 按需初始化）。
-
-## 安装后你获得什么（三层）
-
-- **能力层**：`.sddu/`（内核 + 11 内部单元，可重建，升级删建即恢复版本一致）+ `.agents/skills/sddu/` 薄启动器（harness 唯一可见入口）
-- **配置层**：`.sddu-config/sddu-<skill>/{before,after}.md`（你的钩子，安装 / 升级绝不触碰）
-- **产物层**：`.sddu-workspace/`（ROADMAP + specs-tree-root + docs-tree-root，绝不触碰）
-
-## 如何使用
-
-1. 让 Agent 触发 `@sddu`——薄启动器把执行引到 `.sddu/SKILL.md`（方法论内核），按其路由表调度内部单元；
-2. 用 `<stage> <feature>` 驱动阶段流转（如 `spec v6.03.0-skillize`），门禁校验前置产物与相邻性；
-3. 需要配置钩子时请求调度内部单元 `sddu-config`（`@sddu` 后说明配置意图即可）。
-
-## 7 阶段概览
-
-```
-问题挖掘 → 需求定义 → 技术设计 → 任务排布 → 实施构建 → 产物审查 → 产物验证
-discovery   spec        plan        tasks       build       review      validate
-```
-
-**什么时候可以简化？** 明确、局部、易恢复且能现场核验的小任务可以用 Fast。七步在同一条回复中逐行简写。已有跟踪的工作继续使用原档案。影响范围变大或关键证据冲突时，先补相关核对。详见[内核 §4](SKILL.md#4-路由表)。
-
-| 用户委托 | 足以判断本次结果的依据 |
+| 你想做什么 | 可以直接这样说 |
 |---|---|
-| 修复一处计算错误 | 运行相关测试，对照边界值和未受影响的行为 |
-| 核算一份报告 | 检查来源与分母，独立复算，核对最终报告 |
-| 给出改期建议 | 在现有安排中核对时长、冲突和必要的衔接时间 |
-| 把会议改到指定时段 | 先查授权和冲突，操作后读回新时段与其他安排 |
+| 接手已跟踪的工作 | 继续“降低页面等待时间”，先告诉我已验证什么、还缺什么。 |
+| 更正材料 | 本期独立访客更正为 300 人，成交仍为 12 笔。只重算受影响的结论。 |
+| 限定授权 | 只给改期建议，不改日历，也不通知参会人。 |
+| 核对完成情况 | 对照最初目标和最新实测，列出已达成、未达成和还无法确认的部分。 |
 
-## 新证据出现后如何继续
+前面的核算示例中，分母更正后比率从 5% 变成 4%，达标判断仍为「未达到 8%」。若已在完整流程中跟踪，Agent 会保留原判断和修订依据。Fast 只在当前会话说明变化。已结项任务的新情况另行跟踪。
 
-直接告诉 Agent 哪里变了，例如“分母已从 100 更正为 200，订单总额来源不变”。接手时先读 `state.md` 的当前摘要和待复核项，沿记录核对最新成果与依据。这个例子只需重算比率及受影响的结论，保留独立的订单总额。
+## 核对交付
 
-想知道能否交付，先看 `review-report.md` 是否仍适用于当前成果，再看 `validate-report.md` 中约定目标的实测结果。`review.md` 和 `validate.md` 只说明准备怎么检查。使用 Fast 时，直接在本次会话查看更正与 G7 复查结论，不创建流程文档。规则见[内核 §4–6](SKILL.md)。
+先看用户委托的是「核算指标」还是「提升指标」。前者只要核算准确、报告符合要求，即使指标未达标也可以交付。后者还需要同口径的基线和改善后的实际数据。
 
-## 核心术语（人话版）
+| 要核对的内容 | 完整流程中的依据 |
+|---|---|
+| 当前里程碑、下一步与待复核项 | `state.md` |
+| 原始问题、目标和不可破坏的限制 | `discovery.md`、`spec.md` |
+| 选了什么方案、如何安排和落实 | `plan.md`、`tasks.md`、`build.md` 和实际成果 |
+| 准备怎样检查 | `review.md` 和 `validate.md` 两份策略 |
+| 当前成果是否符合约定、有没有反例 | `review-report.md` 的逐项审查依据 |
+| 用户目标是否达成、有没有副作用 | `validate-report.md` 的实测结果 |
 
-- **Feature（特性）**：一个待开发的需求单元，对应一个 `.sddu-workspace/specs-tree-root/specs-tree-<version>-<slug>/` 目录。
-- **phase（阶段）**：特性已经达到的里程碑（8 个值，单向推进）。接手时还要看是否有未决项。
-- **status（状态）**：特性的流转标记（追踪中 / 已完成 / 搁置 / 终止 / 迁出，5 个值）。
-- **契约（contract）**：每个阶段产物的格式模板（skill 内 `contracts/`），告诉你「这个阶段该产出什么、长什么样」。
-- **能力层（capability）**：`.sddu/` 本体 + 薄启动器，框架自身，可删可重建、可整组复制。
-- **钩子（hook）**：`.sddu-config/sddu-<skill>/` 下的前置 / 后置扩展点（目录名与 `.sddu/skills/sddu-<skill>/` 内部单元一一对应，10 个带钩子单元对齐；sddu-config 纯解析无钩子），空文件即扩展点，填入内容即生效。
+计划完成后可以准备两份策略，各自执行前需要用户确认。判据不变时沿用已有确认。Fast 直接看回复最后的复查结果。关键结果无法观察时，Agent 应说明缺失的证据与恢复条件。
 
-> 更精确的定义以 `SKILL.md`（方法论内核）为准；本 README 是内核的通俗导读。
+## 安装与升级
 
-## 许可证
+项目级安装只需从同一个版本的 [SDDU 项目模板](https://github.com/THZSummer/sddu/tree/main/sddu-project-template) 复制两处目录。
 
-MIT，见同目录 `LICENSE`。
+| 从模板复制到项目根的同名位置 | 作用 |
+|---|---|
+| `.sddu/` | 方法论内核、内部单元和文档模板 |
+| `.agents/skills/sddu/` | 工具可发现的启动器，指向 `../../../.sddu/SKILL.md` |
+
+**安装和升级都保留** `.sddu-config/`、`.sddu-workspace/` 和其他技能。普通使用不需要预先复制配置、路线图或工作区种子。
+
+### 让 Agent 操作
+
+在目标项目中发送下列请求。升级时把第一行改为「请升级当前项目的 SDDU」。
+
+```text
+请首次安装 SDDU 到当前项目。
+从 https://github.com/THZSummer/sddu.git 获取新的项目外副本，使用 sddu-project-template/。
+只处理 .sddu/ 和 .agents/skills/sddu/ 两处。先检查当前布局与版本。
+首次安装发现任一目标存在时先停止。升级遇到定制、旧布局或缺件时暂停并报告差异。
+升级前将旧的两处目录一起备份到项目外，再用新版成对替换，避免嵌套复制。
+保留其他技能、.sddu-config/ 和 .sddu-workspace/。
+核对两处内容与安装源一致，沿启动器读取实际内核版本，报告路径和验证结果。
+```
+
+### 手动首次安装
+
+在**目标项目根目录**使用 Bash。以下假设项目旁边还没有 `sddu-source` 目录。已有可信仓库副本时跳过克隆，把下一段的 `src` 改为其中 `sddu-project-template` 的实际路径。
+
+```bash
+git clone https://github.com/THZSummer/sddu.git ../sddu-source
+```
+
+确认来源与版本后，整段执行。若任何目标已存在，命令会在复制前停止。
+
+```bash
+(
+  set -eu
+  src=../sddu-source/sddu-project-template
+  launcher=.agents/skills/sddu
+  for path in .sddu "$launcher"; do
+    test -f "$src/$path/SKILL.md" || { echo "安装源缺少 $path/SKILL.md" >&2; exit 1; }
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      echo "$path 已存在，请按升级说明处理" >&2
+      exit 1
+    fi
+  done
+  mkdir -p .agents/skills
+  cp -R "$src/.sddu" .sddu
+  cp -R "$src/$launcher" "$launcher"
+  diff -qr "$src/.sddu" .sddu
+  diff -qr "$src/$launcher" "$launcher"
+  cd "$launcher"
+  grep '^<!-- version: ' ../../../.sddu/SKILL.md
+)
+```
+
+两次目录比对都应无差异，最后一行显示启动器指向的内核版本。核对它与预期安装版本一致，再让 Agent 处理一条只读请求，确认技能在当前项目可用。
+
+### 手动升级已有项目
+
+1. 获取新的安装源，核对 `sddu-project-template/.sddu/SKILL.md` 的版本头。确认当前项目使用上表中的两处目录。发现旧布局、本地定制或符号链接时，先查清来源与保留方式。
+2. 在项目外建立独立备份目录。将原来的 `.sddu/` 和 `.agents/skills/sddu/` **按相对路径移到备份中**。只移动 `sddu` 这一项，保留其他技能。
+3. 两个目标位置都空出后，运行上方的复制与核验代码块，让 `src` 指向新版来源。核对版本和实际调用后再决定何时清理备份。
+4. 若升级失败，将本次装入的两处目录移开，按原路径成对恢复备份，再核对原版本。不要混用新旧文件。
+
+直接向已有目录运行 `cp -R` 可能生成 `.sddu/.sddu/` 和 `.agents/skills/sddu/sddu/`。这时顶层两个文件仍存在，但启动器可能继续读取旧版。
+
+<details>
+<summary>旧布局迁移与用户级复用</summary>
+
+- 旧项目若使用 `workspace/` 存放 SDDU 产物，先确认归属并备份，再迁移到 `.sddu-workspace/`。目标已有内容时逐项核对，保留两边的记录。
+- 若 `.agents/skills/` 中有旧版平级 `sddu-*` 单元，先辨认并备份这些单元，移出扫描目录，再安装统一入口。若旧 `.sddu/` 里是单文件 `sddu.md`，先检查其中的用户资料与定制。
+- 旧 `.sddu-config/modules/` 钩子按单元迁入 `.sddu-config/sddu-<单元名>/{before,after}.md`，已有文件手动合并。
+- 支持用户级技能的工具可将同一对目录装到 `~/.sddu/` 和 `~/.agents/skills/sddu/`。两者仍需保持相对位置，配置与产物继续使用各项目根目录。若同时存在项目级安装，先核对工具实际加载的入口。
+
+</details>
+
+## 常见问题
+
+| 现象 | 优先检查 |
+|---|---|
+| 工具找不到 SDDU | 检查是否能发现 `.agents/skills/sddu/SKILL.md`。也可让 Agent 直接读项目根的 `.sddu/SKILL.md`。 |
+| 升级后仍是旧版本 | 从实际加载的启动器目录解析 `../../../.sddu/SKILL.md`，检查版本头、嵌套副本和用户级安装。 |
+| 找不到阶段文档 | 先确认是否使用 Fast。完整流程的记录位于项目根的 `.sddu-workspace/specs-tree-root/`。 |
+| 首次立项提示路线图格式不匹配 | 先保留现有文件。若只是未初始化的种子，可让 Agent 按路线图模板初始化。已有历史时先核对迁移方案。 |
+
+## 目录与配置
+
+在完整流程中，`state.md` 的 `phase` 表示已达到的阶段，`status` 表示任务处于追踪、完成、搁置、终止或迁出状态。判断能否继续时，还要看当前摘要中的待复核项。具体规则见[内核状态模型](SKILL.md#2-两字段状态模型)。
+
+- [方法论内核](SKILL.md) 定义路由、阶段、纠错与交付条件。七个阶段依次为 `discovery → spec → plan → tasks → build → review → validate`。
+- [Fast](skills/sddu-fast/SKILL.md) 说明轻量处理、七步呈现和升级边界。
+- [配置](skills/sddu-config/SKILL.md) 管理项目级钩子与模板覆盖。缺少 `.sddu-config/` 时使用默认配置。需要定制时，例如在计划前补充项目约束，可使用 `.sddu-config/sddu-plan/before.md`。
+- [路线图](skills/sddu-roadmap/SKILL.md) 负责规划和登记。没有 `.sddu-workspace/ROADMAP.md` 时，仍可开展任务。
+- [项目文档](skills/sddu-docs/SKILL.md) 用于生成或更新项目全景文档。
+
+[MIT 许可证](LICENSE)
