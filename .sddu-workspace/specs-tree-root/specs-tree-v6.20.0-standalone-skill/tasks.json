@@ -1,0 +1,63 @@
+{
+  "feature": "v6.20.0-standalone-skill",
+  "featureId": "FR-PUBLISH-001",
+  "version": "v6.20.0",
+  "taskCount": 4,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 4,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "迁移技能目录与内核，保留契约、许可与内部文档",
+      "fr": [
+        "FR-001",
+        "FR-003"
+      ],
+      "dependencies": [],
+      "wave": 1,
+      "complexity": "M"
+    },
+    {
+      "id": "TASK-002",
+      "name": "为两个仓库维护工具设置内部标记",
+      "fr": [
+        "FR-002"
+      ],
+      "dependencies": [],
+      "wave": 1,
+      "complexity": "M"
+    },
+    {
+      "id": "TASK-003",
+      "name": "修订安装、旧版迁移、卸载与资源定位说明",
+      "fr": [
+        "FR-003"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "complexity": "M"
+    },
+    {
+      "id": "TASK-004",
+      "name": "同步自用与模板副本，核实旧文件去向",
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "complexity": "M"
+    }
+  ]
+}

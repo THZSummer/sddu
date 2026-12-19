@@ -1,4 +1,6 @@
 ---
+metadata:
+  internal: true
 name: dev-guide
 description: "当需要给 SDDU 插件自身（本仓库 opencode-sddu-plugin / sddu）加新功能、修缺陷，或改动 Agent prompt、Skill、模板、TypeScript 源码、安装/打包脚本并完成构建、验证、发布时加载。触发场景如：'给 SDDU 加个功能'、'修 SDDU 的 bug'、'改一下 sddu-fast 的 prompt'、'SDDU 发新版本'、'sddu 插件自己怎么开发/验证/发布'、'为什么我改了 .opencode 不生效'。产出一条以 SDDU 7 阶段 Agent 为主干的端到端流程（用 SDDU 开发 SDDU）。不用于用 SDDU 开发业务功能——那走 @sddu / @sddu-fast。"
 ---

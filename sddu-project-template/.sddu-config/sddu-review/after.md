@@ -3,4 +3,4 @@
 # 用法　在下方另起一行写自然语言规则，不加 # 前缀。
 # 示例　出具报告时必须说明已检查的影响范围。
 # 留空　空行和以 # 开头的行均不生效。
-# 参考　.sddu/skills/sddu-review/SKILL.md 和 .sddu/SKILL.md §9
+# 参考　从 sddu 技能目录读取 skills/sddu-review/guide.md 和 SKILL.md §9

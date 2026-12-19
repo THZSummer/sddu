@@ -3,4 +3,4 @@
 # 用法　在下方另起一行写自然语言规则，不加 # 前缀。
 # 示例　必须核对既有问题记录是否完整保留。
 # 留空　空行和以 # 开头的行均不生效。
-# 参考　.sddu/skills/sddu-roadmap/SKILL.md 和 .sddu/SKILL.md §9
+# 参考　从 sddu 技能目录读取 skills/sddu-roadmap/guide.md 和 SKILL.md §9

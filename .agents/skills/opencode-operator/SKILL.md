@@ -1,4 +1,6 @@
 ---
+metadata:
+  internal: true
 name: opencode-operator
 description: "当 LLM Agent 或用户需要程序化操作 opencode 时加载--包括非交互式任务执行（opencode run）、无头 HTTP 服务器（opencode serve）、ACP 协议通信、会话/Agent/Skill/Plugin/MCP 管理和 GitHub CI/CD 集成，以及查询/巡检当前运行中的 opencode serve 进程和会话。不负责 opencode 配置文件编辑（走 customize-opencode）。"
 ---

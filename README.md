@@ -1,9 +1,9 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.19.0-blue)](.sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-56-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.20.0-blue)](.agents/skills/sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-57-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
-[![License](https://img.shields.io/badge/license-MIT-green)](.sddu/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green)](.agents/skills/sddu/LICENSE)
 
 **SDDU 是一套让 AI Agent 解决问题并验证结果的七阶段方法。** 你说清想达成的目标和不能动的部分，Agent 查明情况、选择做法、动手处理，最后拿实际结果回答「问题解决了吗？」
 
@@ -39,7 +39,7 @@
 
 </details>
 
-本文用 `/sddu` 表示调用 SDDU。请按你的工具选择同名技能或使用 `@sddu`。没有快捷入口时，告诉 Agent「请先读取项目根目录的 `.sddu/SKILL.md`，再按其中的流程处理我的请求」。
+本文用 `/sddu` 表示调用 SDDU。请在目标项目根目录选择 `sddu` 技能。没有快捷入口时，让 Agent 直接读取安装目录中的 `SKILL.md`。
 
 ## 三个使用场景
 
@@ -140,42 +140,32 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 
 ## 安装与升级
 
-在目标项目中，把下面的提示词发给能读写本地文件的 Agent。**首次安装**和**已有项目升级**分开处理。
+**只安装一个 `sddu` 技能即可开始。** 如果使用技能管理器，选择本仓库的 `sddu`。手动安装时，将[模板里的 sddu 目录](sddu-project-template/.agents/skills/sddu/)完整复制到项目的 `.agents/skills/sddu/`。两种方式任选其一。已有安装请先看[升级与旧版迁移](.agents/skills/sddu/README.md#升级与旧版迁移)。
 
-### 首次安装
+### 让 Agent 首次安装
+
+在目标项目根目录发送这段话。
 
 ```text
 请在当前项目安装 SDDU。将 https://github.com/THZSummer/sddu.git 克隆到项目外的临时目录。
-只从 sddu-project-template/ 复制 .sddu/ 和 .agents/skills/sddu/ 到项目根下的同名位置。
-任一目标已存在时先停止，报告现有版本和路径。保留其他技能、.sddu-config/ 和 .sddu-workspace/。
-核对两处目录与来源一致，从启动器解析到项目根 .sddu/SKILL.md，读出版本并说明如何调用。
+检查目标位置、旧版 .sddu/ 和其他 SDDU 安装。发现已有安装或冲突时先停下，报告位置和版本。
+只将 sddu-project-template/.agents/skills/sddu/ 完整复制到当前项目的 .agents/skills/sddu/。
+保留其他技能、.sddu-config/ 和 .sddu-workspace/。逐文件核对来源与安装结果。
+从安装后的 SKILL.md 读出版本，沿路由表打开 Fast、Roadmap 和状态模板，告诉我如何调用。
 ```
 
-新项目也可以在安装后一次备好[配置](sddu-project-template/.sddu-config/)和[工作区](sddu-project-template/.sddu-workspace/)。需要时再发这句。
+装好后可直接试用[开头的校对任务](#一分钟体验)。Fast 不创建流程档案。完整流程首次立项时自动准备工作区。
 
-```text
-请从同一份 sddu-project-template/ 分别复制 .sddu-config/ 和 .sddu-workspace/ 到项目根。已存在的目录整项跳过，保留其中所有内容。
-```
+### 有项目规则或已有档案
 
-配置默认留空。Fast 和完整流程共享 [common](sddu-project-template/.sddu-config/common/) 的执行前约束和完成前检查，单元可补充专用规则。[配置示例](.sddu/README.md#试用项目钩子)可以验证规则是否生效。工作区已备好 `specs-tree-root/`、`docs-tree-root/` 和空的 `ROADMAP.md`。
-
-### 升级已有项目
-
-```text
-请升级当前项目的 SDDU。先读取 .sddu/SKILL.md 的版本，检查现有布局和本地定制。
-从 https://github.com/THZSummer/sddu.git 的 sddu-project-template/ 取得新版。
-遇到旧布局、缺件或本地定制时，暂停并说明差异。
-先在项目外备份 .sddu/ 和 .agents/skills/sddu/，再成对替换。
-不得嵌套复制，不动其他技能、.sddu-config/ 和 .sddu-workspace/。
-从启动器核对实际加载的内核版本，比较两处目录与来源，报告升级前后版本及备份位置。
-```
-
-安装只需复制[项目模板](sddu-project-template/)中的两处目录，无需编译。手动安装、旧布局迁移和恢复备份见[安装与升级指南](.sddu/README.md#安装与升级)。
+- **新项目**可选用模板中的[配置](sddu-project-template/.sddu-config/)和[工作区](sddu-project-template/.sddu-workspace/)，分别复制到项目根，已有目录整项跳过。两条流程共享 [common](sddu-project-template/.sddu-config/common/) 规则，见[配置示例](.agents/skills/sddu/README.md#试用项目钩子)。
+- **升级 v6.19.0** 时，先核对并备份原来的 `.sddu/` 和 `.agents/skills/sddu/`。旧版移出后只装新版技能。遇到定制、缺件或链接先核实再处理。管理器安装的副本交给原管理器处理。
+- **升级和卸载**都保留项目根下的 `.sddu-config/`、`.sddu-workspace/` 和其他技能。步骤及失败恢复见[安装与升级指南](.agents/skills/sddu/README.md#安装与升级)。
 
 ## 深入阅读
 
-- [使用指南](.sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
-- [方法论内核](.sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
+- [使用指南](.agents/skills/sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
+- [方法论内核](.agents/skills/sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
 - [版本路线图](.sddu-workspace/ROADMAP.md) 记录版本顺序、特性进度和开放问题。
 - [v6.19.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.19.0-seven-stages/validate-report.md) 对照 Fast 和完整流程的交付判断、纠错与接续。
 - [v6.10.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.10.0-roadmap-governance/validate-report.md) 记录 35 个开放问题的复核、提案归属与历史保全检查。
@@ -183,4 +173,4 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 - [v6.9.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.0-roadmap-entry/validate-report.md) 记录 Roadmap 注册、断点接续、版本排序和验证回填等 12 组本地场景。
 - [v6.8.0 验证汇总](.sddu-workspace/specs-tree-root/specs-tree-v6.08.0-workflow-depth/validate-report.md) 记录该版四项特性累计的 35 项审查和 40 组本地实测，以及首次未通过后的修订与复验。
 
-[MIT 许可证](.sddu/LICENSE)
+[MIT 许可证](.agents/skills/sddu/LICENSE)
