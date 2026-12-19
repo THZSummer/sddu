@@ -1,0 +1,81 @@
+{
+  "feature": "v6.09.0-roadmap-entry",
+  "featureId": "FR-ROADMAP-003",
+  "version": "v6.9.0",
+  "taskCount": 5,
+  "waveCount": 4,
+  "complexity": {
+    "S": 0,
+    "M": 5,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "内核调度与状态契约",
+      "complexity": "M",
+      "dependencies": [],
+      "wave": 1,
+      "fr": [
+        "FR-001",
+        "FR-003",
+        "FR-005"
+      ]
+    },
+    {
+      "id": "TASK-002",
+      "name": "Roadmap 注册、接续及异常恢复",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-004"
+      ]
+    },
+    {
+      "id": "TASK-003",
+      "name": "规划排序与回填",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-003",
+        "FR-005"
+      ]
+    },
+    {
+      "id": "TASK-004",
+      "name": "贯通其他单元与两个入口",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-002"
+      ],
+      "wave": 3,
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-006"
+      ]
+    },
+    {
+      "id": "TASK-005",
+      "name": "同步示例和安装副本",
+      "complexity": "M",
+      "dependencies": [
+        "TASK-003",
+        "TASK-004"
+      ],
+      "wave": 4,
+      "fr": [
+        "NFR-001",
+        "NFR-002"
+      ]
+    }
+  ]
+}

@@ -420,16 +420,16 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
 
 | 维度 | sddu-docs | sddu-roadmap |
 |------|-----------|--------------|
-| **核心职责** | 语义聚合 Feature 产物为项目全景 — 「系统**实际是什么**」 | 版本规划和 Feature 优先级 — 「系统**应该怎么走**」 |
+| **核心职责** | 语义聚合 Feature 产物为项目全景 — 「系统**实际是什么**」 | 完整流程的注册与接续、项目规划和交付汇总 |
 | **输入源** | `.sddu-workspace/specs-tree-root/` 下 Feature 的 `spec.md` / `plan.md` / `state.md` / ADR | `.sddu-workspace/specs-tree-root/` Feature 的 `state.md` / `spec.md` 摘要 + 用户新需求 |
-| **输出产物** | `.sddu-workspace/docs-tree-root/` 目录树（子系统→模块→对象逐级全景，含 `docs-overview.md` + 按需文档） | `.sddu-workspace/ROADMAP.md`（版本路线图 + Feature 优先级 + 时间表） |
-| **落盘路径** | `.sddu-workspace/docs-tree-root/{业务域}/` | `.sddu-workspace/ROADMAP.md` |
-| **触发方式** | **手动**: 加载 `sddu-docs` skill；**不参与**自动触发 | **手动**: 加载 `sddu-roadmap` skill（或内核路由 `roadmap`） |
-| **更新策略** | 统一增量模式（首次=全量，后续=仅变更 Feature 子树） | 手动全量重建 |
+| **输出产物** | `.sddu-workspace/docs-tree-root/` 目录树（子系统→模块→对象逐级全景，含 `docs-overview.md` + 按需文档） | 路线图与新特性的初始状态 |
+| **落盘路径** | `.sddu-workspace/docs-tree-root/{业务域}/` | `.sddu-workspace/ROADMAP.md`，注册时另建特性 `state.md` |
+| **触发方式** | **手动**: 加载 `sddu-docs` skill；**不参与**自动触发 | 完整流程第 0 阶段和交付后自动调用，也可独立规划 |
+| **更新策略** | 统一增量模式（首次=全量，后续=仅变更 Feature 子树） | 首次初始化，按差异登记与回填 |
 | **消费方** | 用户（项目入职/架构决策）、其他 skill（上下文参考） | 用户、sddu-spec skill（版本归属） |
 
 **互斥原则**：
-- 两者输出文件互斥：`docs-tree-root/` / `ROADMAP.md`
+- Docs 只写 `docs-tree-root/`，Roadmap 负责路线图和特性初始档案。
 - **不触碰声明**：sddu-docs 不读取/修改 ROADMAP.md；sddu-roadmap 不读取/修改 docs-tree-root/
 
 ## 9. 异常处理

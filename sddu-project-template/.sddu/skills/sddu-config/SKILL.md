@@ -50,7 +50,7 @@ description: "当用户要配置 SDDU（填写 / 理解 before-after 钩子、�
 
 - **设置钩子**时按需补建 `common/` 或目标单元的 `before.md` 和 `after.md`。沿用模板的注释格式，说明用途、时机、写法和留空语义。只配置模板时仅建所需路径。
 - **初始化工作区或首次立项**时补齐 `.sddu-workspace/specs-tree-root/` 和 `.sddu-workspace/docs-tree-root/`。前者存放 Feature，后者存放项目全景。模板中的 `.gitkeep` 只用于 Git 保留空目录。
-- **路线图可选。** 完整项目模板提供可登记的空表。缺少 `ROADMAP.md` 时，立项和回填不自动创建。用户要求规划时交由 `sddu-roadmap` 生成。
+- **路线图归 Roadmap 管理。** 完整流程第 0 阶段由 [Roadmap §5.0](../sddu-roadmap/SKILL.md#50-完整流程的注册接续与回填) 检查上下文，无图时创建最小路线图，已有合法空表则复用。配置解析不注册特性。
 - 只建缺失项，保留已有文件。遇到文件与目录同名冲突时报告路径。仅解析配置、查询状态、运行 Fast 都不初始化工作区。
 
 ## 7. 排查配置

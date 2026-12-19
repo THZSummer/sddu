@@ -4,9 +4,9 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 ---
 
 <!--
-  版本字段 = SDDU 唯一版本源。所有版本号以本文档头部为准。
+  此处是已安装 SDDU 的能力版本。项目的规划编号和路线图修订号各自独立。
 -->
-<!-- version: v6.8.0 -->
+<!-- version: v6.9.0 -->
 
 # SDDU — 方法论内核
 
@@ -49,7 +49,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 | 阶段 | phase | 产物 | 前置产物（目录约定直查） |
 |------|-------|------|--------------------------|
-| 0 立项 | registered | Feature 目录 + state.md + ROADMAP 登记行（存在 `.sddu-workspace/ROADMAP.md` 时；承载单元 = `skills/sddu-roadmap/` 登记端口，见其 §5.0） | — |
+| 0 Roadmap 注册或接续 | 新建为 registered，已有保留原阶段 | 核对项目上下文，建立或复用路线图和特性档案 | 进入完整流程的委托 |
 | 1 问题挖掘 | discovered | discovery.md | — |
 | 2 需求定义 | specified | spec.md | discovery.md |
 | 3 技术设计 | planned | plan.md + ADR-XXX（可多个） | spec.md |
@@ -60,7 +60,9 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 直接读取特性目录中的约定文件，不维护注册副本。文件存在只能证明有记录。判定是否完成须看当前有效的证据（§6），用户覆盖模板、缺列或预填的结论均不能替代证据。
 
-首次立项按 §9 检查公共约束，按 [配置 §6](skills/sddu-config/SKILL.md#6-按需初始化) 补齐工作区的两个根目录，在 `specs-tree-root/` 下建立 Feature。
+**第 0 阶段由 [Roadmap §5.0](skills/sddu-roadmap/SKILL.md#50-完整流程的注册接续与回填) 负责。** 完整流程首次进入或恢复时，内核先调度 Roadmap 核对项目上下文。新特性由 Roadmap 分配唯一编号并初始化档案，初值为 `phase=registered`、`status=tracked`，再从 Discovery 开始。已有工作按 §5 接续。同一次连续执行不逐阶段重复登记。注册只表示开始跟踪，不能代替需求确认、实施授权或实际验收。
+
+**规划顺序。** 路线图和 `state.md` 的 `version` 使用同一规划编号，按三段整数升序表达先后和相对优先级。同版内尊重依赖和事项优先级。本版承诺事项全部实施并验证通过，Roadmap 即标为「已发布」。线下发布由项目自行安排，SDDU 不增加发布阶段或审批。
 
 **Feature 目录命名**：`specs-tree-<version>-<slug>`（version 三段式、次段两位零填充保字典序；slug 为特性短名；字面示例：`specs-tree-v6.04.0-roadmap-register`、`specs-tree-v0.01.0-my-feature`——`v` 前缀必带，次段两位如 `04`/`01`）；state.md front-matter 的 `feature` = 去前缀的 `<version>-<slug>`。
 
@@ -68,7 +70,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 ## 4. 路由表
 
-收到 `<stage> <feature>` 时读取对应单元并核对前置。其余问题处理请求先看本次交付，分别判断**过程是否需要沉淀**、**是否影响项目特性**。
+只查状态、解释用法或做 Fast 任务时不触发第 0 阶段。独立规划按用户要求调用 Roadmap，不自动立项。收到 `<stage> <feature>` 时先经 §3 定位档案，再按 §5 核对前置。找不到指定的已有特性时先查明，不以新建代替恢复。其余问题处理请求先看本次交付，分别判断**过程是否需要沉淀**、**是否影响项目特性**。
 
 - **完整流程。** 继续已跟踪的工作，需要跨会话接手、保留正式决策或验收依据，或要新增、修改、移除项目特性时，选完整流程。特性影响包括改变用户可见行为、业务规则、接口约定或验收标准。新增一个很小的功能也适用。
 - **Fast。** 两项均不涉及时，按 [Fast §6](skills/sddu-fast/SKILL.md) 处理。可深入分析多份材料、比较已有功能或交付独立报告。仅引用特性、交付一份文件或涉及大量资料都不意味着要建流程档案。
@@ -94,7 +96,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 | sddu-review | 产物审查 | **策略**（review.md）plan 后即可；**报告**（review-report.md）build 后 |
 | sddu-validate | 产物验证 | **策略**（validate.md）plan 后即可；**报告**（validate-report.md）构建完成且当前审查通过后 |
 | sddu-fast | 快速模式 | 无需沉淀过程且不改变项目特性，可交付实际成果，不推进 phase |
-| sddu-roadmap | 版本规划与立项登记 | 登记（register 时点）/ 回填（validated 触发）/ 规划（独立随时） |
+| sddu-roadmap | 项目规划与注册 | 完整流程第 0 阶段注册或接续，validated 后回填，独立规划按需调用 |
 | sddu-docs | 项目全景 | 独立 |
 | sddu-config | 配置调度 | 独立（配置解析 / 引导 / 初始化） |
 
@@ -112,12 +114,12 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 ### 4.2 从 Fast 转入完整流程
 
 - **先确认意图。** 需要留档时说明原因和接续位置。用户明确要求立项、跟踪或实施特性变更，或明确同意升级建议时，在当前会话交回内核接续，无需重发命令。意图未明时不建档，不扩大操作范围。
-- **先查已有记录。** 匹配到进行中的特性就按 §5 恢复，先处理待复核项。搁置和终态仍遵守 §2，不因同意升级而重开。新任务只立项一次，按 §3 从 Discovery 开始。Fast 自身不写档案。重复收到同意时先查状态，不重复立项或执行已生效的操作。
+- **先查已有记录。** 交给 Roadmap 按 §3 查状态，匹配到进行中的特性按 §5 恢复。搁置和终态仍遵守 §2。Fast 自身不写档案，重复请求不重复立项或执行已生效的操作。
 - **复用有效工作。** 将目标、约束、授权边界、已做的动作、证据及未决项带入相应阶段。按 §9 核对目标单元的配置，只补缺口。已有事实无需重问，已完成动作先回读，不能把会话摘要当作阶段已通过。同意切换本身只授权跟踪，业务操作和策略确认仍按原约定执行。
 
 ## 5. 门禁协议
 
-先识别请求。Fast 仅在会话内按 §4.1 和 §6 的交付判据处理。阶段推进和修订限 `tracked` 的进行中特性，遵守 §2 的父子和终态约束。终态后的新情况另行跟踪，不改旧交付。
+先识别请求。新增特性按 §3 初始化，接续保持原阶段。第 0 阶段不执行相邻推进。Fast 仅在会话内按 §4.1 和 §6 的交付判据处理。阶段推进和修订限 `tracked` 的进行中特性，遵守 §2 的父子和终态约束。终态后的新情况另行跟踪，不改旧交付。
 
 - **普通推进**要求目标为相邻下一阶段（`+1`）。核实 §3 前置产物存在、非空且仍适用，按 §6 核对依赖。
 - **策略准备**只需已完成计划和有效的规格、计划。**纠错**仅限有反证、用户更正或具体待核实偏差的已有工作。由原职责单元修订，仍须满足对应输入、权限、依赖与执行前置。两者不申请阶段迁移，不允许借此提前执行未到的阶段。
@@ -154,7 +156,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 ```
 [SDDU-STATE-SYNC] {"feature":"<feature>","from":"<current>","to":"<target>","artifact":"<产物文件名>","phaseHistoryAdded":true,"ts":"<ISO8601>"}
 ```
-5. **回填触发**（仅目标 phase = `validated`）：完成上述同步后触发 roadmap 投影刷新——按 `skills/sddu-roadmap/SKILL.md` §5.0 回填端口执行（重投影特性清单 / 版本状态列，幂等）；`<项目根>/.sddu-workspace/ROADMAP.md` 不存在则跳过（软联动，不自动创建）。
+5. **回填触发。** 首次达到 `validated` 且已将 `status=completed` 和有效结论写入档案后，调用 Roadmap §5.0 刷新清单。回填失败时分别报告特性交付和待同步的原因，保留有效状态。下次进入或用户请求同步时只补差异，不重复推进或重做已通过的验证。
 
 **依赖校验。** 对 `dependencies` 中的每项，先确定当前动作或目标阶段需要对方交付什么。仅供参考或后续才用到的内容，不阻断当前独立工作。
 
@@ -203,7 +205,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 1. **唯一入口**：`.sddu/SKILL.md`（本 skill）是唯一入口与路由权威；内部 skill 单元（`skills/sddu-<stage>` / `skills/sddu-fast` / `skills/sddu-roadmap` / `skills/sddu-docs` / `skills/sddu-config`）由本 skill 路由或按需加载；宿主入口 = `.agents/skills/sddu/` 薄启动器（指针指向本文件）。
 2. **定位配置。** 读取 `skills/sddu-<单元>/SKILL.md`。项目根取当前工作目录。按 [配置 §3](skills/sddu-config/SKILL.md#3-执行时如何读取) 分别检查 `.sddu-config/common/` 和 `.sddu-config/sddu-<单元>/`。缺一处仍读另一处。
 3. **执行前。** 先读 `common/before.md`，再读当前单元的 `before.md`。适用的硬约束同时生效，单元规则不能放宽公共禁令。产物模板只在本单元的项目 `contracts/` 中逐个选用，缺省回退到内置模板。`state.md` 只用内核 `contracts/state.md`。
-4. **完成前。** 本轮有结果后核对单元 `after.md` 和 `common/after.md`，再按 §6 判定。缺少必需证据或未达硬约束时说明缺口，不宣称通过、不推进状态。偏好不阻断。Fast 在 G7 内完成核对。路线图登记或回填未通过时跳过该次写入，不阻断特性立项或完成。
+4. **完成前。** 本轮有结果后核对单元 `after.md` 和 `common/after.md`，再按 §6 判定。缺少必需证据或未达硬约束时说明缺口，不宣称通过、不推进状态。偏好不阻断。Fast 在 G7 内完成核对。第 0 阶段必须核对身份和写入条件。仅路线图同步受阻时按 Roadmap §5.0 隔离影响，不能跳过身份、授权或硬约束检查。
 5. **作用域。** 七阶段、Fast、Roadmap 和 Docs 共享 `common/`，各自只补充本单元规则。Fast 不调用七阶段钩子。策略准备、报告执行、修订和重试只核对本轮适用条件，复用仍有效的依据。`sddu-config` 不触发钩子。缺失、空白或仅注释的钩子静默跳过。项目配置不得扩大授权、改变阶段职责或降低门禁。若项目规则实质改变已确认的策略，按 §4 处理变化部分。
 6. **状态读取。** 逐 Feature 读取 `.sddu-workspace/specs-tree-root/**/state.md`。只计 Feature 目录，忽略 `.gitkeep`。
 7. **复制与初始化。** 能力层内部只用相对引用，项目数据只用项目根相对路径。按 [配置 §6](skills/sddu-config/SKILL.md#6-按需初始化) 初始化缺失项。模板中的 10 个单元钩子目录与对应单元同名，改名须双侧同步。`common/` 仅存放公共钩子。
@@ -215,7 +217,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 feature: <version>-<slug>          # 与目录名 specs-tree-<version>-<slug> 对应
 featureId: <FR-xxx>                # 立项编号
 name: <人类可读名>
-version: <vX.Y.Z>                  # 目标发布版本
+version: <vX.Y.Z>                  # 规划版本，按三段整数表达先后
 phase: <registered|discovered|specified|planned|tasked|builded|reviewed|validated>
 status: <tracked|completed|suspended|terminated|merged>
 depth: <int>                       # 嵌套深度（specs-tree- 出现次数 - 1）
@@ -228,7 +230,7 @@ description: <一句话摘要>
 ---
 ```
 
-- 正文承载人类可读摘要（当前阶段 / 下一步 / 负责人 / 更新时间 / 定稿标记）——**面向人类阅读，由执行 Agent 按完成协议第 3 步与标记命令同步，用户零人工更新**；立项时由内核初始化正文骨架。
+- 正文承载人类可读摘要（当前阶段 / 下一步 / 负责人 / 更新时间 / 定稿标记）——**面向人类阅读，由执行 Agent 按完成协议第 3 步与标记命令同步，用户零人工更新**；立项时由 Roadmap 按本契约初始化一次。此后阶段与状态只按内核协议更新，不能用路线图反写状态。
 - **格式唯一权威** = 本 skill 目录内 `contracts/state.md`（front-matter 13 字段 + 正文骨架）；**协议状态文件不开放用户覆盖**——对「通用模板化判定标准」的显式例外（门禁相邻性判定与 roadmap 投影解析均依赖本格式，开放覆盖即重新引入格式漂移）。
 - 挂起原因（--note）进正文，不进 front-matter。
 - **不维护**：产物注册字段（files）、文件反推 phase、隐式状态修复——均非状态本质，由「目录即真相」与「完成协议」取代。

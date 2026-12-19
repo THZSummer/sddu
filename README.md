@@ -1,7 +1,7 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.8.0-blue)](.sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-44-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.9.0-blue)](.sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-45-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](.sddu/LICENSE)
 
@@ -123,6 +123,19 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 
 例如访客人数更正后，只需重算比率和达标结论。已经核实的成交金额可以保留。两种流程都遵守原授权，关键结果缺少证据时都不能宣称完成。
 
+### 完整流程从 Roadmap 开始
+
+第 0 阶段先查项目里有没有这件事。已有特性从原进度接着做。新特性由 Roadmap 建档，第一次使用会自动准备最小路线图，再进入七阶段。验证通过后，Agent 将交付结果汇总到路线图。
+
+| 你说的话 | Agent 会做什么 |
+|---|---|
+| 比较几种导出格式 | Fast 给出对比，不建档 |
+| 把 CSV 导出放进后续计划 | 只记录提案，暂不实施 |
+| 在 v6.9.0 增加 CSV 导出 | 查找并转化已有提案，或直接注册新特性 |
+| 继续做 CSV 导出 | 复用原档案和有效证据，不重复注册 |
+
+**版本号表达规划先后和相对优先级。** 例如 `v6.9.0` 先于 `v6.10.0`。同一版本可以包含多项工作，执行时先核对依赖。本版承诺事项全部实施并验证通过，路线图即标为「已发布」。线下发布由项目自行安排。
+
 ## 安装与升级
 
 在目标项目中，把下面的提示词发给能读写本地文件的 Agent。**首次安装**和**已有项目升级**分开处理。
@@ -162,6 +175,7 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 - [使用指南](.sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
 - [方法论内核](.sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
 - [版本路线图](.sddu-workspace/ROADMAP.md) 记录已交付特性、待解决的问题及后续计划。
-- [v6.8.0 验证汇总](.sddu-workspace/specs-tree-root/specs-tree-v6.08.0-workflow-depth/validate-report.md) 记录本版四项特性累计的 35 项审查和 40 组本地实测，以及首次未通过后的修订与复验。
+- [v6.9.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.0-roadmap-entry/validate-report.md) 记录 Roadmap 注册、断点接续、版本排序和验证回填等 12 组本地场景。
+- [v6.8.0 验证汇总](.sddu-workspace/specs-tree-root/specs-tree-v6.08.0-workflow-depth/validate-report.md) 记录该版四项特性累计的 35 项审查和 40 组本地实测，以及首次未通过后的修订与复验。
 
 [MIT 许可证](.sddu/LICENSE)

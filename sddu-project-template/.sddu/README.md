@@ -32,7 +32,15 @@
 先只读检查请求日志和现有配置，给我定位依据，暂时不要改配置。
 ```
 
+**第 0 阶段由 Roadmap 负责。** 先核对已有提案和特性。已有档案从当前阶段继续，已有提案转成特性后保留原提案的去向。无来源时直接注册，不要求先单独运行规划命令。只想收集想法时可要求「先放入路线图，不要实施」。
+
 完整流程会在项目根的 `.sddu-workspace/specs-tree-root/` 下为任务建立独立目录，例如 `specs-tree-v0.01.0-page-latency/`。需要指定阶段时，用 `<stage> <feature>`，例如 `spec v0.01.0-page-latency`。Agent 会先核对前置材料和当前状态。
+
+### 规划版本怎么读
+
+路线图中的版本号与特性档案的 `version` 表示同一规划归属。按三段整数比较，`v6.9.0` 优先于 `v6.10.0`，目录前缀分别为 `specs-tree-v6.09.0-` 和 `specs-tree-v6.10.0-`。同一版本里先满足依赖，再看事项优先级。新项目没有既定编号时从 `v0.1.0` 起步。
+
+验证通过后，Agent 更新该特性的状态，再回填路线图。例如，同版两个特性只完成一个，版本仍为「进行中」。两个特性都实施并验证通过，版本即为「已发布」。线下发布由项目自行安排，SDDU 无需等待发布凭证。规划编号、已安装 SDDU 的版本、文档修订号各有用途。
 
 ## 继续与纠错
 
@@ -85,7 +93,7 @@
 | `.sddu-config/` | 一对公共钩子，七个阶段、Fast、Roadmap、Docs 各有一对专用钩子，默认仅含注释 |
 | `.sddu-workspace/` | `specs-tree-root/` 存放特性，`docs-tree-root/` 存放全景文档，`ROADMAP.md` 提供空表 |
 
-只安装能力层也能用。首次立项会补齐两个工作区目录，路线图按需生成。空目录中的 `.gitkeep` 只让 Git 保留目录，不计入特性或历史文档。
+只安装能力层也能用。完整流程第 0 阶段会补齐两个工作区目录，缺少路线图时自动建立最小骨架。Fast 和只读查询不创建这些文件。空目录中的 `.gitkeep` 只让 Git 保留目录，不计入特性或历史文档。
 
 ### 让 Agent 操作
 
@@ -170,7 +178,7 @@ git clone https://github.com/THZSummer/sddu.git ../sddu-source
 - [方法论内核](SKILL.md) 定义路由、阶段、纠错与交付条件。七个阶段依次为 `discovery → spec → plan → tasks → build → review → validate`。
 - [Fast](skills/sddu-fast/SKILL.md) 说明轻量处理、七步呈现和升级边界。
 - [配置](skills/sddu-config/SKILL.md) 管理项目级钩子与模板覆盖。缺少 `.sddu-config/` 时使用默认配置。需要定制时，例如在计划前补充项目约束，可使用 `.sddu-config/sddu-plan/before.md`。
-- [路线图](skills/sddu-roadmap/SKILL.md) 负责规划和登记。没有 `.sddu-workspace/ROADMAP.md` 时，仍可开展任务。
+- [路线图](skills/sddu-roadmap/SKILL.md) 负责第 0 阶段、独立规划和交付回填。路线图写入失败时，已验证的结果保留。修复后只补同步，不重复建档。
 - [项目文档](skills/sddu-docs/SKILL.md) 用于生成或更新项目全景文档。
 
 ### 试用项目钩子
