@@ -1,20 +1,28 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.20.0-blue)](.agents/skills/sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-57-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.20.1-blue)](.agents/skills/sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-58-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](.agents/skills/sddu/LICENSE)
 
-**SDDU 是一套让 AI Agent 解决问题并验证结果的七阶段方法。** 你说清想达成的目标和不能动的部分，Agent 查明情况、选择做法、动手处理，最后拿实际结果回答「问题解决了吗？」
+**SDDU 是一套让 AI Agent 解决问题并验证结果的七阶段方法。** 你说清目标和限制，Agent 先确定怎样才算解决，再制定方案、执行并核对实际结果。
+
+例如，给三个人发通知，系统显示三次发送成功。三条送达回执却分别来自甲、乙、乙。SDDU 会按收件人核对，告诉你**甲和乙已收到，丙是否收到还无法确认**。只要求核对时，Agent 不会擅自重发。
 
 [一分钟体验](#一分钟体验) · [三个使用场景](#三个使用场景) · [七阶段方法](#七阶段方法) · [如何保持轻量](#如何保持轻量) · [安装与升级](#安装与升级) · [深入阅读](#深入阅读)
 
 ## 一分钟体验
 
-[安装 SDDU](#安装与升级) 后，把下面这段话发给 Agent。无需准备文件。
+首次使用可在项目根目录通过 [skills.sh](https://www.skills.sh/thzsummer/sddu/sddu) 安装，选择当前项目和你使用的 Agent。已有安装请先看[升级指南](.agents/skills/sddu/README.md#升级与旧版迁移)。
+
+```sh
+npx skills add THZSummer/sddu --skill sddu
+```
+
+也可[手动安装](#安装与升级)。安装后，选择 `sddu` 技能，把下面的请求发给 Agent。无需准备文件。
 
 ```text
-/sddu 帮我校对这条通知。开始时间和时长已确认，只改结束时间，直接在对话里给我修订稿。
+用 SDDU 帮我校对这条通知。开始时间和时长已确认，只改结束时间，直接在对话里给我修订稿。
 “分享会 14:00 开始，持续 90 分钟，15:00 结束。”
 ```
 
@@ -39,7 +47,7 @@
 
 </details>
 
-本文用 `/sddu` 表示调用 SDDU。请在目标项目根目录选择 `sddu` 技能。没有快捷入口时，让 Agent 直接读取安装目录中的 `SKILL.md`。
+后文用 `/sddu` 表示调用 SDDU。没有快捷入口时，可以让 Agent 直接读取安装目录中的 `SKILL.md`。
 
 ## 三个使用场景
 
@@ -167,6 +175,7 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 - [使用指南](.agents/skills/sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
 - [方法论内核](.agents/skills/sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
 - [版本路线图](.sddu-workspace/ROADMAP.md) 记录版本顺序、特性进度和开放问题。
+- [v6.20.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.20.0-standalone-skill/validate-report.md) 记录单目录技能的安装、项目数据隔离、旧版升级和回退实测。
 - [v6.19.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.19.0-seven-stages/validate-report.md) 对照 Fast 和完整流程的交付判断、纠错与接续。
 - [v6.10.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.10.0-roadmap-governance/validate-report.md) 记录 35 个开放问题的复核、提案归属与历史保全检查。
 - [v6.9.1 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.1-roadmap-consistency/validate-report.md) 覆盖异常判定、调版恢复、旧档兼容和首次登记。

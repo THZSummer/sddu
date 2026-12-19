@@ -1,0 +1,54 @@
+{
+  "feature": "v6.20.1-skill-introduction",
+  "featureId": "FR-PUBLISH-002",
+  "version": "v6.20.1",
+  "taskCount": 3,
+  "waveCount": 3,
+  "complexity": {
+    "S": 2,
+    "M": 1,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "改写入口标题、描述和第一段使用示例",
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003"
+      ],
+      "dependencies": [],
+      "wave": 1,
+      "complexity": "M"
+    },
+    {
+      "id": "TASK-002",
+      "name": "同步仓库首页和随包使用指南",
+      "fr": [
+        "FR-002",
+        "FR-003"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "complexity": "S"
+    },
+    {
+      "id": "TASK-003",
+      "name": "同步分发模板，复核包内容与版本",
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002"
+      ],
+      "wave": 3,
+      "complexity": "S"
+    }
+  ]
+}

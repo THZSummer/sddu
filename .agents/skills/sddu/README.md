@@ -2,7 +2,7 @@
 
 # SDDU 使用指南
 
-从你想解决的问题开始。告诉 Agent 想得到什么、可以使用哪些材料、哪些操作需要先停下来。它会根据任务选择处理方式，最后给出能核对的结果。
+SDDU 让 AI Agent 用七个阶段解决问题并验证结果。告诉 Agent 你想达成什么、能用哪些材料、哪些地方不能动。验收时，对照最初的目标，看看实际结果能证明什么，还有什么无法确认。
 
 [开始使用](#开始使用) · [继续与纠错](#继续与纠错) · [核对交付](#核对交付) · [安装与升级](#安装与升级) · [常见问题](#常见问题) · [目录与配置](#目录与配置)
 
@@ -10,7 +10,9 @@
 
 在支持技能的工具中选择 `sddu`。以下用 `/sddu` 表示调用，实际入口可能是 `@sddu` 或技能菜单。也可以让 Agent 读取本指南同目录的 [SKILL.md](SKILL.md)。在目标项目根目录开始会话。
 
-先看过程是否需要沉淀，以及交付是否会改变项目特性。只比较几种导出方案可以用 Fast。为产品新增一种导出格式，或把结论写成正式决策并持续跟踪，就用完整流程。分析材料的数量不决定路径。
+例如，发给 Agent「用 SDDU 比较 CSV 和 Excel 两种回执导出方案，只给建议」。只需本次结果、无需留档且不改变项目特性，用 **Fast** 就能深入比较。
+
+如果接着说「给系统新增 CSV 导出功能，保留每条原始回执」，就转入**完整流程**。Agent 沿用有效分析，查找或建立档案。若原始回执分别是甲、乙、乙，验收时要从用户入口导出并逐条核对。即使乙出现两次，也要保留两条记录。需要保留正式决策或继续已有任务时也走完整流程。
 
 ### 一次性任务
 
@@ -85,7 +87,9 @@
 
 ### 首次安装
 
-1. 从可信版本的 [SDDU 项目模板](https://github.com/THZSummer/sddu/tree/main/sddu-project-template) 取得 `.agents/skills/sddu/`。使用技能管理器时只选择 `sddu`。手动安装时将这个目录完整复制到目标项目的 `.agents/skills/sddu/`。操作前若目标、旧版 `.sddu/` 或其他 SDDU 安装已存在，先按下节辨认。
+先检查项目和用户目录中是否已安装 SDDU，包括旧版 `.sddu/`。如有，先看[升级与旧版迁移](#升级与旧版迁移)。
+
+1. 使用 [skills.sh](https://www.skills.sh/thzsummer/sddu/sddu) 时，可在项目根目录运行 `npx skills add THZSummer/sddu --skill sddu`，选择当前项目和所用 Agent。也可以从可信版本的 [SDDU 项目模板](https://github.com/THZSummer/sddu/tree/main/sddu-project-template) 取得 `.agents/skills/sddu/`，手动将这个目录完整复制到目标项目的 `.agents/skills/sddu/`。
 2. 核对实际加载的 `SKILL.md` 中的 `version` 注释与所选版本一致。沿路由表打开 [Fast](skills/sddu-fast/guide.md)、[Roadmap](skills/sddu-roadmap/guide.md) 和[状态模板](contracts/state.md)。复制安装可逐文件与来源比对。使用链接安装时要保留管理器维护的目标目录。
 3. 从项目根调用 `sddu`，试算上面的 12 ÷ 240。应得到 5%，没有新建流程档案。使用用户级安装时，各项目仍从各自当前工作目录读取配置、保存档案。
 
