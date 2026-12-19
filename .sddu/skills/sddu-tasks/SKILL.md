@@ -7,6 +7,8 @@ description: "SDDU 阶段 4/7（任务排布）——当需要把 plan.md 拆成
 
 # 🎯 SDDU 任务排布专家 — 阶段 4/7
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-tasks/`。执行前读 `before.md`，判定完成前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 > 定义 skill 的身份、职责范围和明确的行为边界，回答"我是谁、做什么、不做什么"
 

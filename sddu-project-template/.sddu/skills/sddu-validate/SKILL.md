@@ -7,6 +7,8 @@ description: "SDDU 阶段 7/7（产物验证）——当需要设计 validate.md
 
 # 🎯 SDDU 产物验证专家 — 阶段 7/7
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-validate/`。准备策略或执行验证前读 `before.md`，确认本轮结果前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 
 对照用户约定的结果和约束，亲自核验当前成果在实际使用中的表现。先设计 `validate.md`，执行时写 `validate-report.md`。已有审查或自测可帮助选择检查点，不能替代最终实测。旧 plan 中的验证章节不能替代当前策略。

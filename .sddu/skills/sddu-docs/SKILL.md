@@ -7,6 +7,8 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 
 # 🎯 SDDU 项目全景专家 — 触发
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-docs/`。两种扫描模式都在启动前读 `before.md`，报告生成结果前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 > 定义 skill 的身份、职责范围和明确的行为边界
 
@@ -31,8 +33,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 ## 3. 依赖关系
 > 声明本 Agent 的前置条件和下游消费方
 
-- **前置条件**: 
-  - ✅ `.sddu-workspace/specs-tree-root/` 存在且至少含 1 个 Feature 目录（含 spec.md 或 plan.md）
+- **默认模式**要求 `.sddu-workspace/specs-tree-root/` 下至少有一个 Feature 含 `spec.md` 或 `plan.md`。明确要求扫描代码时无需预先生成这些文档。
 - **下游**: 开发者（项目入职/架构决策）、其他 Agent 可参考全景输出了解系统全貌
 
 ---
@@ -50,10 +51,8 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 2. **specs-tree-root 存在性检查**（仅在 SCAN_MODE=SPECS 时执行）:
    1. 检查 `.sddu-workspace/specs-tree-root/` 目录是否存在
    2. 如不存在，**终止执行**并提示：「❌ 未找到 `.sddu-workspace/specs-tree-root/` 目录。sddu-docs 需要 SDDU 工作流产物（spec.md / plan.md / state.md / ADR）。💡 如果你的项目未使用 SDDU 工作流，可输入"扫描代码"触发代码扫描模式，基于项目实际代码生成全景。」（EC-001）
-   3. 使用 `ls .sddu-workspace/specs-tree-root/` 检查是否有 `specs-tree-*/` 子目录。如无 Feature 目录，同样终止并提示 EC-001
-   4. 检查 `.sddu-workspace/docs-tree-root/` 目录状态：
-      - 已存在 → 进入**增量模式**：对比各 Feature 产物的 mtime 与上次记录，仅处理变更 Feature 所在域（EC-002, FR-009）
-      - 不存在 → 进入**全量模式**：首次生成完整目录树
+   3. 在 `specs-tree-*/` 子目录中查找 `spec.md` 或 `plan.md`，忽略 `.gitkeep`。全部缺失时按 EC-001 提示并停止，不自行切换到代码扫描。
+   4. 按 §5.1 步骤 1 核对根级 Feature 索引，决定全量或增量。
 
 ## 5. 工作流程
 > specs-tree 主模式（§5.1）和代码扫描辅助模式（§5.2），由 §4 触发短语检测路由决定执行哪个分支
@@ -69,11 +68,11 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 **目标**: 确认输入有效、输出就绪，决定全量/增量路径。
 
 1. 确认 `.sddu-workspace/specs-tree-root/` 存在且含至少一个 `specs-tree-*/` 子目录
-2. 确认 `.sddu-workspace/docs-tree-root/` 状态：
-   - **不存在** → 标记 `BUILD_MODE=FULL`，创建目录 `mkdir -p .sddu-workspace/docs-tree-root/`
-   - **已存在** → 标记 `BUILD_MODE=INCREMENTAL`，读取根级 `docs-overview.md` 中记录的 Feature mtime 列表作为对比基线
-3. 确认写入权限（`test -w .sddu-workspace/`），于权限不足时终止并提示（EC-007）
-4. 向用户输出模式判定结果：「检测到 X 个 Feature 目录，docs-tree-root/ [不存在 | 已存在]，采用 [全量构建 | 增量更新] 模式」
+2. 检查 `.sddu-workspace/docs-tree-root/docs-overview.md` 中上次成功生成的 Feature 索引。
+   - **有可用基线**（能按 Feature 识别所属域和产物 mtime）才用 `BUILD_MODE=INCREMENTAL`。
+   - **无可用基线**时用 `BUILD_MODE=FULL`。目录缺失、为空或仅含 `.gitkeep` 均属首次构建。若已有其他内容，先核对来源，保留用户资料，不能直接覆盖未知文件。
+3. 确认写入权限，缺少输出目录时创建。无权限时按 EC-007 处理。
+4. 向用户说明 Feature 数量、基线是否可用及所选构建模式。
 
 → 进入步骤 2
 
@@ -89,7 +88,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
    - **版本**: 读取 `state.md` front-matter 的 `version` 字段；若 Feature 目录下存在 `v1/`、`v2/` 等多版本子目录，执行版本感知取最新 — 列出所有 `vN/` 子目录，按自然排序（比较数字部分）取最大版本号目录（EC-011）
    - **产物 mtime**: 对每个 Feature 执行 `stat -c %Y .sddu-workspace/specs-tree-root/specs-tree-*/spec.md` 和 `stat -c %Y .sddu-workspace/specs-tree-root/specs-tree-*/plan.md`，记录最新修改时间
    - **产物完整性**: 检查 spec.md 和 plan.md 是否存在；缺失则标记（EC-003），不阻塞执行
-4. 若 `BUILD_MODE=INCREMENTAL`，与基线对比 mtime：仅将 mtime 发生变化的 Feature 列入「变更集合」。**变更 Feature 所在域需整体重写，其余域跳过**
+4. 增量时对照索引检查新增、版本、阶段及产物 mtime 变化。只重建变更 Feature 所在域，其余域跳过。
 5. 统计 Feature 总数、增量变更数，输出扫描概要
 
 → 进入步骤 3
@@ -106,7 +105,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
      N2 禁止泄漏 Feature 名: 目录名不得包含 specs-tree- 前缀或 Feature 目录名（如 feature-api → ❌，API 网关域 → ✅）
      N3 层级自相似: 子系统、模块、对象的目录命名遵循同一套规则，仅粒度不同
      N4 版本号不参与: 版本号（v1/v2）降级为元数据，不作为目录名
-      N5 首次持久化: 首次聚类结果写入根级 docs-overview.md 的 Feature 索引表（含「所属域」列），增量运行时仅调整变更 Feature 的归属
+      N5 将聚类结果用于根级 `docs-overview.md` 的 Feature 索引表。增量时仅调整变更 Feature 的归属，待步骤 6 核验后再更新基线
 
       **聚类粒度示例** — 「域」不是唯一层级，根据 Feature 数量和关联度选择合适的组织方式：
 
@@ -132,8 +131,8 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
           - Feature < 5 或互相独立 → 直接作为一级子目录，用具体业务名词，不加「域」后缀
           - 单个 Feature → 作为业务对象目录，名称取自 spec.md 核心主题
 
-  3. **首次持久化**: 业务域分组结果写入根级 `docs-overview.md` 的 Feature 索引表（Markdown 表格，含「Feature 名称」「所属域」「阶段」「版本」「最后修改时间」列）
-4. **增量场景**: 若为增量更新，仅重新评估「变更集合」中 Feature 的域归属。域归属未变 → 保留；域归属变化 → 从旧域删除 → 在新域重建 → 更新索引表
+  3. **准备索引**　按「Feature 名称」「所属域」「阶段」「版本」「最后修改时间」整理业务域分组结果，最后修改时间取步骤 2 的产物 mtime。步骤 6 核验后写入根级索引。
+4. **增量场景**: 若为增量更新，仅重新评估「变更集合」中 Feature 的域归属。域归属未变 → 保留；域归属变化 → 从旧域删除 → 在新域重建 → 步骤 6 核验后更新索引表
 5. 向用户输出业务域分组结果：「识别出 N 个业务域：[域1] (含 X 个 Feature), [域2] (含 Y 个 Feature)...」，供用户确认。用户可手动调整域归属
 
 → 进入步骤 4
@@ -176,13 +175,13 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
    - **技术栈概览**: 跨域使用的共性技术与各域特有技术
    - **部署拓扑**: 跨域部署关系（容器编排、服务发现、网络边界）
    - **跨域数据流**: 域间数据依赖方向（参考步骤 3 的业务域关系图）
-3. 写入根级 `.sddu-workspace/docs-tree-root/docs-overview.md` 的技术全景章节（追加模式——步骤 3 已创建的 Feature 索引表和其他章节不得覆盖，仅更新技术全景部分）
+3. 写入根级 `.sddu-workspace/docs-tree-root/docs-overview.md` 的技术全景章节（追加模式——保留原有 Feature 索引和其他章节，仅更新技术全景部分）
 
 → 进入步骤 6
 
 ### 步骤 6: 完成摘要
 
-**目标**: 向用户输出聚合结果摘要，提示下一步。
+**目标**　核对实际生成结果与 `after.md` 中的适用要求。通过后将步骤 3 的索引表写入根级 `docs-overview.md`，保留未变更项。未通过时保留原基线，说明缺口，跳过成功提示。
 
 1. 统计摘要：
    - Feature 总数、处理域数、生成文档数
@@ -202,15 +201,16 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 
 **目标**: 扫描项目根目录结构，识别项目类型和模块划分。
 
-**代码扫描排除规则** — 以下目录/文件属于 SDDU 工具链，非项目自身源码，所有步骤（8/9/10）均排除：
+**代码扫描排除规则**　步骤 8 至 10 扫描源码时排除下列目录。仍按内核 §9 读取 Docs 自身的钩子和模板。
 
 | 排除项 | 说明 |
 |--------|------|
-| `.agents/` | SDDU 能力层（skills 组） |
+| `.agents/` | 宿主技能与启动器 |
+| `.sddu/` | SDDU 内核、内部单元与模板 |
 | `.sddu-config/` | SDDU 用户配置（钩子 / 契约覆盖） |
 | `.sddu-workspace/` | SDDU 产物层（specs-tree-root、docs-tree-root 等） |
 
-1. 使用 `ls` 列出项目根目录一级文件/目录（**排除以上三项后**），通过 `package.json` / `pom.xml` / `go.mod` / `requirements.txt` / `Cargo.toml` 等依赖声明文件识别项目类型（Node.js / Java / Python / Go / Rust 等）
+1. 使用 `ls` 列出项目根目录一级文件/目录（**排除上表目录后**），通过 `package.json` / `pom.xml` / `go.mod` / `requirements.txt` / `Cargo.toml` 等依赖声明文件识别项目类型（Node.js / Java / Python / Go / Rust 等）
 2. 使用 `ls [src/ | lib/ | app/ | 项目主源码目录]` 识别模块划分（按子目录结构）
 3. 统计一级模块数量、源码文件数量
 
@@ -220,7 +220,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 
 **目标**: 从包管理文件和配置文件中提取技术栈信息。
 
-1. 使用 `read` 读取项目根目录下的包管理文件（`package.json` / `pom.xml` / `go.mod` / `requirements.txt` / `Cargo.toml`）——注意读取项目根目录的文件，非 `.agents/`、`.sddu-config/` 或 `.sddu-workspace/` 下的
+1. 使用 `read` 读取项目根目录下的包管理文件（`package.json` / `pom.xml` / `go.mod` / `requirements.txt` / `Cargo.toml`）——注意读取项目根目录的文件，排除步骤 8 表中的所有目录
 2. 使用 `read` 读取配置文件（`tsconfig.json` / `.env.example` / `application.yml` / `Dockerfile` / `docker-compose.yml`），提取运行时配置、服务端口、环境变量
 3. 汇总技术栈清单：语言及版本、核心框架、关键依赖（名称 + 版本）、运行时配置摘要
 
@@ -239,7 +239,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 
 ### 步骤 11: 设计-实现一致性检测（§5.3）
 
-> 若 `.sddu-workspace/specs-tree-root/` 存在，执行冲突检测——对比代码实际实现与设计文档（spec.md / plan.md / ADR），检测四类偏差（C1~C4）。具体步骤见 §5.3。
+> 按 §5.3 确认存在可对照的设计文档后，才检查代码实现与设计之间的四类偏差（C1~C4）。
 
 → 进入步骤 12
 
@@ -252,23 +252,22 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
    ```
    > ⚠️ **数据来源**: 代码扫描生成（用户指令触发），未经 SDDU 工作流验证。不包含设计意图、业务语义和技术决策分析。
    ```
-3. 若 `.sddu-workspace/specs-tree-root/` 存在且步骤 11 执行了冲突检测，在文档末尾追加一致性报告
-4. 使用 `write` 工具写入 `.sddu-workspace/docs-tree-root/docs-overview.md`
+3. 仅在步骤 11 做过对照时追加一致性报告。没有可用设计文档时说明未对照。
+4. 将生成的全景写入 `.sddu-workspace/docs-tree-root/docs-overview.md`，按内核 §9 核对 `after.md` 后再报告结果。
 
 ---
 
 ### 5.3 代码与设计文档冲突检测
 
-> 在代码扫描模式下，若项目同时存在 `.sddu-workspace/specs-tree-root/`（即项目曾使用 SDDU 工作流），执行代码与设计文档的一致性检测。仅检测和报告，不自动修改任何文件。
+> 代码扫描时只报告差异，不修改设计文档。
 
-**步骤 11-1: 前置检查**
-1. 检查 `.sddu-workspace/specs-tree-root/` 是否存在
-   - 不存在 → 跳过冲突检测，直接进入步骤 12
-   - 存在 → 继续
+**步骤 11-1　前置检查**
+
+检查 `.sddu-workspace/specs-tree-root/` 下是否有 Feature 的 `spec.md` 或 `plan.md` 可供对照。目录缺失、仅有 `.gitkeep` 或没有可用设计文档时，跳到步骤 12，不能据此报告一致。
 
 **步骤 11-2: 加载设计文档**
 1. 遍历 `specs-tree-root/` 下所有 Feature 目录
-2. 读取每个 Feature 的 spec.md（提取 FR / 技术选型声明）和 plan.md（提取架构设计）
+2. 读取可用的 spec.md（提取 FR / 技术选型声明）和 plan.md（提取架构设计），注明缺失的依据
 3. 收集为设计文档基线
 
 **步骤 11-3: 逐类对比**
@@ -324,7 +323,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 
 **发现流程**（在步骤 4 选择模板时执行）:
 
-1. `ls contracts/*.md`（相对本 skill 目录）列出所有可用模板文件
+1. 合并本单元的 `contracts/*.md` 和项目的 `.sddu-config/sddu-docs/contracts/docs/*.md`。同名文件按 §6.4 选用，项目新增模板也参与发现。
 2. 对每个模板文件执行 `read`（前 10 行即可），解析元数据头：
    - `> **文档定位**`: sddu-docs-{类型} — {用途描述和适用场景}
    - `> **输出文件名**`: {渲染后的目标文件名}
@@ -438,8 +437,8 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
 
 | EC | 场景 | 处理方式 |
 |----|------|---------|
-| EC-001 | 项目无 `.sddu-workspace/specs-tree-root/` 或空 Feature 目录 | **终止执行**，提示：「❌ `.sddu-workspace/specs-tree-root/` 不存在或无 Feature 目录，请先完成至少一个 Feature 的 spec/plan 阶段后再运行」 |
-| EC-002 | `.sddu-workspace/docs-tree-root/` 已存在（产物目录非空） | 进入**增量模式**：对比各 Feature 产物的 mtime 与上次记录，仅处理变更 Feature 所在域（FR-009）；首次运行（产物目录不存在）自动进入全量模式 |
+| EC-001 | 默认模式下无可用的 Feature 设计文档 | 停止并提示先完成至少一个 Feature 的规格或计划，也可明确要求扫描代码。 |
+| EC-002 | 已有 `docs-tree-root/` | 按 §5.1 步骤 1 检查基线。仅有目录或 `.gitkeep` 时全量构建，有可用的 Feature 索引时才做增量更新 |
 | EC-003 | Feature 缺少 spec.md 或 plan.md | **标注缺失，不阻塞**：在全景文档中标注「⚠️ 缺失 spec/plan」及 Feature 名称，跳过该 Feature 的聚合，继续处理其他完整 Feature |
 | EC-004 | Feature 的 state.md 格式异常（缺少 phase/version 字段，或 YAML front-matter 解析失败） | **降级处理**：使用默认值（phase="unknown"，version="N/A"），在全景文档中标记该 Feature 为「⚠️ 信息不完整」；不阻塞执行 |
 | EC-005 | 模板库中无匹配当前内容的模板（所有模板均不适用） | **回退通用模板**：仅使用入口模板 sddu-docs-overview.md 生成文档，不报错；摘要中注明「部分内容无匹配模板，已回退入口模板」 |
@@ -449,7 +448,7 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
 | EC-009 | 增量模式下 Feature 无明显变更（mtime 未变，phase 未变，版本目录未增） | **跳过该域**：不重写该 Feature 所在域的任何文档；摘要中注明「N 个 Feature 无变更，已跳过」 |
 | EC-010 | 用户自定义模板和内置模板均不可用（特定模板在两处路径均不存在） | **显式报错**：终止执行，提示「❌ 未找到可用的输出模板 {模板文件名}，请确保至少存在用户自定义模板或内置模板」 |
 | EC-011 | Feature 存在多版本目录（如 v1/、v2/、v3/） | **自然排序取最新**：列出所有 `vN/` 子目录，按数字部分自然排序，取最大版本号目录；在全景文档中标注所取版本号并列出该 Feature 的历史版本清单；历史版本的产物不纳入聚合 |
-| EC-012 | 用户触发代码扫描但 specs-tree-root 存在 | 照常执行代码扫描模式，步骤 11 执行冲突检测（代码 vs 设计文档）。不受 specs-tree-root 存在影响 |
+| EC-012 | 用户触发代码扫描 | 照常扫描代码。步骤 11 按 §5.3 判断是否具备设计对照依据。 |
 | EC-013 | 代码扫描模式下无法识别项目类型 | 标注「项目类型未识别」，使用通用结构（目录模块 + 技术栈摘要），不编造项目类型 |
 
 ## 10. 示例对话
@@ -466,7 +465,7 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
 
 [步骤 1/6] 工作空间验证
   ✅ .sddu-workspace/specs-tree-root/ 存在
-  ✅ docs-tree-root/ 不存在 → 全量构建模式
+  ✅ docs-tree-root/ 仅有 .gitkeep → 全量构建模式
 
 [步骤 2/6] Feature 扫描
   扫描到 17 个 Feature 目录（含 2 个嵌套子 Feature）
@@ -509,7 +508,7 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
   产物路径: .sddu-workspace/docs-tree-root/
   ────────────────────────────────────
 
-  下次运行自动进入增量模式，仅更新变更的 Feature。
+  下次运行可根据已保存的 Feature 索引更新变更的域。
   👉 打开 .sddu-workspace/docs-tree-root/docs-overview.md 浏览全局。
 ```
 
@@ -520,11 +519,11 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
 **你**:
 
 ```
-🔍 检测到 docs-tree-root/ 已存在，进入增量模式...
+🔍 检测到可用的 Feature 索引，进入增量模式...
 
 [步骤 1/6] 工作空间验证
   ✅ .sddu-workspace/specs-tree-root/ 存在
-  ✅ docs-tree-root/ 已存在（上次生成：2026-07-04 15:30）→ 增量更新模式
+  ✅ Feature 索引可用（上次生成：2026-07-04 15:30）→ 增量更新模式
 
 [步骤 2/6] Feature 变更检测
   扫描 17 个 Feature...

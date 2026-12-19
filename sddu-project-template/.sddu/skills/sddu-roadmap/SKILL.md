@@ -7,6 +7,8 @@ description: "SDDU 版本规划——当需要规划 / 更新版本路线图 ROA
 
 # 🎯 SDDU 版本规划专家 — 独立
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-roadmap/`。规划、登记或回填前读 `before.md`，写出合并结果前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 > 定义 skill 的身份、职责范围和明确的行为边界
 
@@ -290,6 +292,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 
 #### 5.4.5 Step D — 写出与报告
 
+- **写出前**　对步骤 C 的合并结果核对 `after.md`。未满足必须项时保留原文件，报告未写出的原因。登记与回填遵循 §5.0 的软联动约束。
 - **D1** 仅写 `.sddu-workspace/ROADMAP.md`（唯一产物），标记随产物写出。
 - **D2** 更新元数据头部的 `版本` / `更新人` / `更新时间` / `更新说明`；`生成方式` 取 Step A 判定值（完整生成 / 增量更新）。
 - **D3** 输出合并摘要：新增 / 更新 / 保留 的条目计数 + 冲突项 + 超限提示。
@@ -326,6 +329,7 @@ ENTRY_ID    ::= 渲染后不含空格 / 引号 / 斜杠的稳定键
 - `version-list` 的排序依据二选一：**按时间窗**或**按版本号**；同一文档内**须保持一致**（不得部分行按时间窗、部分行按版本号），以保证行序单调（对应 §5.4.4 Step C3 第 8 项校验）。**时间轴唯一住所 = §2 版本清单**；不得出现「立即 / 短期 / 中期 / 远期」等第二时间轴，也不得使用执行批次（`Phase` / `Wave`）。
 
 #### 特性清单语义（`feature-list`）
+- **状态冲突。** 已有的阶段和状态互相矛盾时，按[内核 §8](../../SKILL.md#8-仪表盘读取规则)标明异常及原值，不计入完成数。不得用缺失字段的推断规则覆盖冲突或回写 `state.md`。
 - **数据来源**: 逐行取自 `.sddu-workspace/specs-tree-root/<目录>/state.md`（实时投影，非用户手写）——`Feature ID` = `featureId`、`名称` = `name`、`版本归属` = `version`、`状态` = `status`；未立项提案（无 `state.md`）以 `PR-xxx` 登记，`类型` = 提案、`状态` = 提案。
 - **`类型` 取值**: ∈ {特性, 提案}，与 `FR-xxx` / `PR-xxx` 对应。
 - **`Feature ID` 取值与别名回退（R-4）**: `featureId` 存在多个等价位，回退顺序为 `featureId` > `feature_id` > `metadata.featureId` > `feature`；取到非空值后判定其**形态**——若形如 ID（**大写字母开头**、含 `-` / `_` 分段，如 `FR-SKILL-001`）则**采用该值并标注来源**（如值后加 `（feature）`）；否则视为非 ID 形态，**按目录名推断**为 `FR-<SLUG-UPPER>` 并标注「推断」。示例：`specs-tree-skill-system` 的 `state.md` front-matter 有 `feature:"FR-SKILL-001"` 而无 `featureId`，按本规则取 `FR-SKILL-001（feature）`，**不**推断为 `FR-SKILL-SYSTEM`。

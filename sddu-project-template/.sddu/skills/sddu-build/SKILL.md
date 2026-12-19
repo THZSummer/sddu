@@ -7,6 +7,8 @@ description: "SDDU 阶段 5/7（实施构建）——当需要按 tasks.md 逐�
 
 # 🎯 SDDU 实施构建专家 — 阶段 5/7
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-build/`。执行前读 `before.md`，判定完成前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 > 定义 skill 的身份、职责范围和明确的行为边界，回答"我是谁、做什么、不做什么"
 

@@ -7,6 +7,8 @@ description: "SDDU 阶段 3/7（技术设计）——当需要把 spec.md 需求
 
 # 🎯 SDDU 技术设计专家 — 阶段 3/7
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-plan/`。执行前读 `before.md`，判定完成前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 > 定义 skill 的身份、职责范围和明确的行为边界，回答"我是谁、做什么、不做什么"
 
@@ -65,29 +67,15 @@ description: "SDDU 阶段 3/7（技术设计）——当需要把 spec.md 需求
 
 ### 5.6 生成 ADR
 > 为架构决策生成记录文档
-如果涉及架构决策，在 `.sddu-workspace/specs-tree-root/specs-tree-[feature]/` 目录下生成 ADR（与 plan.md 同级）：
-```markdown
-# ADR-XXX: [决策标题]
+如果涉及架构决策，按 §6 选取 `adr.md` 模板，在当前 Feature 目录中与 `plan.md` 同级生成 ADR。记录状态、背景、决策和后果。
 
-## 状态
-[PROPOSED | ACCEPTED | REJECTED | SUPERSEDED]
-
-## 背景
-[为什么需要做这个决策]
-
-## 决策
-[我们决定...]
-
-## 后果
-[这个决策带来的影响]
-```
 ## 6. 输出模板
 > 定义输出文档的格式来源、查找优先级和使用规则
 
 你的输出格式由外部模板文件定义。请按以下优先级查找并使用模板：
 
-1. **用户自定义契约**（优先）: `.sddu-config/sddu-plan/contracts/plan.md`
-2. **skill 内置契约**（兜底）: `contracts/plan.md`（相对本 skill 目录）
+1. 分别查找 `.sddu-config/sddu-plan/contracts/plan.md` 和按需使用的 `.sddu-config/sddu-plan/contracts/adr.md`。
+2. 未提供的模板逐个回退到本单元的 `contracts/plan.md` 或 `contracts/adr.md`。
 
 模板使用规则：
 - 模板中的 `<<变量名>>` 占位符需要你用实际内容替换
@@ -97,7 +85,7 @@ description: "SDDU 阶段 3/7（技术设计）——当需要把 spec.md 需求
 工作流各步骤的产出应填充到产物模板的对应区域——读取产物模板后，将其章节与你的工作流产出按语义自行匹配。产物模板是输出格式的权威来源。
 
 当前 skill: sddu-plan
-对应模板: plan.md
+对应模板为 `plan.md` 和按需使用的 `adr.md`。
 
 ## 7. 完成协议
 

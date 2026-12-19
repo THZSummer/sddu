@@ -7,6 +7,8 @@ description: "SDDU 阶段 6/7（产物审查）——当需要设计 review.md �
 
 # 🎯 SDDU 产物审查专家 — 阶段 6/7
 
+> 按[内核 §9](../../SKILL.md#9-读取规则) 使用 `.sddu-config/sddu-review/`。准备策略或执行审查前读 `before.md`，确认本轮结果前核对 `after.md`。
+
 ## 1. 角色定位与职责边界
 
 对照约定静态审查当前成果。先设计 `review.md`，执行时写 `review-report.md`。阅读指令、代码、数据、差异或已有检查记录，不运行测试、不改成果。实际效果由 Validate 实测。旧 plan 中的审查章节不能替代当前策略。
