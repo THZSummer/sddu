@@ -1,7 +1,7 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.10.0-blue)](.sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-47-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.19.0-blue)](.sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-56-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](.sddu/LICENSE)
 
@@ -117,7 +117,7 @@ flowchart LR
 |---|---|
 | 比较方案、分析已有功能或交付独立报告，无需跟踪过程 | **Fast** 直接交付成果和核验依据，不创建流程文档 |
 | 新增或改变功能、继续已有开发任务，或需要正式决策和交接记录 | **完整流程** 保留阶段成果、决策和实测记录。下次可以直接说「继续上次的排障」 |
-| 从「比较导出方案」改为「把选定方案做成新功能」 | 明确同意转入完整流程后，Agent 在当前会话复用已有分析，查找或建立对应档案 |
+| 从「比较导出方案」改为「把选定方案做成新功能」 | 明确要求实施就能在当前会话接续，复用已有分析，查找或建立对应档案 |
 
 Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以只写结论和核验依据。两条流程都会根据未知因素、影响范围和可逆性决定调查深度。遇到反证或范围扩大，先核对事实与授权，再继续受影响的工作。
 
@@ -133,6 +133,8 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 | 把 CSV 导出放进后续计划 | 只记录提案，暂不实施 |
 | 在 v6.9.0 增加 CSV 导出 | 查找并转化已有提案，或直接注册新特性 |
 | 继续做 CSV 导出 | 复用原档案和有效证据，不重复注册 |
+
+连续委托时，每阶段只补新的决定或证据。计划完成后可以一次确认审查和验证策略。中断后先查哪些动作已经生效，再补做缺少的部分。例如导出成功后连接断开，先查已有文件和内容，避免重复生成。
 
 **版本号表达规划先后和相对优先级。** 例如 `v6.9.0` 先于 `v6.10.0`。同一版本可以包含多项工作，执行时先核对依赖。本版承诺事项全部实施并验证通过，路线图即标为「已发布」。线下发布由项目自行安排。
 
@@ -174,7 +176,8 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 
 - [使用指南](.sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
 - [方法论内核](.sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
-- [版本路线图](.sddu-workspace/ROADMAP.md) 列出当前优先事项。v7 计划先验证真实 Agent 的表现，再按失败案例改进流程并跨场景复测。
+- [版本路线图](.sddu-workspace/ROADMAP.md) 记录版本顺序、特性进度和开放问题。
+- [v6.19.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.19.0-seven-stages/validate-report.md) 对照 Fast 和完整流程的交付判断、纠错与接续。
 - [v6.10.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.10.0-roadmap-governance/validate-report.md) 记录 35 个开放问题的复核、提案归属与历史保全检查。
 - [v6.9.1 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.1-roadmap-consistency/validate-report.md) 覆盖异常判定、调版恢复、旧档兼容和首次登记。
 - [v6.9.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.0-roadmap-entry/validate-report.md) 记录 Roadmap 注册、断点接续、版本排序和验证回填等 12 组本地场景。

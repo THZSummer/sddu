@@ -1,0 +1,24 @@
+{
+  "feature": "v6.13.0-outcome-criteria",
+  "featureId": "FR-GOAL-001",
+  "version": "v6.13.0",
+  "taskCount": 1,
+  "waveCount": 1,
+  "complexity": {
+    "S": 0,
+    "M": 1,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "修订Spec 指令与 spec.md并同步交付副本",
+      "fr": [
+        "FR-001"
+      ],
+      "dependencies": [],
+      "complexity": "M",
+      "wave": 1
+    }
+  ]
+}

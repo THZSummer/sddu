@@ -1,0 +1,24 @@
+{
+  "feature": "v6.11.0-lean-core",
+  "featureId": "FR-LEAN-001",
+  "version": "v6.11.0",
+  "taskCount": 1,
+  "waveCount": 1,
+  "complexity": {
+    "S": 0,
+    "M": 1,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "修订内核 §3、§4、§9并同步交付副本",
+      "fr": [
+        "FR-001"
+      ],
+      "dependencies": [],
+      "complexity": "M",
+      "wave": 1
+    }
+  ]
+}
