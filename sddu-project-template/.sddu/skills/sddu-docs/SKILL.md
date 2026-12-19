@@ -84,7 +84,7 @@ description: "SDDU 项目全景文档——当需要生成 / 更新 .sddu-worksp
 2. 递归检查子目录：若任一 Feature 目录内包含 `specs-tree-*/` 子目录，使用 glob 继续下钻扫描（EC-008 嵌套子 Feature 递归）
 3. 收集每个 Feature 的元数据：
    - **Feature 名称**: 从目录名提取（去掉 `specs-tree-` 前缀）
-   - **阶段**: 读取 `state.md` front-matter 的 `phase` 字段（以 `phaseHistory` 最后条目的 `phase` 为准，其次取顶层 `phase`）
+   - **阶段和状态**: 按[内核 §8](../../SKILL.md#8-仪表盘读取规则)读取顶层 `phase` 与 `status`，异常单列，禁止从历史补缺。
    - **版本**: 读取 `state.md` front-matter 的 `version` 字段；若 Feature 目录下存在 `v1/`、`v2/` 等多版本子目录，执行版本感知取最新 — 列出所有 `vN/` 子目录，按自然排序（比较数字部分）取最大版本号目录（EC-011）
    - **产物 mtime**: 对每个 Feature 执行 `stat -c %Y .sddu-workspace/specs-tree-root/specs-tree-*/spec.md` 和 `stat -c %Y .sddu-workspace/specs-tree-root/specs-tree-*/plan.md`，记录最新修改时间
    - **产物完整性**: 检查 spec.md 和 plan.md 是否存在；缺失则标记（EC-003），不阻塞执行
@@ -440,7 +440,7 @@ LLM 不预判项目类型，而是**按内容特征匹配选择模板**（对齐
 | EC-001 | 默认模式下无可用的 Feature 设计文档 | 停止并提示先完成至少一个 Feature 的规格或计划，也可明确要求扫描代码。 |
 | EC-002 | 已有 `docs-tree-root/` | 按 §5.1 步骤 1 检查基线。仅有目录或 `.gitkeep` 时全量构建，有可用的 Feature 索引时才做增量更新 |
 | EC-003 | Feature 缺少 spec.md 或 plan.md | **标注缺失，不阻塞**：在全景文档中标注「⚠️ 缺失 spec/plan」及 Feature 名称，跳过该 Feature 的聚合，继续处理其他完整 Feature |
-| EC-004 | Feature 的 state.md 格式异常（缺少 phase/version 字段，或 YAML front-matter 解析失败） | **降级处理**：使用默认值（phase="unknown"，version="N/A"），在全景文档中标记该 Feature 为「⚠️ 信息不完整」；不阻塞执行 |
+| EC-004 | 档案不可读、字段缺失或状态矛盾 | 按内核 §8 兼容读取并标注异常原因，缺版本时标注「版本未知」。不改档，不阻塞其他特性。 |
 | EC-005 | 模板库中无匹配当前内容的模板（所有模板均不适用） | **回退通用模板**：仅使用入口模板 sddu-docs-overview.md 生成文档，不报错；摘要中注明「部分内容无匹配模板，已回退入口模板」 |
 | EC-006 | 用户自定义模板（`.sddu-config/sddu-docs/contracts/docs/` 下）渲染失败（Handlebars 语法错误/变量缺失） | **回退内置模板**：捕获异常，提示「⚠️ 自定义模板 `{模板文件名}` 渲染失败：{错误信息}，已回退到内置模板」，使用内置模板继续输出 |
 | EC-007 | `.sddu-workspace/docs-tree-root/` 无写入权限 | **兜底到对话窗口**：提示「⚠️ 无法写入 `.sddu-workspace/docs-tree-root/`，请检查目录权限」，将完整输出内容直接写入对话窗口作为兜底交付 |

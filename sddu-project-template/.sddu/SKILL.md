@@ -6,7 +6,7 @@ description: "当用户要在本项目中使用 SDDU（Spec-Driven Development U
 <!--
   此处是已安装 SDDU 的能力版本。项目的规划编号和路线图修订号各自独立。
 -->
-<!-- version: v6.9.0 -->
+<!-- version: v6.10.0 -->
 
 # SDDU — 方法论内核
 
@@ -64,9 +64,11 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 **规划顺序。** 路线图和 `state.md` 的 `version` 使用同一规划编号，按三段整数升序表达先后和相对优先级。同版内尊重依赖和事项优先级。本版承诺事项全部实施并验证通过，Roadmap 即标为「已发布」。线下发布由项目自行安排，SDDU 不增加发布阶段或审批。
 
-**Feature 目录命名**：`specs-tree-<version>-<slug>`（version 三段式、次段两位零填充保字典序；slug 为特性短名；字面示例：`specs-tree-v6.04.0-roadmap-register`、`specs-tree-v0.01.0-my-feature`——`v` 前缀必带，次段两位如 `04`/`01`）；state.md front-matter 的 `feature` = 去前缀的 `<version>-<slug>`。
+**Feature 目录命名**：`specs-tree-<version>-<slug>`（建档时的规划版本，次段至少两位，不按目录名排序；slug 为特性短名；字面示例：`specs-tree-v6.04.0-roadmap-register`、`specs-tree-v0.01.0-my-feature`——`v` 前缀必带，次段两位如 `04`/`01`）；state.md front-matter 的 `feature` = 去前缀的 `<version>-<slug>`。
 
 **ADR 存储**：ADR 随 Feature 存储于其目录内（无独立 architecture/ 目录）。
+
+**调整规划版本。** 用户明确要求把已登记特性改排到另一版本时，调度 Roadmap，按 [Roadmap §5.0](skills/sddu-roadmap/SKILL.md#50-完整流程的注册接续与回填) 核对身份、两版范围、权限与写入条件。仅在核对通过后，由内核在原档仅更新 `version`，在正文记录原版本、目标版本、依据与时间，回读后交 Roadmap 同步。目录、`feature`、`featureId`、阶段、状态、历史、依赖和子项不变。旧规格及计划中的版本是当时的记录。调版不推进阶段。查询、建议和独立规划不得改档。
 
 ## 4. 路由表
 
@@ -183,7 +185,9 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 
 ## 8. 仪表盘读取规则
 
-**异常优先，每个特性最多计一次。** 先检查状态，再做父子归组与统计。异常项只在异常区展示，列出特性路径、相关字段原值和冲突或缺失原因，不计入已完成或其他区，不自动改写档案。例如 `status=completed` 且 `phase=reviewed` 只能说明两字段不一致，不能据此断定实测通过或失败。
+**统一读取。** 仪表盘、Roadmap、Docs 与接续均先严格读取 `state.md` 的 YAML 头，拒绝重复键。旧档若仅因顶层 `name` 或 `phaseHistory` 项的 `triggeredBy` 以未加引号的 `@` 开头而失败，可在内存中将这些无歧义的单行纯文本值按原文作为字符串再解析一次，并注明兼容读取。有注释或多行等歧义、仍解析失败或无法确认字段位置时列异常，只隔离受影响项。不得据此重写旧档或推测字段。新写入的此类值须加引号。
+
+**异常优先，每个特性最多计一次。** 先检查状态，再做父子归组与统计。异常项只在异常区展示，列出特性路径、相关字段原值和冲突或缺失原因，不计入已完成或其他区，不自动改写档案。以顶层 `phase` 和 `status` 为准，不用历史、报告或目录补缺。异常不能用作阶段推进或版本发布依据。例如 `status=completed` 且 `phase=reviewed` 只能说明两字段不一致，不能据此断定实测通过或失败。
 
 | 区 | 筛选 |
 |----|------|
@@ -217,7 +221,7 @@ tracked（正常追踪，新建默认） / completed（终态） / suspended（�
 feature: <version>-<slug>          # 与目录名 specs-tree-<version>-<slug> 对应
 featureId: <FR-xxx>                # 立项编号
 name: <人类可读名>
-version: <vX.Y.Z>                  # 规划版本，按三段整数表达先后
+version: <vX.Y.Z>                  # 当前规划版本，按三段整数表达先后，调版不改目录
 phase: <registered|discovered|specified|planned|tasked|builded|reviewed|validated>
 status: <tracked|completed|suspended|terminated|merged>
 depth: <int>                       # 嵌套深度（specs-tree- 出现次数 - 1）

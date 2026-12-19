@@ -1,7 +1,7 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.9.0-blue)](.sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-45-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.10.0-blue)](.sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-47-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](.sddu/LICENSE)
 
@@ -174,7 +174,9 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 
 - [使用指南](.sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
 - [方法论内核](.sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
-- [版本路线图](.sddu-workspace/ROADMAP.md) 记录已交付特性、待解决的问题及后续计划。
+- [版本路线图](.sddu-workspace/ROADMAP.md) 列出当前优先事项。v7 计划先验证真实 Agent 的表现，再按失败案例改进流程并跨场景复测。
+- [v6.10.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.10.0-roadmap-governance/validate-report.md) 记录 35 个开放问题的复核、提案归属与历史保全检查。
+- [v6.9.1 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.1-roadmap-consistency/validate-report.md) 覆盖异常判定、调版恢复、旧档兼容和首次登记。
 - [v6.9.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.09.0-roadmap-entry/validate-report.md) 记录 Roadmap 注册、断点接续、版本排序和验证回填等 12 组本地场景。
 - [v6.8.0 验证汇总](.sddu-workspace/specs-tree-root/specs-tree-v6.08.0-workflow-depth/validate-report.md) 记录该版四项特性累计的 35 项审查和 40 组本地实测，以及首次未通过后的修订与复验。
 

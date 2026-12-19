@@ -1,0 +1,62 @@
+{
+  "feature": "v6.10.0-roadmap-governance",
+  "featureId": "FR-ROADMAP-005",
+  "version": "v6.10.0",
+  "taskCount": 4,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 4,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "校验 35 条问题和关闭依据",
+      "fr": [
+        "FR-001"
+      ],
+      "dependencies": [],
+      "complexity": "M",
+      "wave": 1
+    },
+    {
+      "id": "TASK-002",
+      "name": "安排 v7 至 v12 和候选提案",
+      "fr": [
+        "FR-002",
+        "FR-003"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "complexity": "M",
+      "wave": 2
+    },
+    {
+      "id": "TASK-003",
+      "name": "补历史索引并核对统计",
+      "fr": [
+        "FR-004"
+      ],
+      "dependencies": [],
+      "complexity": "M",
+      "wave": 1
+    },
+    {
+      "id": "TASK-004",
+      "name": "整合清单、版本、指南及副本",
+      "fr": [
+        "FR-005",
+        "NFR-001"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003"
+      ],
+      "complexity": "M",
+      "wave": 3
+    }
+  ]
+}

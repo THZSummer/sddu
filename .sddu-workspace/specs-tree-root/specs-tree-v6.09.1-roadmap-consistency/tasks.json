@@ -1,0 +1,65 @@
+{
+  "feature": "v6.09.1-roadmap-consistency",
+  "featureId": "FR-ROADMAP-004",
+  "version": "v6.9.1",
+  "taskCount": 4,
+  "waveCount": 3,
+  "complexity": {
+    "S": 0,
+    "M": 4,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "统一异常判定和旧档读取",
+      "fr": [
+        "FR-001",
+        "FR-004",
+        "FR-006"
+      ],
+      "dependencies": [],
+      "complexity": "M",
+      "wave": 1
+    },
+    {
+      "id": "TASK-002",
+      "name": "定义调版入口及中断恢复",
+      "fr": [
+        "FR-002"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "complexity": "M",
+      "wave": 2
+    },
+    {
+      "id": "TASK-003",
+      "name": "区分长度提示和写入保护",
+      "fr": [
+        "FR-003"
+      ],
+      "dependencies": [],
+      "complexity": "M",
+      "wave": 1
+    },
+    {
+      "id": "TASK-004",
+      "name": "同步指南、模板并核对历史事实",
+      "fr": [
+        "FR-005",
+        "FR-006",
+        "NFR-001",
+        "NFR-002"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003"
+      ],
+      "complexity": "M",
+      "wave": 3
+    }
+  ]
+}

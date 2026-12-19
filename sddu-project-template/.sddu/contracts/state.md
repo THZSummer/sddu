@@ -8,6 +8,8 @@
   · 本模板为 state.md 的唯一格式权威；完整流程第 0 阶段由 sddu-roadmap 按本模板初始化一次（front-matter 填实际值 + 正文骨架）。
   · 正文的「当前状态 / 下一步 / 更新时间」由执行 Agent 按完成协议第 3 步与标记命令同步，用户零人工更新（v6.4.1 作者契约）。
   · 初始 phase=registered，status=tracked，phaseHistory 以 sddu-roadmap 触发的 registered 开始。恢复不重复初始化。
+  · 调版按内核 §3 更新 version 与正文决策，feature 和目录保留建档时的前缀。
+  · YAML 字符串以 @ 开头时加引号，读取异常遵循内核 §8。
   · 定稿标记仅 phase=validated 时出现。
   · <<...>> 为占位符，落盘时全部替换为实际内容；未确定值写 TBD，不留空。
 -->
@@ -16,7 +18,7 @@
 feature: <version>-<slug>          # 与目录名 specs-tree-<version>-<slug> 对应
 featureId: <FR-xxx>                # 立项编号（唯一，禁止别名 feature_id / metadata.featureId 等新写法）
 name: <人类可读名>
-version: <vX.Y.Z>                  # 规划版本，与路线图版本归属相同，独立于线下发布安排
+version: <vX.Y.Z>                  # 当前规划版本，与路线图版本归属相同，独立于线下发布安排
 phase: <registered|discovered|specified|planned|tasked|builded|reviewed|validated>
 status: <tracked|completed|suspended|terminated|merged>
 depth: <int>                       # 嵌套深度（specs-tree- 出现次数 - 1）
