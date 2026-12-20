@@ -13,7 +13,7 @@
 
 ## 1. 配置概览
 
-> 记录<<doc_subject>>涉及的所有可配置项，包括环境变量、功能开关和运行参数。
+> 只记录 <<doc_subject>> 可安全说明的配置项。默认值仅填已公开的非敏感定义，敏感字段不填值。资料不足写「未核实」，有依据确认不存在时才写「无」。
 
 | 属性 | 值 |
 |------|-----|
@@ -28,7 +28,7 @@
 <<#each env_vars>>
 | <<name>> | <<type>> | <<default>> | <<required>> | <<description>> |
 <<#else>>
-| — | — | — | — | 无环境变量 |
+| — | — | — | — | <<env_status，如无环境变量或未核实>> |
 <</each>>
 
 ## 3. 功能开关
@@ -38,7 +38,7 @@
 <<#each feature_flags>>
 | <<flag_name>> | <<default_state>> | <<scope>> | <<description>> |
 <<#else>>
-| — | — | — | 无功能开关 |
+| — | — | — | <<flag_status，如无功能开关或未核实>> |
 <</each>>
 
 ## 4. 运行参数
@@ -48,7 +48,7 @@
 <<#each params>>
 | <<param_name>> | <<type>> | <<value_range>> | <<default>> | <<description>> |
 <<#else>>
-| — | — | — | — | 无运行参数 |
+| — | — | — | — | <<param_status，如无运行参数或未核实>> |
 <</each>>
 
 ## 修订记录

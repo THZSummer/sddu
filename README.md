@@ -1,7 +1,7 @@
 # SDDU — Spec-Driven Development Ultimate
 
-[![Version](https://img.shields.io/badge/version-6.20.1-blue)](.agents/skills/sddu/SKILL.md)
-[![Features](https://img.shields.io/badge/features-58-blue)](.sddu-workspace/ROADMAP.md)
+[![Version](https://img.shields.io/badge/version-6.20.2-blue)](.agents/skills/sddu/SKILL.md)
+[![Features](https://img.shields.io/badge/features-59-blue)](.sddu-workspace/ROADMAP.md)
 [![Status](https://img.shields.io/badge/status-stable-green)](.sddu-workspace/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](.agents/skills/sddu/LICENSE)
 
@@ -13,7 +13,7 @@
 
 ## 一分钟体验
 
-首次使用可在项目根目录通过 [skills.sh](https://www.skills.sh/thzsummer/sddu/sddu) 安装，选择当前项目和你使用的 Agent。已有安装请先看[升级指南](.agents/skills/sddu/README.md#升级与旧版迁移)。
+首次使用可在项目根目录通过 [skills.sh](https://www.skills.sh/thzsummer/sddu/sddu) 安装，选择当前项目和你使用的 Agent。已有安装请先看[升级指南](#升级与旧版迁移)。
 
 ```sh
 npx skills add THZSummer/sddu --skill sddu
@@ -148,33 +148,36 @@ Fast 默认分七步展示。明确要求「一句话回答」时，Agent 可以
 
 ## 安装与升级
 
-**只安装一个 `sddu` 技能即可开始。** 如果使用技能管理器，选择本仓库的 `sddu`。手动安装时，将[模板里的 sddu 目录](sddu-project-template/.agents/skills/sddu/)完整复制到项目的 `.agents/skills/sddu/`。两种方式任选其一。已有安装请先看[升级与旧版迁移](.agents/skills/sddu/README.md#升级与旧版迁移)。
+**只需要一个 `sddu` 技能。** 下面的维护步骤供用户和项目维护者使用。日常任务只读取已安装的版本。项目规则、特性档案和其他技能独立保留。
 
-### 让 Agent 首次安装
+### 首次安装
 
-在目标项目根目录发送这段话。
+先检查项目和用户目录中是否已有 SDDU 或旧版 `.sddu/`。已有安装时直接看[升级与旧版迁移](#升级与旧版迁移)。
 
-```text
-请在当前项目安装 SDDU。将 https://github.com/THZSummer/sddu.git 克隆到项目外的临时目录。
-检查目标位置、旧版 .sddu/ 和其他 SDDU 安装。发现已有安装或冲突时先停下，报告位置和版本。
-只将 sddu-project-template/.agents/skills/sddu/ 完整复制到当前项目的 .agents/skills/sddu/。
-保留其他技能、.sddu-config/ 和 .sddu-workspace/。逐文件核对来源与安装结果。
-从安装后的 SKILL.md 读出版本，沿路由表打开 Fast、Roadmap 和状态模板，告诉我如何调用。
-```
+- **技能管理器**　在目标项目根运行[开头的安装命令](#一分钟体验)，只选择 `sddu`，核对来源、目标位置、安装范围和审计提示。
+- **手动安装**　从本仓库选择已核实的提交，打开该提交下的[模板技能目录](sddu-project-template/.agents/skills/sddu/)，将整个目录复制到项目中尚不存在的 `.agents/skills/sddu/`。需要复现时记录完整提交号。
+- **核对结果**　查看实际加载的 `SKILL.md` 中的版本注释，按[本地检查说明](.agents/skills/sddu/README.md#首次安装)核对同目录的指南和模板。试用[通知校对](#一分钟体验)，确认未创建流程档案。
 
-装好后可直接试用[开头的校对任务](#一分钟体验)。Fast 不创建流程档案。完整流程首次立项时自动准备工作区。
+新项目也可选用模板中的[配置](sddu-project-template/.sddu-config/)和[工作区](sddu-project-template/.sddu-workspace/)，分别复制到项目根，已有目录整项跳过。两种流程共用 [common](sddu-project-template/.sddu-config/common/) 规则，见[项目钩子示例](.agents/skills/sddu/README.md#试用项目钩子)。
 
-### 有项目规则或已有档案
+### 升级与旧版迁移
 
-- **新项目**可选用模板中的[配置](sddu-project-template/.sddu-config/)和[工作区](sddu-project-template/.sddu-workspace/)，分别复制到项目根，已有目录整项跳过。两条流程共享 [common](sddu-project-template/.sddu-config/common/) 规则，见[配置示例](.agents/skills/sddu/README.md#试用项目钩子)。
-- **升级 v6.19.0** 时，先核对并备份原来的 `.sddu/` 和 `.agents/skills/sddu/`。旧版移出后只装新版技能。遇到定制、缺件或链接先核实再处理。管理器安装的副本交给原管理器处理。
-- **升级和卸载**都保留项目根下的 `.sddu-config/`、`.sddu-workspace/` 和其他技能。步骤及失败恢复见[安装与升级指南](.agents/skills/sddu/README.md#安装与升级)。
+先核实生效位置、版本和安装方式。比对同版原件与本地新增内容，保留原路径记录、可用备份和管理器的版本记录。发现定制、缺件、重复入口或来源不明的链接，先核清差异。
+
+- **管理器安装**　用原管理器维护原安装范围。例如，Skills CLI 管理的项目级副本可在项目根执行 `npx skills update sddu -p`。用户级安装按管理器对应范围处理。
+- **手动安装**　v6.20.0 起使用单个 `sddu/` 目录。v6.19.0 的 `.sddu/` 内核和 `.agents/skills/sddu/` 启动器需要成对备份。更早的分散安装先逐项核实归属。把已确认的原件保存在项目和技能扫描范围外，检查备份后再按首次安装步骤将新版本放入空位置。
+- **检查与恢复**　确认只有一个生效入口，版本符合预期，原配置、档案和其他技能可用。若升级失败，管理器安装按原记录恢复。手动安装只移开本次放入的副本，按原路径恢复全部备份，旧版内核和启动器一起恢复，再次核验。
+
+### 卸载
+
+由用户通过原管理器移除选定范围的 `sddu`，并核对项目恢复清单是否仍会装回它。手动安装先核清归属和定制内容，仅将该技能移出扫描范围。核对入口已停用，保留 `.sddu-config/`、`.sddu-workspace/`、其他技能及共用清单中的其他记录。
 
 ## 深入阅读
 
 - [使用指南](.agents/skills/sddu/README.md) 介绍如何开始、继续任务以及查看交付证据。
 - [方法论内核](.agents/skills/sddu/SKILL.md) 定义七阶段职责、状态、纠错和完成条件。
 - [版本路线图](.sddu-workspace/ROADMAP.md) 记录版本顺序、特性进度和开放问题。
+- [v6.20.1 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.20.1-skill-introduction/validate-report.md) 记录技能首页、两条路径、回执示例和独立安装实测。
 - [v6.20.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.20.0-standalone-skill/validate-report.md) 记录单目录技能的安装、项目数据隔离、旧版升级和回退实测。
 - [v6.19.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.19.0-seven-stages/validate-report.md) 对照 Fast 和完整流程的交付判断、纠错与接续。
 - [v6.10.0 验证报告](.sddu-workspace/specs-tree-root/specs-tree-v6.10.0-roadmap-governance/validate-report.md) 记录 35 个开放问题的复核、提案归属与历史保全检查。

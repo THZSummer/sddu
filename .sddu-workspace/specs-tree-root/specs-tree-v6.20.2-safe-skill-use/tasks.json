@@ -1,0 +1,65 @@
+{
+  "feature": "v6.20.2-safe-skill-use",
+  "featureId": "FR-PUBLISH-003",
+  "version": "v6.20.2",
+  "taskCount": 4,
+  "waveCount": 3,
+  "complexity": {
+    "S": 2,
+    "M": 2,
+    "L": 0
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "name": "明确材料和配置的公共读取边界",
+      "fr": [
+        "FR-001",
+        "FR-002"
+      ],
+      "dependencies": [],
+      "wave": 1,
+      "complexity": "S"
+    },
+    {
+      "id": "TASK-002",
+      "name": "修订 Docs 扫描说明和配置模板",
+      "fr": [
+        "FR-001"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "wave": 2,
+      "complexity": "M"
+    },
+    {
+      "id": "TASK-003",
+      "name": "分离使用与安装维护说明",
+      "fr": [
+        "FR-003",
+        "FR-004"
+      ],
+      "dependencies": [],
+      "wave": 1,
+      "complexity": "M"
+    },
+    {
+      "id": "TASK-004",
+      "name": "同步模板、入口版本与仓库索引",
+      "fr": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003"
+      ],
+      "wave": 3,
+      "complexity": "S"
+    }
+  ]
+}
